@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "commandId": "status-request-1",
+  "serverId": 1,
+  "operation": "READ_STATUS",
+  "payload": {}
+}
+

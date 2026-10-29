@@ -1,0 +1,1601 @@
+{
+  "executedAt": "2026-10-14T02:59:13.400597+00:00",
+  "contractVersion": "0.5.0",
+  "backend": "http://127.0.0.1:18082",
+  "database": "real PostgreSQL / capdi_demo",
+  "equipment": "SIMULATED fixture; no worker mutation, SSH or Proxmox call",
+  "rawSecretsIncluded": false,
+  "checks": [
+    {
+      "name": "로그인 junseok@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "로그인 admin@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "/me 기존 memberId/role 및 권한 유지",
+      "status": "PASSED"
+    },
+    {
+      "name": "분류 생성",
+      "status": "PASSED"
+    },
+    {
+      "name": "서버 등록",
+      "status": "PASSED"
+    },
+    {
+      "name": "학생 수정 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "학생 삭제 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "관리자 수정과 최신 version",
+      "status": "PASSED"
+    },
+    {
+      "name": "이전 version 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "카테고리 오류 구분",
+      "status": "PASSED"
+    },
+    {
+      "name": "null GPU 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "메모리 소수 입력 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "진행 대여 fixture 생성",
+      "status": "PASSED"
+    },
+    {
+      "name": "대여 당시 사양 snapshot",
+      "status": "PASSED"
+    },
+    {
+      "name": "진행 대여 삭제 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "대여 중 표시명만 수정 허용",
+      "status": "PASSED"
+    },
+    {
+      "name": "대여 중 사양 수정 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "자원 없는 시험 대여 취소",
+      "status": "PASSED"
+    },
+    {
+      "name": "종료 후 사양 수정",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제 성공 204 빈 본문",
+      "status": "PASSED"
+    },
+    {
+      "name": "같은 삭제 요청 멱등 재시도",
+      "status": "PASSED"
+    },
+    {
+      "name": "같은 키 다른 입력 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제 후 목록 제외 /api/v1/servers",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제 후 목록 제외 /api/v1/admin/servers",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제 후 가용 시간 404",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제 후 신규 예약 대상 거절",
+      "status": "PASSED"
+    },
+    {
+      "name": "삭제·수정 이후 과거 사양 보존",
+      "status": "PASSED"
+    },
+    {
+      "name": "과거 대여 목록 표시명 보존",
+      "status": "PASSED"
+    },
+    {
+      "name": "브라우저 401와 요청 ID 노출",
+      "status": "PASSED"
+    }
+  ],
+  "examples": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/me",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "memberId": 10000,
+          "role": "STUDENT",
+          "authorities": [
+            "ROLE_KUMOH",
+            "ROLE_USER"
+          ],
+          "rentalEligible": true
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "86da0513-a05b-4cac-948a-0e8617fd129e"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/admin/categories",
+        "body": {
+          "name": "API 0.5 시험 9a1e006b1a89",
+          "description": "자동 검사 전용 가상 분류"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 7,
+          "name": "API 0.5 시험 9a1e006b1a89",
+          "description": "자동 검사 전용 가상 분류",
+          "version": 0
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "83fefb43-35b1-4d43-8c7c-fbb64c9d86c3"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/admin/servers",
+        "body": {
+          "categoryId": 7,
+          "displayName": "프론트 연동 검증 서버",
+          "nodeName": "contract-smoke-9a1e006b1a89",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 64,
+          "gpuModel": "DEMO GPU"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 48,
+          "status": "UNKNOWN",
+          "version": 0
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "f26978cb-45f6-4dae-9d0d-034f47833fab"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "requestId": "e6a1b3f2-90c7-49de-bcde-5dbc21ac797b",
+          "status": 403,
+          "message": "관리자 권한이 필요합니다.",
+          "code": "FORBIDDEN"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "e6a1b3f2-90c7-49de-bcde-5dbc21ac797b"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 0,
+          "reason": "검증"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "requestId": "dffcb82d-213f-45f9-874a-6fe1740a1153",
+          "status": 403,
+          "message": "관리자 권한이 필요합니다.",
+          "code": "FORBIDDEN"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "dffcb82d-213f-45f9-874a-6fe1740a1153"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 48,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "nodeName": "contract-smoke-9a1e006b1a89",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "status": "AVAILABLE",
+          "observedStatus": "UNKNOWN",
+          "observedAt": null,
+          "inventorySource": "DEMO",
+          "version": 1,
+          "reservationAllowed": true
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "51875d3d-3beb-4c9b-9a7b-6ed1de3047ab"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "requestId": "f4f7455e-6327-4085-aa09-a1d624b213e2",
+          "status": 409,
+          "message": "서버 정보가 변경되었습니다. 다시 조회하세요.",
+          "code": "VERSION_CONFLICT"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "f4f7455e-6327-4085-aa09-a1d624b213e2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 999999,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "requestId": "c7463a08-0c22-4faf-9c02-492f3517e145",
+          "status": 422,
+          "message": "유효한 카테고리를 선택하세요.",
+          "code": "INVALID_CATEGORY"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "c7463a08-0c22-4faf-9c02-492f3517e145"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": null,
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "requestId": "23448d78-f21d-4ba2-9010-dcb90c30d284",
+          "status": 422,
+          "message": "필수 필드·자료형·입력 범위를 확인하세요.",
+          "code": "INVALID_INPUT"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "23448d78-f21d-4ba2-9010-dcb90c30d284"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 1.5,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "requestId": "99d163f5-3be4-4012-ba3e-a54402147183",
+          "status": 422,
+          "message": "필수 필드·자료형·입력 범위를 확인하세요.",
+          "code": "INVALID_INPUT"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "99d163f5-3be4-4012-ba3e-a54402147183"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals",
+        "body": {
+          "serverId": 48,
+          "purpose": "프론트 수정 삭제 계약 실제 HTTP 검사",
+          "slots": [
+            {
+              "startAt": "2026-10-14T03:00:13.266600+00:00",
+              "endAt": "2026-10-14T03:05:13.266600+00:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "status": "RESERVED",
+          "slots": [
+            {
+              "startAt": "2026-10-14T03:00:13.266600Z",
+              "endAt": "2026-10-14T03:05:13.266600Z"
+            }
+          ],
+          "jobId": 2583,
+          "desiredRevision": 0,
+          "version": 0,
+          "id": 14
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "2c978a8b-0e5d-44fb-b2db-dcb59e50160c"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/14",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 14,
+          "memberId": 10000,
+          "serverId": 48,
+          "status": "RESERVED",
+          "retainedReason": null,
+          "contractStart": "2026-10-14T03:00:13.266600Z",
+          "contractEnd": "2026-10-14T03:05:13.266600Z",
+          "purpose": "프론트 수정 삭제 계약 실제 HTTP 검사",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 0,
+          "createdAt": "2026-10-14T02:59:13.289413Z",
+          "serverSnapshot": {
+            "id": 48,
+            "origin": "RESERVATION",
+            "cpuModel": "DEMO CPU",
+            "gpuModel": "DEMO GPU",
+            "memoryGb": 128,
+            "nodeName": "contract-smoke-9a1e006b1a89",
+            "capturedAt": "2026-10-14T11:59:13.289413+09:00",
+            "categoryId": 7,
+            "displayName": "수정된 표시명",
+            "categoryName": "API 0.5 시험 9a1e006b1a89"
+          },
+          "slots": [
+            {
+              "id": 17,
+              "startAt": "2026-10-14T03:00:13.266600Z",
+              "endAt": "2026-10-14T03:05:13.266600Z",
+              "blockedStart": "2026-10-14T03:00:13.266600Z",
+              "blockedEnd": "2026-10-14T03:05:13.266600Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 2583,
+              "type": "PREPARE",
+              "status": "PENDING",
+              "step": "QUEUED",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-14T02:00:13.266600Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "df6165e2-c08a-4332-9a94-d4db90a88cb2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "reason": "운영 종료"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "requestId": "e4d8e5d1-af92-49a8-8997-9e7de5e21ea2",
+          "status": 409,
+          "message": "종료되지 않은 대여가 있는 서버는 삭제할 수 없습니다.",
+          "code": "SERVER_IN_USE"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "e4d8e5d1-af92-49a8-8997-9e7de5e21ea2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 1,
+          "categoryId": 7,
+          "displayName": "대여 중 이름 변경",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 48,
+          "categoryId": 7,
+          "displayName": "대여 중 이름 변경",
+          "nodeName": "contract-smoke-9a1e006b1a89",
+          "cpuModel": "DEMO CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "status": "AVAILABLE",
+          "observedStatus": "UNKNOWN",
+          "observedAt": null,
+          "inventorySource": "DEMO",
+          "version": 2,
+          "reservationAllowed": true
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "cd824140-cf51-4ecb-affd-b5803d8ed11e"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 2,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "다른 CPU",
+          "memoryGb": 128,
+          "gpuModel": "DEMO GPU",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "requestId": "342b89f4-8ef0-4a56-b53e-e107fa33108d",
+          "status": 409,
+          "message": "진행 대여 중에는 표시명만 수정할 수 있습니다.",
+          "code": "SERVER_IN_USE"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "342b89f4-8ef0-4a56-b53e-e107fa33108d"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals/14/cancel",
+        "body": {
+          "expectedVersion": 0,
+          "reason": "검사 완료"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 14,
+          "status": "CANCELLED",
+          "version": 1,
+          "desiredRevision": 1,
+          "jobId": null
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "814bd22a-76cf-4116-899c-4caa33237a5b"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 2,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "cpuModel": "변경 후 CPU",
+          "memoryGb": 128,
+          "gpuModel": "없음",
+          "reason": "표시 정보 수정 검증"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 48,
+          "categoryId": 7,
+          "displayName": "수정된 표시명",
+          "nodeName": "contract-smoke-9a1e006b1a89",
+          "cpuModel": "변경 후 CPU",
+          "memoryGb": 128,
+          "gpuModel": "없음",
+          "status": "AVAILABLE",
+          "observedStatus": "UNKNOWN",
+          "observedAt": null,
+          "inventorySource": "DEMO",
+          "version": 3,
+          "reservationAllowed": true
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "73eca0cf-506f-4d99-b855-c84a1afe609c"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 3,
+          "reason": "가상 시험 서버 운영 종료"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null,
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "7c1a8b05-5900-4641-86a5-2017dc354e97"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 3,
+          "reason": "가상 시험 서버 운영 종료"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null,
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "b4cf321c-78be-4847-8c6f-1a340e64a15f"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/admin/servers/48",
+        "body": {
+          "expectedVersion": 4,
+          "reason": "가상 시험 서버 운영 종료"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "requestId": "20dab1e0-0700-46a2-8992-9dbc6b0df0b6",
+          "status": 422,
+          "message": "같은 키를 다른 요청 내용에 사용할 수 없습니다.",
+          "code": "IDEMPOTENCY_KEY_REUSED"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "20dab1e0-0700-46a2-8992-9dbc6b0df0b6"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/servers",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 1",
+            "nodeName": "presentation-node-1",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.565593Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 2,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 2",
+            "nodeName": "presentation-node-2",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.568472Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 3,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 3",
+            "nodeName": "presentation-node-3",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.570964Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 4,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 4",
+            "nodeName": "presentation-node-4",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.573470Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 5,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 5",
+            "nodeName": "presentation-node-5",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.575815Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 6,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 6",
+            "nodeName": "presentation-node-6",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.577920Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          },
+          {
+            "id": 7,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 7",
+            "nodeName": "presentation-node-7",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "MAINTENANCE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.580122Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": false
+          },
+          {
+            "id": 15,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 8",
+            "nodeName": "presentation-node-8",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.582315Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "reservationAllowed": true
+          }
+        ],
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "edbdb8fb-f609-44d2-802a-36b67fef296c"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/servers",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 1",
+            "nodeName": "presentation-node-1",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.565593Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.1.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.1.10",
+            "ipPoolEnd": "10.77.1.100",
+            "vmidStart": 20100,
+            "vmidEnd": 20199,
+            "gpuMappingRef": "DEMO-GPU-1",
+            "activeTemplateVersionId": 1,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2201,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.758187Z"
+          },
+          {
+            "id": 2,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 2",
+            "nodeName": "presentation-node-2",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.568472Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.2.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.2.10",
+            "ipPoolEnd": "10.77.2.100",
+            "vmidStart": 20200,
+            "vmidEnd": 20299,
+            "gpuMappingRef": "DEMO-GPU-2",
+            "activeTemplateVersionId": 2,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2202,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.762981Z"
+          },
+          {
+            "id": 3,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 3",
+            "nodeName": "presentation-node-3",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.570964Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.3.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.3.10",
+            "ipPoolEnd": "10.77.3.100",
+            "vmidStart": 20300,
+            "vmidEnd": 20399,
+            "gpuMappingRef": "DEMO-GPU-3",
+            "activeTemplateVersionId": 3,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2203,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.766910Z"
+          },
+          {
+            "id": 4,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 4",
+            "nodeName": "presentation-node-4",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.573470Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.4.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.4.10",
+            "ipPoolEnd": "10.77.4.100",
+            "vmidStart": 20400,
+            "vmidEnd": 20499,
+            "gpuMappingRef": "DEMO-GPU-4",
+            "activeTemplateVersionId": 4,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2204,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.770561Z"
+          },
+          {
+            "id": 5,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 5",
+            "nodeName": "presentation-node-5",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.575815Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.5.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.5.10",
+            "ipPoolEnd": "10.77.5.100",
+            "vmidStart": 20500,
+            "vmidEnd": 20599,
+            "gpuMappingRef": "DEMO-GPU-5",
+            "activeTemplateVersionId": 5,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2205,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.774011Z"
+          },
+          {
+            "id": 6,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 6",
+            "nodeName": "presentation-node-6",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.577920Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.6.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.6.10",
+            "ipPoolEnd": "10.77.6.100",
+            "vmidStart": 20600,
+            "vmidEnd": 20699,
+            "gpuMappingRef": "DEMO-GPU-6",
+            "activeTemplateVersionId": 6,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2206,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.777111Z"
+          },
+          {
+            "id": 7,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 7",
+            "nodeName": "presentation-node-7",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "MAINTENANCE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.580122Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.7.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.7.10",
+            "ipPoolEnd": "10.77.7.100",
+            "vmidStart": 20700,
+            "vmidEnd": 20799,
+            "gpuMappingRef": "DEMO-GPU-7",
+            "activeTemplateVersionId": 7,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2207,
+            "statusReason": "발표용 점검 상태",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:02:37.780105Z"
+          },
+          {
+            "id": 15,
+            "categoryId": 1,
+            "displayName": "데모 GPU 서버 8",
+            "nodeName": "presentation-node-8",
+            "cpuModel": "DEMO Ryzen 9",
+            "memoryGb": 64,
+            "gpuModel": "DEMO RTX 3090",
+            "status": "AVAILABLE",
+            "observedStatus": "AVAILABLE",
+            "observedAt": "2026-10-14T02:35:15.582315Z",
+            "inventorySource": "DEMO",
+            "version": 2,
+            "subnetAddress": "10.77.8.0",
+            "subnetPrefix": 24,
+            "ipPoolStart": "10.77.8.10",
+            "ipPoolEnd": "10.77.8.100",
+            "vmidStart": 20800,
+            "vmidEnd": 20899,
+            "gpuMappingRef": "DEMO-GPU-8",
+            "activeTemplateVersionId": 8,
+            "publicSshHost": "demo-vm.invalid",
+            "publicSshPort": 2208,
+            "statusReason": "실장비 검증이 아닌 데모 템플릿",
+            "changedBy": 10002,
+            "changedAt": "2026-10-12T06:10:44.695993Z"
+          }
+        ],
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "6842e802-701d-4c3f-9b08-59154c9903ab"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/48/availability?from=2026-10-14T03:00:13.266600Z&to=2026-10-14T03:05:13.266600Z",
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "requestId": "efd134fe-648b-4f59-ba04-3000a71a8801",
+          "status": 404,
+          "message": "대상을 찾을 수 없습니다.",
+          "code": "NOT_FOUND"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "efd134fe-648b-4f59-ba04-3000a71a8801"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rental-previews",
+        "body": {
+          "serverId": 48,
+          "purpose": "프론트 수정 삭제 계약 실제 HTTP 검사",
+          "slots": [
+            {
+              "startAt": "2026-10-14T03:00:13.266600+00:00",
+              "endAt": "2026-10-14T03:05:13.266600+00:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "requestId": "560797b7-9aa1-42fd-a2e6-8fb6682eac3e",
+          "status": 404,
+          "message": "대상을 찾을 수 없습니다.",
+          "code": "NOT_FOUND"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "560797b7-9aa1-42fd-a2e6-8fb6682eac3e"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/14",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 14,
+          "memberId": 10000,
+          "serverId": 48,
+          "status": "CANCELLED",
+          "retainedReason": null,
+          "contractStart": "2026-10-14T03:00:13.266600Z",
+          "contractEnd": "2026-10-14T03:05:13.266600Z",
+          "purpose": "프론트 수정 삭제 계약 실제 HTTP 검사",
+          "desiredRevision": 1,
+          "reasonCode": "USER_CANCEL",
+          "version": 1,
+          "createdAt": "2026-10-14T02:59:13.289413Z",
+          "serverSnapshot": {
+            "id": 48,
+            "origin": "RESERVATION",
+            "cpuModel": "DEMO CPU",
+            "gpuModel": "DEMO GPU",
+            "memoryGb": 128,
+            "nodeName": "contract-smoke-9a1e006b1a89",
+            "capturedAt": "2026-10-14T11:59:13.289413+09:00",
+            "categoryId": 7,
+            "displayName": "수정된 표시명",
+            "categoryName": "API 0.5 시험 9a1e006b1a89"
+          },
+          "slots": [
+            {
+              "id": 17,
+              "startAt": "2026-10-14T03:00:13.266600Z",
+              "endAt": "2026-10-14T03:05:13.266600Z",
+              "blockedStart": "2026-10-14T03:00:13.266600Z",
+              "blockedEnd": "2026-10-14T03:05:13.266600Z",
+              "state": "CANCELLED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 2583,
+              "type": "PREPARE",
+              "status": "SUPERSEDED",
+              "step": "INVALIDATED",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-14T02:00:13.266600Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "b38010ca-f851-43b9-90a4-5028f682e179"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 14,
+            "memberId": 10000,
+            "serverId": 48,
+            "status": "CANCELLED",
+            "retainedReason": null,
+            "contractStart": "2026-10-14T03:00:13.266600Z",
+            "contractEnd": "2026-10-14T03:05:13.266600Z",
+            "purpose": "프론트 수정 삭제 계약 실제 HTTP 검사",
+            "desiredRevision": 1,
+            "reasonCode": "USER_CANCEL",
+            "version": 1,
+            "createdAt": "2026-10-14T02:59:13.289413Z",
+            "serverSnapshot": {
+              "id": 48,
+              "origin": "RESERVATION",
+              "cpuModel": "DEMO CPU",
+              "gpuModel": "DEMO GPU",
+              "memoryGb": 128,
+              "nodeName": "contract-smoke-9a1e006b1a89",
+              "capturedAt": "2026-10-14T11:59:13.289413+09:00",
+              "categoryId": 7,
+              "displayName": "수정된 표시명",
+              "categoryName": "API 0.5 시험 9a1e006b1a89"
+            },
+            "serverName": "수정된 표시명"
+          },
+          {
+            "id": 13,
+            "memberId": 10000,
+            "serverId": 2,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-14T02:24:12.472143Z",
+            "contractEnd": "2026-10-14T02:29:12.472143Z",
+            "purpose": "별도 관리 서버 STOP/START HTTP 검증",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-14T02:24:07.482289Z",
+            "serverSnapshot": {
+              "id": 2,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-2",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 2",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 2"
+          },
+          {
+            "id": 12,
+            "memberId": 10000,
+            "serverId": 2,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-14T02:21:20.382686Z",
+            "contractEnd": "2026-10-14T02:31:20.382686Z",
+            "purpose": "발표 데모 실제 HTTP 검증",
+            "desiredRevision": 2,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-14T02:21:10.396829Z",
+            "serverSnapshot": {
+              "id": 2,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-2",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 2",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 2"
+          },
+          {
+            "id": 11,
+            "memberId": 10000,
+            "serverId": 1,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-14T02:07:22.018232Z",
+            "contractEnd": "2026-10-14T02:12:22.018232Z",
+            "purpose": "별도 관리 서버 STOP/START HTTP 검증",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-14T02:07:17.021131Z",
+            "serverSnapshot": {
+              "id": 1,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-1",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 1",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 1"
+          },
+          {
+            "id": 10,
+            "memberId": 10000,
+            "serverId": 1,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-14T02:02:55.034668Z",
+            "contractEnd": "2026-10-14T02:12:55.034668Z",
+            "purpose": "발표 데모 실제 HTTP 검증",
+            "desiredRevision": 2,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-14T02:02:50.094131Z",
+            "serverSnapshot": {
+              "id": 1,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-1",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 1",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 1"
+          },
+          {
+            "id": 9,
+            "memberId": 10000,
+            "serverId": 1,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:17:33.841393Z",
+            "contractEnd": "2026-10-12T06:27:33.841393Z",
+            "purpose": "발표 데모 실제 HTTP 검증",
+            "desiredRevision": 2,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-12T06:17:28.959288Z",
+            "serverSnapshot": {
+              "id": 1,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-1",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 1",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 1"
+          },
+          {
+            "id": 8,
+            "memberId": 10000,
+            "serverId": 1,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:11:28.461339Z",
+            "contractEnd": "2026-10-12T06:21:28.461339Z",
+            "purpose": "발표 데모 실제 HTTP 검증",
+            "desiredRevision": 2,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 7,
+            "createdAt": "2026-10-12T06:11:23.516137Z",
+            "serverSnapshot": {
+              "id": 1,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-1",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 1",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 1"
+          },
+          {
+            "id": 7,
+            "memberId": 10000,
+            "serverId": 15,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:10:47.700771Z",
+            "contractEnd": "2026-10-12T08:10:44.700771Z",
+            "purpose": "[발표 초기 데이터] 슬롯 사이 VM 보존",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 7,
+            "createdAt": "2026-10-12T06:10:44.630215Z",
+            "serverSnapshot": {
+              "id": 15,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-8",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 8",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 8"
+          },
+          {
+            "id": 6,
+            "memberId": 10000,
+            "serverId": 1,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:03:14.383542Z",
+            "contractEnd": "2026-10-12T06:13:14.383542Z",
+            "purpose": "발표 데모 실제 HTTP 검증",
+            "desiredRevision": 2,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 8,
+            "createdAt": "2026-10-12T06:03:09.472437Z",
+            "serverSnapshot": {
+              "id": 1,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-1",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 1",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 1"
+          },
+          {
+            "id": 5,
+            "memberId": 10000,
+            "serverId": 6,
+            "status": "CANCELLED",
+            "retainedReason": null,
+            "contractStart": "2026-10-13T06:02:37.781233Z",
+            "contractEnd": "2026-10-13T07:02:37.781233Z",
+            "purpose": "[발표 초기 데이터] 준비 전 예약 취소",
+            "desiredRevision": 1,
+            "reasonCode": "USER_CANCEL",
+            "version": 1,
+            "createdAt": "2026-10-12T06:02:37.109286Z",
+            "serverSnapshot": {
+              "id": 6,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-6",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 6",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 6"
+          },
+          {
+            "id": 4,
+            "memberId": 10000,
+            "serverId": 5,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:03:07.781233Z",
+            "contractEnd": "2026-10-12T07:02:37.781233Z",
+            "purpose": "[발표 초기 데이터] 반납 완료·자원 검증",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 2,
+            "createdAt": "2026-10-12T06:02:37.109286Z",
+            "serverSnapshot": {
+              "id": 5,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-5",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 5",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 5"
+          },
+          {
+            "id": 3,
+            "memberId": 10000,
+            "serverId": 4,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:32:37.781233Z",
+            "contractEnd": "2026-10-12T09:02:37.781233Z",
+            "purpose": "[발표 초기 데이터] VM 준비 완료·이용 시간 전",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 6,
+            "createdAt": "2026-10-12T06:02:37.109286Z",
+            "serverSnapshot": {
+              "id": 4,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-4",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 4",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 4"
+          },
+          {
+            "id": 2,
+            "memberId": 10000,
+            "serverId": 3,
+            "status": "RETURNED",
+            "retainedReason": null,
+            "contractStart": "2026-10-12T06:02:40.781233Z",
+            "contractEnd": "2026-10-12T10:02:37.781233Z",
+            "purpose": "[발표 초기 데이터] 이용 중·접속 정보·암호 재설정",
+            "desiredRevision": 1,
+            "reasonCode": "RETURN_VERIFIED",
+            "version": 6,
+            "createdAt": "2026-10-12T06:02:37.109286Z",
+            "serverSnapshot": {
+              "id": 3,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-3",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 3",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 3"
+          },
+          {
+            "id": 1,
+            "memberId": 10000,
+            "serverId": 2,
+            "status": "CANCELLED",
+            "retainedReason": null,
+            "contractStart": "2026-10-13T06:02:37.781233Z",
+            "contractEnd": "2026-10-13T07:02:37.781233Z",
+            "purpose": "[발표 초기 데이터] 예약 대기·중복 예약 차단",
+            "desiredRevision": 1,
+            "reasonCode": "CONTRACT_EXPIRED",
+            "version": 1,
+            "createdAt": "2026-10-12T06:02:37.109286Z",
+            "serverSnapshot": {
+              "id": 2,
+              "origin": "BACKFILL",
+              "cpuModel": "DEMO Ryzen 9",
+              "gpuModel": "DEMO RTX 3090",
+              "memoryGb": 64,
+              "nodeName": "presentation-node-2",
+              "capturedAt": "2026-10-14T11:57:40.464189+09:00",
+              "categoryId": 1,
+              "displayName": "데모 GPU 서버 2",
+              "categoryName": "발표용 GPU 서버"
+            },
+            "serverName": "데모 GPU 서버 2"
+          }
+        ],
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "3e1e38ea-1956-4949-b684-347166d5c49d"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/admin/servers",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "requestId": "898e56a6-a555-4547-a4aa-8fe7ce290d5b",
+          "status": 401,
+          "message": "토큰의 종류·서명·만료를 확인하세요.",
+          "code": "INVALID_OR_EXPIRED_TOKEN"
+        },
+        "headers": {
+          "Cache-Control": "no-store",
+          "X-Request-Id": "898e56a6-a555-4547-a4aa-8fe7ce290d5b"
+        }
+      }
+    }
+  ]
+}

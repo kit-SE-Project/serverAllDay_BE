@@ -1,0 +1,40 @@
+{
+  "mode": "PROXMOX",
+  "backend_url": "https://herbal-ribcage-basics.ngrok-free.dev",
+  "worker_id": "manager-computer-1",
+  "worker_token": "REPLACE_FROM_BACKEND_PRIVATE_WORKER_TOKEN",
+  "agent_token": "REPLACE_WITH_DISTINCT_RANDOM_32_BYTE_TOKEN",
+  "bind": "127.0.0.1",
+  "port": 19090,
+  "state_path": ".local/state.sqlite3",
+  "server_ids": [
+    57
+  ],
+  "allow_real_mutations": false,
+  "network_isolation_confirmed": false,
+  "proxmox": {
+    "url": "https://192.168.64.20:8006",
+    "token_id": "allday@pve!manager",
+    "token_secret": "REPLACE_PRIVATE_PVE_TOKEN_SECRET",
+    "ca_file": "C:/ServerAllday/private/pve-root-ca.pem"
+  },
+  "nodes": {
+    "57": {
+      "node_name": "pve01",
+      "gpu_enabled": false,
+      "gpu_mapping": null,
+      "vm_bridge": "vmbr1",
+      "vm_pool": "REPLACE_WITH_DEDICATED_RENTAL_POOL",
+      "gateway": "10.10.0.1",
+      "public_ssh_port": null,
+      "helper": {
+        "host": "192.168.64.20",
+        "port": 22,
+        "key_file": "REPLACE_EXISTING_WINDOWS_SSH_PRIVATE_KEY_PATH",
+        "known_hosts_file": "REPLACE_EXISTING_KNOWN_HOSTS_PATH",
+        "timeout": 30
+      }
+    }
+  },
+  "gateway_protocol": "NODE_HELPER_V02"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "commandId": "r1042-register-v1",
+  "serverId": 1,
+  "operation": "REGISTER_RESOURCE",
+  "generation": 0,
+  "payload": {
+    "rentalId": 1042,
+    "vmId": 10120,
+    "vmIp": "10.70.1.120",
+    "volumeIds": []
+  }
+}
+

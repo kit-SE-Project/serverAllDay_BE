@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-23",
+  "contractVersion": "0.5.0",
+  "frontendOperationCount": 36,
+  "excludedInternalOperationCount": 16,
+  "sourceOpenapiSha256": "38adc577e87abcd94c765a7b8f8b83179c4a488b2151f066d45e6e66dcee33f4",
+  "privateValuesIncluded": false,
+  "files": {
+    "API_LIST.md": "dc28f816e7460896afbc84ca839aec77e3c2bbdaa511cf171b19f319f26cfb91",
+    "README.md": "f3f36bff39e82bd998d08f7f6a67d261fd57637920a7cad68dd13cb00248fcbb",
+    "connection-checks.json": "53884621e45b993f37f8231d53175febcd700e97aad86104259ddc17126167a7",
+    "demo-api.js": "b25788f6d804f1d6581a6f2c95258368480928704cec8f189e8fb0952b1ab94d",
+    "frontend-openapi.json": "9632944041f39940c4b89a8ffc82e2f802e8d60fefc1bdd1821e362f916f33f0",
+    "frontend.postman_collection.json": "ec36fb2e3622b94bcd89bc951ca70547ba375e2a757d0e888f9bea044c8bc128"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "reviewDate": "2026-10-15",
+  "sourceDirectory": "/Users/injulmi/Downloads/Server_Allday_Node_Helper_StarterPack",
+  "sourceVersion": "0.1.0",
+  "originalFilesUnchanged": true,
+  "manifestEntriesVerified": 39,
+  "manifestSha256": "17841af00ee656d6257f46f5d98766a131f448dca114ec7c08b336792046b2e4",
+  "packagedFilesMatchingSource": 31,
+  "packageSourceDifferences": [],
+  "maintainerScriptFiles": [],
+  "automaticTests": {
+    "python": "3.11.0",
+    "platform": "darwin",
+    "total": 46,
+    "passed": 44,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0
+  },
+  "demo": {
+    "ok": true,
+    "mode": "simulation",
+    "switchCount": 20
+  },
+  "reproductions": {
+    "protocolMismatch": {
+      "currentManagerPayloadRejected": true,
+      "code": "INVALID_REQUEST"
+    },
+    "generationMismatch": {
+      "scenario": "Backend generation START=1, STOP=2, next START=3; helper remains at 1 until ADVANCE_GENERATION",
+      "helperGenerationBeforeNextStart": 1,
+      "backendGenerationAtNextStart": 3,
+      "directForwardAccepted": false,
+      "code": "INVALID_REQUEST",
+      "note": "Backend counter sequence follows ResourceService.allocate and WorkerService.observation; helper result is simulated."
+    },
+    "missingIndependentExpiry": {
+      "mode": "simulation",
+      "scenario": "Previously enabled access after controller stops sending commands; reopen helper and advance application clock by one hour",
+      "targetBefore": "10.70.1.120",
+      "targetAfter": "10.70.1.120",
+      "stillEnabled": true,
+      "needsRecovery": false,
+      "setsHaveTimeout": false,
+      "note": "Simulated state/code check; not a real kernel or real elapsed-time network test."
+    }
+  },
+  "notPerformed": [
+    "Real Proxmox deployment",
+    "Real SSH authentication",
+    "Real Linux kernel tests on this Mac",
+    "Real VM login, GPU and Jupyter tests",
+    "Windows manager integration"
+  ],
+  "sourceHashes": {
+    "00_먼저읽기.md": "367c719bdfa626a2cbce72eb6969d4ca7fad935105bf02613f6e9285fc259468",
+    "docs/API.md": "ef331a730d7e266141a331afe2ab51f0fb283e4ede87c938fdfb7ebe1b2113a7",
+    "docs/INSTALL.md": "28156a5251e744acad48a96813555276c286edbc6a29f008f2403d17e470e462",
+    "docs/VERIFICATION.md": "6971c551e421851435f77b7c91fe60e09006d6c6b3c1638276c280194a14b311",
+    "install/server-allday-node-helper_0.1.0_all.deb": "6d67426fcf956c950eb4584c02c590acf88236be5914cbf4bb55b95a53b78902",
+    "source/node-helper/.gitignore": "75521368afcb5cdceda4025ce49a27907811654fcfb8ef7ba96222afd7e40e9f",
+    "source/node-helper/README.md": "c271b3d058bea74f5dd5abee3af975b704932b2e63943295819c07e378c78645",
+    "source/node-helper/build_deb.py": "f2df854891f326b6d1e3cca3e55d351209a4875875411df40919d5d2767fc582",
+    "source/node-helper/config/dev.json": "76af13d77a860b949360d4e58f8b547e801152a22b6d91d78b65b788ea4ca23f",
+    "source/node-helper/config/proxmox.example.json": "fb55a4f919f8985858a2f151decdce3aecb224de50f1182d2228e444ad40409b",
+    "source/node-helper/deploy/allday-node-helper": "eb98a6af2e429082fec5404d3863fb9f08e110579c7897c7da63be78566147df",
+    "source/node-helper/deploy/allday-node-helper-bootstrap.service": "ffd2a2f818726a957ebe7c59957fa7ef4132cb9cdd79edd3ae79796eaaee3476",
+    "source/node-helper/deploy/install.py": "ee5391d606299f7db1af76b5cd36e7abb9b70253eddc2c037ff3ef229ecd0692",
+    "source/node-helper/docs/API.md": "ef331a730d7e266141a331afe2ab51f0fb283e4ede87c938fdfb7ebe1b2113a7",
+    "source/node-helper/docs/INSTALL.md": "28156a5251e744acad48a96813555276c286edbc6a29f008f2403d17e470e462",
+    "source/node-helper/docs/VERIFICATION.md": "6971c551e421851435f77b7c91fe60e09006d6c6b3c1638276c280194a14b311",
+    "source/node-helper/examples/register.json": "dd5da023f22d92302f7c54235a69eedcff6838e23b6af07e5dcdac020006bfa9",
+    "source/node-helper/examples/status.json": "55b51629e7b3ed4c9817a6073006eb6edbb6889411613b057436eecf3e2f8673",
+    "source/node-helper/node_helper/__init__.py": "71e6d98856f5795e4e293425f709b7905984f56fe467f9d079625b810ea77b3c",
+    "source/node-helper/node_helper/cli.py": "3648dc58d868bf06a0637310d0c600aec6979444290f36e51960febfe4e64515",
+    "source/node-helper/node_helper/config.py": "25be7e6b851e9aa7d55dbb7b580a9958ac91a5f64e611e11c910e2ec22088a90",
+    "source/node-helper/node_helper/errors.py": "2a53b0e0148d4a204345851279f508125dbb2df17b47269cb2a80d58e00d1f33",
+    "source/node-helper/node_helper/files.py": "be063059f0b10c103bfc8b914ce04361c306785388fa09dea81606039fe42017",
+    "source/node-helper/node_helper/host.py": "0b4e1c813adc82894a3c893c70a0158dc72fbf26c8be14b8b2712d3cf6aa24de",
+    "source/node-helper/node_helper/rules.py": "581ec32386a738130aeb520f6210eb04548d3f777c541ee7afdbec55d7e3ea01",
+    "source/node-helper/node_helper/service.py": "d74c4a159613ec405777bc882e37c98f8e26065813f30738ab94b6494ac31c30",
+    "source/node-helper/node_helper/snippets.py": "c448d3ec172f2e35c986336aba6406f77f1e935b7b962ada9a739300888cb031",
+    "source/node-helper/node_helper/store.py": "66cebcccc12b3815581f703f52c8a647a930539a1377f45d1641828121ac7bfb",
+    "source/node-helper/node_helper/validation.py": "a6ec22020cfd97c219f26ee777cf0cdf40f87ab056b4079b7c0bde244326e811",
+    "source/node-helper/package_release.py": "80b416378a3081a68d81f3514e0961a2eaafa8e274b941e67b148bd4ed9f176e",
+    "source/node-helper/run_demo.py": "76189c35c59e1208f2b7ef3b244574ccccd030583a2e00e0b43645de15dda092",
+    "source/node-helper/run_helper.py": "77f7a5426b97e1452fc0e9766257632830ca2b9eb6aabb96b4453cf6394c27d1",
+    "source/node-helper/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "source/node-helper/tests/linux_netns_check.py": "c767794fcbbe6e5c1494277d09f9daf28a35fdea60aa295e52e6b449e9b55d41",
+    "source/node-helper/tests/linux_network_actor.py": "f45bc336865c99a6108e6c00caf2b883ce57353c2aea7ffdd7a06bbe9175f5bc",
+    "source/node-helper/tests/linux_packet_check.py": "aa939777dff9993af5ea9a867d5c7bb1175fcf3623e610ab1ce9ac9fdc112569",
+    "source/node-helper/tests/test_helper.py": "5dbf948fee4101ed020b60b58e1c175e03c3dd8f7d4d1702032fc8f8eb20df24",
+    "source/node-helper/tests/test_host.py": "b8cd3fae9f2275e13b4ebb8945a61aef1289acc7070b79bf665f3eb140f365f1",
+    "source/node-helper/tests/test_linux_kernel.py": "37bf3f4760e9b99f100d6d9470cc78d2fe4e6ee5f89e169c74330769d3440831"
+  }
+}

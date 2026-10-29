@@ -1,0 +1,11 @@
+{
+  "mode": "REAL_TEST",
+  "realRentalMemberIds": [10000, 10001],
+  "reservationOpenServerIds": [57],
+  "testAuthNoExpiry": true,
+  "immediateReservation": {
+    "memberIds": [10000, 10001],
+    "serverId": 57,
+    "noExpiry": true
+  }
+}

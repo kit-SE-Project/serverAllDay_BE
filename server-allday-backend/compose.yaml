@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: capdi_local_admin
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Generate .env first}
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?Generate .env first}
+      DB_PASSWORD: ${DB_PASSWORD:?Generate .env first}
+      DB_WORKER_PASSWORD: ${DB_WORKER_PASSWORD:?Generate .env first}
+    ports: ["127.0.0.1:15433:5432"]
+    volumes:
+      - allday_pg16:/var/lib/postgresql/data
+      - ./scripts/docker-init.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U capdi_local_admin -d capdi_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    ports: ["127.0.0.1:18081:18080"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      API_BIND_ADDRESS: 0.0.0.0
+      API_PORT: 18080
+      DB_URL: jdbc:postgresql://db:5432/capdi_dev
+      DB_USER: capdi_app
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_MIGRATION_USER: capdi_owner
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD}
+      DEV_AUTH_ENABLED: "true"
+      DEV_SEED_ENABLED: "true"
+      DEV_STUDENT_ONE_TOKEN: ${DEV_STUDENT_ONE_TOKEN}
+      DEV_STUDENT_TWO_TOKEN: ${DEV_STUDENT_TWO_TOKEN}
+      DEV_ADMIN_TOKEN: ${DEV_ADMIN_TOKEN}
+      WORKER_TOKEN: ${WORKER_TOKEN}
+      CREDENTIAL_KEY: ${CREDENTIAL_KEY}
+volumes:
+  allday_pg16:

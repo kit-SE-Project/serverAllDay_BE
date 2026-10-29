@@ -1,0 +1,15 @@
+{
+  "id": 57,
+  "categoryId": 10,
+  "displayName": "대여 컴퓨터 001",
+  "nodeName": "pve01",
+  "cpuModel": "미확인",
+  "memoryGb": 2,
+  "gpuModel": "Intel UHD Graphics 630",
+  "status": "UNKNOWN",
+  "observedStatus": "UNKNOWN",
+  "observedAt": null,
+  "inventorySource": "MANUAL",
+  "version": 2,
+  "reservationAllowed": false
+}

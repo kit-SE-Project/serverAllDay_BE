@@ -1,0 +1,82 @@
+{
+  "checkedOn": "2026-10-23",
+  "baseUrl": "https://herbal-ribcage-basics.ngrok-free.dev",
+  "scope": "API 연결 검사. 브라우저 화면·실장비 검증 아님.",
+  "checks": [
+    {
+      "check": "public HTTPS health",
+      "http": 200,
+      "status": "UP",
+      "database": "UP"
+    },
+    {
+      "check": "public server list without JWT",
+      "http": 401,
+      "code": "INVALID_OR_EXPIRED_TOKEN"
+    },
+    {
+      "check": "public demo form login",
+      "http": 200,
+      "tokensReceived": true
+    },
+    {
+      "check": "public profile with JWT",
+      "http": 200
+    },
+    {
+      "check": "public category list with JWT",
+      "http": 200,
+      "itemCount": 2
+    },
+    {
+      "check": "public server list with JWT",
+      "http": 200,
+      "itemCount": 8
+    },
+    {
+      "check": "diagnostic session logout",
+      "http": 200,
+      "loggedOut": true
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://localhost:3000",
+      "http": 200,
+      "allowedOrigin": "http://localhost:3000"
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://localhost:3001",
+      "http": 200,
+      "allowedOrigin": "http://localhost:3001"
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://localhost:5173",
+      "http": 200,
+      "allowedOrigin": "http://localhost:5173"
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://127.0.0.1:3000",
+      "http": 200,
+      "allowedOrigin": "http://127.0.0.1:3000"
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://127.0.0.1:3001",
+      "http": 200,
+      "allowedOrigin": "http://127.0.0.1:3001"
+    },
+    {
+      "check": "local backend CORS preflight",
+      "origin": "http://127.0.0.1:5173",
+      "http": 200,
+      "allowedOrigin": "http://127.0.0.1:5173"
+    }
+  ],
+  "checksPassed": 13,
+  "tokensIncluded": false,
+  "realHardwareVerified": false,
+  "frontendUiVerified": false
+}

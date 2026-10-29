@@ -1,0 +1,4131 @@
+{
+  "info": {
+    "name": "Server Allday API 0.5.0 — 발표 데모·연결용",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "57개 API. 먼저 username을 선택하고 /formLogin 실행. 토큰은 자동 저장. 예약 serverId는 서버 목록에서 선택한다. 관리자·반납 요청이 있어 전체 Runner 일괄 실행은 피한다."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18082",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "junseok@demo.local",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "Demo1234!",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentTwoToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "serverId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "rentalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "memberId",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "allocationId",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "ipLeaseId",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "notificationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workerId",
+      "value": "eom-worker-1",
+      "type": "string"
+    },
+    {
+      "key": "commandId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expectedVersion",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "serverVersion",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "desiredRevision",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "credentialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "vmid",
+      "value": "2000",
+      "type": "string"
+    },
+    {
+      "key": "ip",
+      "value": "192.168.101.10",
+      "type": "string"
+    },
+    {
+      "key": "gpuGeneration",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "bookingDate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reservationKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "serverDeleteKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get('bookingDate')) {",
+          " const kst = new Date(Date.now() + 9*3600000 + 2*86400000);",
+          " pm.collectionVariables.set('bookingDate', kst.toISOString().slice(0,10));",
+          "}",
+          "if (!pm.collectionVariables.get('reservationKey')) pm.collectionVariables.set('reservationKey', pm.variables.replaceIn('{{$guid}}'));",
+          "if (!pm.collectionVariables.get('serverDeleteKey')) pm.collectionVariables.set('serverDeleteKey', pm.variables.replaceIn('{{$guid}}'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "PUBLIC",
+      "item": [
+        {
+          "name": "GET /health — DB 실행 확인. 실제 VM 검증 완료를 뜻하지 않음",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "description": "DB 실행 확인. 실제 VM 검증 완료를 뜻하지 않음\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "STUDENT_OR_ADMIN",
+      "item": [
+        {
+          "name": "GET /api/v1/me — 개발 인증 주체 확인",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me"
+              ],
+              "query": []
+            },
+            "description": "개발 인증 주체 확인\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/categories — 카테고리 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ],
+              "query": []
+            },
+            "description": "카테고리 목록\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/servers — 서버 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "servers"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "서버 목록\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/servers/{id}/availability — 예약 차단 구간",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/servers/{{serverId}}/availability?from={{bookingDate}}T00:00:00%2B09:00&to={{bookingDate}}T23:59:59%2B09:00",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "servers",
+                "{{serverId}}",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{bookingDate}}T00:00:00+09:00",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "{{bookingDate}}T23:59:59+09:00",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "예약 차단 구간\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rental-previews — 예약 미리보기 — 저장 없음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rental-previews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rental-previews"
+              ],
+              "query": []
+            },
+            "description": "예약 미리보기 — 저장 없음\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serverId\": {{serverId}},\n  \"purpose\": \"API 연결 확인\",\n  \"rule\": {\n    \"from\": \"{{bookingDate}}\",\n    \"to\": \"{{bookingDate}}\",\n    \"weekdays\": [\n      \"MONDAY\",\n      \"TUESDAY\",\n      \"WEDNESDAY\",\n      \"THURSDAY\",\n      \"FRIDAY\",\n      \"SATURDAY\",\n      \"SUNDAY\"\n    ],\n    \"bands\": [\n      \"MORNING\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals — 예약 확정 — VM 준비 완료와 구분",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{reservationKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals"
+              ],
+              "query": []
+            },
+            "description": "예약 확정 — VM 준비 완료와 구분\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serverId\": {{serverId}},\n  \"purpose\": \"API 연결 확인\",\n  \"rule\": {\n    \"from\": \"{{bookingDate}}\",\n    \"to\": \"{{bookingDate}}\",\n    \"weekdays\": [\n      \"MONDAY\",\n      \"TUESDAY\",\n      \"WEDNESDAY\",\n      \"THURSDAY\",\n      \"FRIDAY\",\n      \"SATURDAY\",\n      \"SUNDAY\"\n    ],\n    \"bands\": [\n      \"MORNING\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals — 내 계약 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "내 계약 목록\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id} — 계약·슬롯·작업·VM 상태",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}"
+              ],
+              "query": []
+            },
+            "description": "계약·슬롯·작업·VM 상태\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/cancel — 예약 취소",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "cancel"
+              ],
+              "query": []
+            },
+            "description": "예약 취소\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/return — 최종 반납 접수",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "return"
+              ],
+              "query": []
+            },
+            "description": "최종 반납 접수\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/credential-resets — 암호 재설정 접수",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/credential-resets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "credential-resets"
+              ],
+              "query": []
+            },
+            "description": "암호 재설정 접수\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/credential — 본인 적용 완료 암호 재조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/credential",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "credential"
+              ],
+              "query": []
+            },
+            "description": "본인 적용 완료 암호 재조회\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/connection — 시간·관측·접근 경로 검증 후 접속 안내",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/connection",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "connection"
+              ],
+              "query": []
+            },
+            "description": "시간·관측·접근 경로 검증 후 접속 안내\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/events — 감사 타임라인",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "events"
+              ],
+              "query": []
+            },
+            "description": "감사 타임라인\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/return-verifications — 항목별 반납 검증",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/return-verifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "return-verifications"
+              ],
+              "query": []
+            },
+            "description": "항목별 반납 검증\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/notifications — 내 서비스 알림",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "query": []
+            },
+            "description": "내 서비스 알림\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/notifications/{id}/read — 본인 알림 읽음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/{{notificationId}}/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "{{notificationId}}",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "본인 알림 읽음\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "item": [
+        {
+          "name": "GET /api/v1/admin/rentals — 관리자 전체 계약 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "관리자 전체 계약 목록\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/rentals/{id}/force-return — 관리자 사유 필수 강제 반납",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/force-return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "force-return"
+              ],
+              "query": []
+            },
+            "description": "관리자 사유 필수 강제 반납\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/categories — 카테고리 등록",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "categories"
+              ],
+              "query": []
+            },
+            "description": "카테고리 등록\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"새 분류 이름\",\n  \"description\": \"실제 분류 설명\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/servers — 서버 등록 — 최초 UNKNOWN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers"
+              ],
+              "query": []
+            },
+            "description": "서버 등록 — 최초 UNKNOWN\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 1,\n  \"displayName\": \"실제 장비 이름\",\n  \"nodeName\": \"REPLACE_NODE_NAME\",\n  \"cpuModel\": \"REPLACE_CPU\",\n  \"memoryGb\": 64,\n  \"gpuModel\": \"REPLACE_GPU\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/admin/servers — 관리자 장비·자원 pool 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers"
+              ],
+              "query": []
+            },
+            "description": "관리자 장비·자원 pool 조회\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id}/status — 점검·격리·상태 변경",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "description": "점검·격리·상태 변경\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"status\": \"MAINTENANCE\",\n  \"reason\": \"개발 환경 점검\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/jobs/{id}/retry — 현재 의도의 실패 작업 재시도",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/jobs/{{jobId}}/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "jobs",
+                "{{jobId}}",
+                "retry"
+              ],
+              "query": []
+            },
+            "description": "현재 의도의 실패 작업 재시도\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/admin/events — 관리자 감사 로그",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "관리자 감사 로그\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id} — 서버 표시 정보 전체 편집. 진행 대여 중 표시명만 변경",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}"
+              ],
+              "query": []
+            },
+            "description": "서버 표시 정보 전체 편집. 진행 대여 중 표시명만 변경\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"categoryId\": 1,\n  \"displayName\": \"SE-Server-01\",\n  \"cpuModel\": \"Intel Xeon\",\n  \"memoryGb\": 128,\n  \"gpuModel\": \"RTX 3090 x2\",\n  \"reason\": \"장비 표시 정보 갱신\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/v1/admin/servers/{id} — 서버 등록 논리 삭제. 물리 장비·VM 변경 없음",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{serverDeleteKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}"
+              ],
+              "query": []
+            },
+            "description": "서버 등록 논리 삭제. 물리 장비·VM 변경 없음\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"reason\": \"대여 장비 운영 종료\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id}/configuration — 실제 장비 자원·접속 설정. 활성 대여 자원 존재 시 변경 금지",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/configuration",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "configuration"
+              ],
+              "query": []
+            },
+            "description": "실제 장비 자원·접속 설정. 활성 대여 자원 존재 시 변경 금지\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"vmSubnet\": \"192.168.101.0/24\",\n  \"ipPoolStart\": \"192.168.101.10\",\n  \"ipPoolEnd\": \"192.168.101.100\",\n  \"vmidStart\": 2000,\n  \"vmidEnd\": 2999,\n  \"gpuMappingRef\": \"REPLACE_REAL_GPU_MAPPING\",\n  \"publicSshHost\": \"192.0.2.10\",\n  \"publicSshPort\": 2201,\n  \"reason\": \"실제 정보로 바꾼 뒤 등록\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/servers/{id}/templates — 관리자 검증 템플릿 승인·활성화",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "templates"
+              ],
+              "query": []
+            },
+            "description": "관리자 검증 템플릿 승인·활성화\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"templateVmid\": 1000,\n  \"imageHash\": \"REPLACE_VERIFIED_IMAGE_HASH\",\n  \"driverVersion\": \"REPLACE_DRIVER_VERSION\",\n  \"reason\": \"실제 템플릿 검증 후 승인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/jobs/{id}/reconcile — 만료·이전 의도의 실행 작업에 실제 종료 확인을 반영",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/jobs/{{jobId}}/reconcile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "jobs",
+                "{{jobId}}",
+                "reconcile"
+              ],
+              "query": []
+            },
+            "description": "만료·이전 의도의 실행 작업에 실제 종료 확인을 반영\n 관리자 권한 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"commandId\": \"{{commandId}}\",\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"terminalConfirmed\": false,\n  \"accessBlocked\": false,\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"reason\": \"실제 Agent·PVE 확인 내용을 기록\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/rentals/{id}/prepare-now — 관리자: 기존 예약의 준비 작업만 즉시 실행 대상으로 전환",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/prepare-now",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "prepare-now"
+              ],
+              "query": []
+            },
+            "description": "관리자: 기존 예약의 준비 작업만 즉시 실행 대상으로 전환\n소유자·장비·version·예약 상태·기존 PREPARE 한 건·다른 자원 소유 및 전환 시간을 확인한다. 이용 시작 시각은 유지하고 준비 구간 blockedStart만 확장한다. 기존 작업을 재사용하며 worker claim 전에는 RESERVED를 유지한다.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"serverId\": {{serverId}},\n  \"memberId\": {{memberId}},\n  \"reason\": \"소유자·장비·시각 확인 후 요청\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/rentals/{id}/start-now — 관리자: 준비 완료 예약의 첫 이용 시작을 현재로 앞당김",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/start-now",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "start-now"
+              ],
+              "query": []
+            },
+            "description": "관리자: 준비 완료 예약의 첫 이용 시작을 현재로 앞당김\n소유자·장비·version·실제 준비 완료·시간 충돌을 확인하고 기존 첫 START 작업을 재사용한다. 실제 worker 관측 전에는 ACTIVE나 접속 가능을 가정하지 않는다.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"serverId\": {{serverId}},\n  \"memberId\": {{memberId}},\n  \"reason\": \"소유자·장비·시각 확인 후 요청\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/admin/rentals/{id}/resource-lock — 관리자: 소유 자원 잠금·VMID·IP·현재 PREPARE 시도 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/resource-lock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "resource-lock"
+              ],
+              "query": []
+            },
+            "description": "관리자: 소유 자원 잠금·VMID·IP·현재 PREPARE 시도 조회\n\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/rentals/{id}/resource-lock/reconcile — 관리자: 동일 소유자의 논리 자원 잠금 UNKNOWN → HELD 복구",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/resource-lock/reconcile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "resource-lock",
+                "reconcile"
+              ],
+              "query": []
+            },
+            "description": "관리자: 동일 소유자의 논리 자원 잠금 UNKNOWN → HELD 복구\ngpuEnabled=false·PROVISIONING·현재 PREPARE FAILED·장비 RUNNING 작업 없음·기존 소유권/세대/VMID/IP/manifest 일치가 필수. 120초 이내 Windows 실제 확인 결과를 관리자가 증언하고 감사 기록에 보존한다. 물리 GPU 상태를 검증하거나 자원을 FREE로 해제하지 않으며 VM·실행 결과·배정·세대는 유지한다. 별도의 공식 retry 후 worker가 자동 claim한다.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"serverId\": {{serverId}},\n  \"jobId\": {{jobId}},\n  \"commandId\": \"{{commandId}}\",\n  \"allocationId\": {{allocationId}},\n  \"vmid\": {{vmid}},\n  \"ipLeaseId\": {{ipLeaseId}},\n  \"ip\": \"{{ip}}\",\n  \"gpuGeneration\": {{gpuGeneration}},\n  \"evidence\": {\n    \"observedAt\": \"REPLACE_ACTUAL_OBSERVED_AT\",\n    \"recoveryReference\": \"REPLACE_WINDOWS_RECOVERY_REFERENCE\",\n    \"vmState\": \"STOPPED\",\n    \"ownershipConfirmed\": false,\n    \"activeTaskCount\": 1,\n    \"unknownExecutionCount\": 1,\n    \"accessBlocked\": false,\n    \"details\": \"실제 확인 결과로 교체. 증거 확인 전에는 보내지 마세요.\"\n  },\n  \"reason\": \"동일 소유자의 논리 자원 잠금을 증거에 따라 복구\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WORKER",
+      "item": [
+        {
+          "name": "GET /api/internal/jobs — 실행 시각 도래 작업",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs"
+              ],
+              "query": []
+            },
+            "description": "실행 시각 도래 작업\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/claim — 작업 소유권 확보",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/claim",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "claim"
+              ],
+              "query": []
+            },
+            "description": "작업 소유권 확보\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/heartbeat — 현재 명령 시도의 lease 갱신",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/heartbeat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "heartbeat"
+              ],
+              "query": []
+            },
+            "description": "현재 명령 시도의 lease 갱신\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/internal/jobs/{id}/pending-credential — 작업 전용 암호 전달",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/pending-credential?workerId={{workerId}}&commandId={{commandId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "pending-credential"
+              ],
+              "query": [
+                {
+                  "key": "workerId",
+                  "value": "{{workerId}}",
+                  "disabled": false
+                },
+                {
+                  "key": "commandId",
+                  "value": "{{commandId}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "작업 전용 암호 전달\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/credential-applied — 실제 암호 적용 결과",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/credential-applied",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "credential-applied"
+              ],
+              "query": []
+            },
+            "description": "실제 암호 적용 결과\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"desiredRevision\": {{desiredRevision}},\n  \"credentialVersion\": {{credentialVersion}},\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"passed\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/observation — 준비·VM 작업 관측 결과",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/observation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "observation"
+              ],
+              "query": []
+            },
+            "description": "준비·VM 작업 관측 결과\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"desiredRevision\": {{desiredRevision}},\n  \"vmid\": {{vmid}},\n  \"ip\": \"{{ip}}\",\n  \"gpuGeneration\": {{gpuGeneration}},\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"vmState\": \"UNKNOWN\",\n  \"healthPassed\": false,\n  \"accessEnabled\": false,\n  \"hostKeyFingerprint\": null,\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"gpuDetached\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/return-verification — 소유 자원 반납 검증 결과",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/return-verification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "return-verification"
+              ],
+              "query": []
+            },
+            "description": "소유 자원 반납 검증 결과\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"desiredRevision\": {{desiredRevision}},\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"items\": [\n    {\n      \"kind\": \"ACCESS_BLOCKED\",\n      \"passed\": null,\n      \"evidence\": {\n        \"checked\": false\n      }\n    },\n    {\n      \"kind\": \"VM_ABSENT\",\n      \"passed\": null,\n      \"evidence\": {\n        \"vmid\": {{vmid}}\n      }\n    },\n    {\n      \"kind\": \"VOLUMES_ABSENT\",\n      \"passed\": null,\n      \"evidence\": {\n        \"checkedIds\": []\n      }\n    },\n    {\n      \"kind\": \"SNIPPETS_ABSENT\",\n      \"passed\": null,\n      \"evidence\": {\n        \"checkedIds\": []\n      }\n    },\n    {\n      \"kind\": \"INGRESS_ABSENT\",\n      \"passed\": null,\n      \"evidence\": {\n        \"checkedIds\": []\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/internal/inventory — worker 장비 배정 확인 — 비밀 제외",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/inventory",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "inventory"
+              ],
+              "query": []
+            },
+            "description": "worker 장비 배정 확인 — 비밀 제외\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/internal/health-targets — 주기적 관측 대상과 현재 접근 허용 여부",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/health-targets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "health-targets"
+              ],
+              "query": []
+            },
+            "description": "주기적 관측 대상과 현재 접근 허용 여부\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/servers/{id}/observation — 관리자 점검 상태와 분리된 실제 서버 관측",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/servers/{{serverId}}/observation",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "servers",
+                "{{serverId}}",
+                "observation"
+              ],
+              "query": []
+            },
+            "description": "관리자 점검 상태와 분리된 실제 서버 관측\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"status\": \"UNKNOWN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/lifecycle/tick — 슬롯 START/STOP·만료 RETURN 의도 생성. 기본 5초 자동 실행",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/lifecycle/tick",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "lifecycle",
+                "tick"
+              ],
+              "query": []
+            },
+            "description": "슬롯 START/STOP·만료 RETURN 의도 생성. 기본 5초 자동 실행\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/internal/jobs/{id}/context — 유효한 작업 소유자의 장비·템플릿·자원 문맥",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/context?workerId={{workerId}}&commandId={{commandId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "context"
+              ],
+              "query": [
+                {
+                  "key": "workerId",
+                  "value": "{{workerId}}",
+                  "disabled": false
+                },
+                {
+                  "key": "commandId",
+                  "value": "{{commandId}}",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "유효한 작업 소유자의 장비·템플릿·자원 문맥\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/resources — VMID/IP/GPU 할당·재사용. 외부 생성 전에 호출",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/resources",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "resources"
+              ],
+              "query": []
+            },
+            "description": "VMID/IP/GPU 할당·재사용. 외부 생성 전에 호출\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/manifest — 소유 자원 목록 추가. 빈 배열은 기존 목록을 지우지 않음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/manifest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "manifest"
+              ],
+              "query": []
+            },
+            "description": "소유 자원 목록 추가. 빈 배열은 기존 목록을 지우지 않음\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"volumeIds\": [],\n  \"snippetIds\": [],\n  \"ingressRuleIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/failure — 작업 실패·불명 결과 기록. 자원 해제 없음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/failure",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "failure"
+              ],
+              "query": []
+            },
+            "description": "작업 실패·불명 결과 기록. 자원 해제 없음\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"desiredRevision\": {{desiredRevision}},\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"reasonCode\": \"AGENT_TIMEOUT\",\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"outcomeKnown\": false,\n  \"accessBlocked\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/rentals/{id}/health — 현재 revision·GPU generation의 주기적 VM 관측",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/rentals/{{rentalId}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "rentals",
+                "{{rentalId}}",
+                "health"
+              ],
+              "query": []
+            },
+            "description": "현재 revision·GPU generation의 주기적 VM 관측\n 별도 worker 토큰 필요.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"desiredRevision\": {{desiredRevision}},\n  \"vmid\": {{vmid}},\n  \"gpuGeneration\": {{gpuGeneration}},\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"vmState\": \"UNKNOWN\",\n  \"healthPassed\": false,\n  \"accessEnabled\": false,\n  \"hostKeyFingerprint\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/internal/jobs/{id}/dispatch-deferred — worker: Agent 전송 전 작업을 지연하거나 이전 의도를 종료",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/internal/jobs/{{jobId}}/dispatch-deferred",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "jobs",
+                "{{jobId}}",
+                "dispatch-deferred"
+              ],
+              "query": []
+            },
+            "description": "worker: Agent 전송 전 작업을 지연하거나 이전 의도를 종료\n해당 commandId의 Agent 작업이 로컬 영속 저장소에 없음을 worker가 확인한 경우에만 호출한다. 현재 시도는 PENDING으로 10초 지연하고 이전 revision은 SUPERSEDED로 종료한다. 자원 소유권과 세대·실제 VM은 변경하지 않는다.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{workerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workerId\": \"{{workerId}}\",\n  \"commandId\": \"{{commandId}}\",\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"dispatchNotStarted\": false,\n  \"reasonCode\": \"PREFLIGHT_RECHECK\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DEMO_AUTH",
+      "item": [
+        {
+          "name": "POST /formLogin — SEBoard 형태의 데모 폼 로그인",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/formLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formLogin"
+              ],
+              "query": []
+            },
+            "description": "SEBoard 형태의 데모 폼 로그인\nDEMO_AUTH_ENABLED=true 전용. 실제 SEBoard 인증 연결은 별도. 데모 안내 참고.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}"
+                },
+                {
+                  "key": "largeLogin",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /refresh — 갱신 토큰 회전·이전 토큰 재사용 거부",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "refresh"
+              ],
+              "query": []
+            },
+            "description": "갱신 토큰 회전·이전 토큰 재사용 거부\nDEMO_AUTH_ENABLED=true 전용. 실제 SEBoard 인증 연결은 별도. 데모 안내 참고.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /logoutProc — 현재 로그인 세션 폐기",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/logoutProc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logoutProc"
+              ],
+              "query": []
+            },
+            "description": "현재 로그인 세션 폐기\nDEMO_AUTH_ENABLED=true 전용. 실제 SEBoard 인증 연결은 별도. 데모 안내 참고.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /mypage — 현재 회원·복수 역할·내부 ID 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mypage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mypage"
+              ],
+              "query": []
+            },
+            "description": "현재 회원·복수 역할·내부 ID 조회\nDEMO_AUTH_ENABLED=true 전용. 실제 SEBoard 인증 연결은 별도. 데모 안내 참고.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/demo/scenarios — 본인 발표 시나리오와 DEMO 서버 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/scenarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "scenarios"
+              ],
+              "query": []
+            },
+            "description": "본인 발표 시나리오와 DEMO 서버 조회\nDEMO_AUTH_ENABLED=true 전용. 실제 SEBoard 인증 연결은 별도. 데모 안내 참고.\n실제 장비 보고 예시는 UNKNOWN으로 둔다. 실측 없이 성공으로 바꾸지 않는다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

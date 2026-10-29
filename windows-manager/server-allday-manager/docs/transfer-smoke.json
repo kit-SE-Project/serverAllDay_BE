@@ -1,0 +1,58 @@
+{
+  "executedAt": "2026-10-27T08:09:04.891255+00:00",
+  "environment": "macOS / temporary extracted ZIP / fake backend",
+  "privateDataIncluded": false,
+  "windowsExecutionVerified": false,
+  "realHardwareVerified": false,
+  "runtimeHashes": {
+    "manager/__init__.py": "4eb8e9a4270bdab172e35fb4331da1a08f76fc256fb9e800777abdbcb314c3b3",
+    "manager/agent.py": "7423eca17f248f121d3cf46fde89a87c7a7d3916654c3133aa3234cabaa15a06",
+    "manager/common.py": "545c6abea5564c1b0520fc9ddd189d6e892a65bfd5373bd6a791d654d235d6a9",
+    "manager/demo.py": "c9729d38893cd749ff55624fb8d846debd7f2e1e2e7ade293d452bca201d294d",
+    "manager/helper_client.py": "c8e2b47f956f1ca8be40db3dc37b4e7650083d628576e80129417c5d49b6bda1",
+    "manager/helper_driver.py": "17a8f6db80a8b2102cff082a690c86c24a05b8baea800dc58bee488858d36c80",
+    "manager/proxmox.py": "e5522a28c761d3728e282a2dcd5e3fb6758cf4b693909091043d102d290a6e6f",
+    "manager/server.py": "100e020408e8b95aa052f962561f90ae4fdcb0d4bc440528dcd560aeb8d164ab",
+    "manager/store.py": "07fec41e73cdb18675ce1e3da12f8475b7f4d2523ab0697a09e71bc7bf028b21",
+    "manager/worker.py": "e58564f2875c20a20216ee72a2168b9bec073d51426b9aec051b2022e50bbea3",
+    "scripts/local.py": "9425b06fe6aeb9b359b07766892d1e0a7957426ebecc1c869c42a15eeff3e8eb"
+  },
+  "checks": [
+    {
+      "name": "관리 서버만 압축 해제, 인접 백엔드 코드 없음",
+      "status": "PASSED"
+    },
+    {
+      "name": "별도 연결 파일로 처음 설정",
+      "status": "PASSED"
+    },
+    {
+      "name": "check-config는 작업 DB를 만들거나 장비를 실행하지 않음",
+      "status": "PASSED"
+    },
+    {
+      "name": "run 터미널 프로세스와 모의 백엔드 연결",
+      "status": "PASSED"
+    },
+    {
+      "name": "별도 터미널 status",
+      "status": "PASSED"
+    },
+    {
+      "name": "별도 터미널 stop",
+      "status": "PASSED"
+    },
+    {
+      "name": "run 정상 종료와 작업 기록 유지",
+      "status": "PASSED"
+    },
+    {
+      "name": "옮긴 폴더에서 재실행",
+      "status": "PASSED"
+    },
+    {
+      "name": "현재 터미널 Ctrl+C 종료",
+      "status": "PASSED"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "changedAt": "2026-10-27T16:29:25.881376+09:00",
+  "runtimeMode": "REAL_TEST",
+  "counts": {
+    "accounts": 3,
+    "users": 2,
+    "admins": 1,
+    "servers": 1,
+    "demoServers": 0,
+    "rentals": 0,
+    "jobs": 0,
+    "vmInstances": 0,
+    "templates": 0,
+    "categories": 1
+  },
+  "actualServer": {
+    "id": 57,
+    "nodeName": "001",
+    "memoryGb": 2,
+    "gpuModel": "Intel UHD Graphics 630",
+    "cpuModel": "미확인",
+    "status": "UNKNOWN"
+  },
+  "keptAccounts": [
+    {
+      "login_id": "admin@demo.local",
+      "member_id": 10002
+    },
+    {
+      "login_id": "junseok@demo.local",
+      "member_id": 10000
+    },
+    {
+      "login_id": "student2@demo.local",
+      "member_id": 10001
+    }
+  ],
+  "preChangeBackupCreated": true,
+  "preChangeBackupSha256": "126207a0750cc32701a91febabe6511f5f88728b41f6037b742f994c3a4cae2f",
+  "presentationSeedEnabled": false,
+  "embeddedSimulationWorkerEnabled": false,
+  "realHardwareVerified": false,
+  "httpVerifiedAt": "2026-10-27T16:31:59.057986+09:00",
+  "publicBackendUrl": "https://herbal-ribcage-basics.ngrok-free.dev",
+  "httpChecks": [
+    "public backend and database UP",
+    "junseok@demo.local: login/roles/one-real-node/empty-rentals/approved-preview/admin-scope",
+    "student2@demo.local: login/roles/one-real-node/empty-rentals/approved-preview/admin-scope",
+    "admin@demo.local: login/roles/one-real-node/empty-rentals/approved-preview/admin-scope",
+    "worker inventory contains only actual node 001"
+  ],
+  "liveServerView": {
+    "id": 57,
+    "categoryId": 10,
+    "displayName": "대여 컴퓨터 001",
+    "nodeName": "001",
+    "cpuModel": "미확인",
+    "memoryGb": 2,
+    "gpuModel": "Intel UHD Graphics 630",
+    "status": "UNKNOWN",
+    "observedStatus": "UNKNOWN",
+    "observedAt": null,
+    "inventorySource": "MANUAL",
+    "version": 1,
+    "reservationAllowed": false
+  },
+  "afterRestartCounts": {
+    "accounts": 3,
+    "demoServers": 0,
+    "rentals": 0,
+    "jobs": 0,
+    "vmInstances": 0,
+    "templates": 0
+  }
+}

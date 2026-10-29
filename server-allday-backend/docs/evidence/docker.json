@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-10-07",
+  "composeSyntax": "PASSED",
+  "engineVersion": "28.3.3",
+  "buildAndRun": "NOT_VERIFIED",
+  "stage": "postgres:16 image download",
+  "reason": "Download did not complete during bounded verification; this attempt was interrupted. No containers were reported for the isolated verification project.",
+  "installedLocalRuntime": "VERIFIED_SEPARATELY"
+}

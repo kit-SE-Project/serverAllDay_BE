@@ -1,0 +1,855 @@
+{
+  "_meta": {
+    "kind": "SIMULATED_UI_FIXTURES",
+    "realHardwareVerified": false,
+    "secretsIncluded": false,
+    "note": "화면별 독립 시나리오이며 DB seed나 실제 응답 캡처가 아니다. mockNow 기준으로 렌더링한다. reasonCode/step은 작업 구현 후 계약을 맞춘다."
+  },
+  "scenarios": [
+    {
+      "name": "예약 저장",
+      "mockNow": "2026-10-06T03:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RESERVED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 0,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "PENDING",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "준비 중",
+      "mockNow": "2026-10-08T06:05:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "PROVISIONING",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 1,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "RUNNING",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "준비 실패",
+      "mockNow": "2026-10-08T06:10:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "PROVISIONING",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": "PREPARE_FAILED",
+          "version": 2,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "FAILED",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "PREPARE_FAILED"
+            }
+          ],
+          "vm": null
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "시작 전 준비 완료",
+      "mockNow": "2026-10-08T06:30:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "READY",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 2,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "SUCCEEDED",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "RUNNING",
+            "observedAt": "2026-10-08T06:30:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "사용 중이지만 실제 접속 경로 미설정",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "ACTIVE",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 3,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "ACTIVE"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "SUCCEEDED",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "RUNNING",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "CONNECTION_ROUTE_NOT_CONFIGURED"
+        }
+      }
+    },
+    {
+      "name": "슬롯 사이 보존",
+      "mockNow": "2026-10-09T00:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RETAINED",
+          "retainedReason": "BETWEEN_SLOTS",
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 4,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "COMPLETED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "SUCCEEDED",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "STOPPED",
+            "observedAt": "2026-10-09T00:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "반납 중",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RETURNING",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 1,
+          "reasonCode": "USER_RETURN",
+          "version": 4,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "RETURN",
+              "status": "RUNNING",
+              "step": "VERIFY_RETURN",
+              "desiredRevision": 1,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "USER_RETURN"
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "STOPPED",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "반납 실패",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RETURNING",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 1,
+          "reasonCode": "RETURN_VERIFICATION_FAILED",
+          "version": 5,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "RETURN",
+              "status": "FAILED",
+              "step": "VERIFY_RETURN",
+              "desiredRevision": 1,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "RETURN_VERIFICATION_FAILED"
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "STOPPED",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "반납 검증 불명",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RETURNING",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 1,
+          "reasonCode": "RETURN_VERIFICATION_UNKNOWN",
+          "version": 5,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "SCHEDULED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "RETURN",
+              "status": "FAILED",
+              "step": "VERIFY_RETURN",
+              "desiredRevision": 1,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "RETURN_VERIFICATION_UNKNOWN"
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "UNKNOWN",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "반납 완료",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RETURNED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 1,
+          "reasonCode": null,
+          "version": 5,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "CANCELLED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "CANCELLED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "RETURN",
+              "status": "SUCCEEDED",
+              "step": "VERIFY_RETURN",
+              "desiredRevision": 1,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "DELETED",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "자원 생성 전 취소",
+      "mockNow": "2026-10-06T03:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "CANCELLED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 1,
+          "reasonCode": "USER_CANCEL",
+          "version": 1,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "CANCELLED"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "CANCELLED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "SUPERSEDED",
+              "step": "PREPARE",
+              "desiredRevision": 1,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "USER_CANCEL"
+            }
+          ],
+          "vm": null
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY"
+        }
+      }
+    },
+    {
+      "name": "암호 적용 불명",
+      "mockNow": "2026-10-08T08:00:00Z",
+      "detail": {
+        "statusCode": 200,
+        "body": {
+          "id": 101,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "ACTIVE",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T07:00:00Z",
+          "contractEnd": "2026-10-09T14:00:00Z",
+          "purpose": "화면 개발용 가상 계약",
+          "desiredRevision": 0,
+          "reasonCode": "CREDENTIAL_APPLY_UNKNOWN",
+          "version": 4,
+          "createdAt": "2026-10-06T03:00:00Z",
+          "slots": [
+            {
+              "id": 1001,
+              "startAt": "2026-10-08T07:00:00Z",
+              "endAt": "2026-10-08T14:00:00Z",
+              "blockedStart": "2026-10-08T07:00:00Z",
+              "blockedEnd": "2026-10-08T14:00:00Z",
+              "state": "ACTIVE"
+            },
+            {
+              "id": 1002,
+              "startAt": "2026-10-09T07:00:00Z",
+              "endAt": "2026-10-09T14:00:00Z",
+              "blockedStart": "2026-10-09T07:00:00Z",
+              "blockedEnd": "2026-10-09T14:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 201,
+              "type": "PREPARE",
+              "status": "FAILED",
+              "step": "PREPARE",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T06:00:00Z",
+              "reasonCode": "CREDENTIAL_APPLY_UNKNOWN"
+            }
+          ],
+          "vm": {
+            "vmid": 2000,
+            "ip": "192.168.101.10",
+            "state": "RUNNING",
+            "observedAt": "2026-10-08T08:00:00Z",
+            "hostKeyFingerprint": "SHA256:MOCK_ONLY_NOT_A_REAL_HOST_KEY"
+          }
+        }
+      },
+      "connection": {
+        "statusCode": 200,
+        "body": {
+          "available": false,
+          "reason": "CREDENTIAL_STATE_UNKNOWN"
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "statusCode": 401,
+      "body": {
+        "status": 401,
+        "code": "UNAUTHENTICATED",
+        "message": "인증이 필요합니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 403,
+      "body": {
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "본인 계약만 이용할 수 있습니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 409,
+      "body": {
+        "status": 409,
+        "code": "SLOT_CONFLICT",
+        "message": "다른 예약과 시간이 겹칩니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 409,
+      "body": {
+        "status": 409,
+        "code": "INSUFFICIENT_SWITCH_TIME",
+        "message": "VM 전환 준비 시간이 부족합니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 409,
+      "body": {
+        "status": 409,
+        "code": "VERSION_CONFLICT",
+        "message": "계약 상태가 변경되었습니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 409,
+      "body": {
+        "status": 409,
+        "code": "CREDENTIAL_STATE_UNKNOWN",
+        "message": "실제 암호 적용 상태 확인이 필요합니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 422,
+      "body": {
+        "status": 422,
+        "code": "IDEMPOTENCY_KEY_REUSED",
+        "message": "같은 키에 다른 요청 내용을 사용할 수 없습니다.",
+        "requestId": "mock-request-001"
+      }
+    },
+    {
+      "statusCode": 503,
+      "body": {
+        "status": 503,
+        "code": "SERVER_UNAVAILABLE",
+        "message": "서버 상태를 확인할 수 없습니다.",
+        "requestId": "mock-request-001"
+      }
+    }
+  ],
+  "reservationRequest": {
+    "serverId": 1,
+    "purpose": "화면 개발용 가상 계약",
+    "rule": {
+      "from": "2026-10-08",
+      "to": "2026-10-09",
+      "weekdays": [
+        "THURSDAY",
+        "FRIDAY"
+      ],
+      "bands": [
+        "AFTERNOON"
+      ]
+    }
+  }
+}

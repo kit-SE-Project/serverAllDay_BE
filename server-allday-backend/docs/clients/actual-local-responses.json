@@ -1,0 +1,506 @@
+{
+  "capturedAt": "2026-10-07T12:30:29.551184+09:00",
+  "scope": "REAL_HTTP_DEMO_INVENTORY",
+  "realHardwareVerified": false,
+  "tokensIncluded": false,
+  "examples": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/health",
+        "authRole": "NONE",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "db86186c-db78-4795-83f3-4641bdcd2ba2",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "UP",
+          "database": "UP",
+          "vmIntegration": "NOT_VERIFIED"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/categories",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "dacb0d43-a703-4186-a009-d48af9d22d68",
+          "Cache-Control": "no-store"
+        },
+        "body": [
+          {
+            "id": 1,
+            "name": "개발용 GPU 서버",
+            "description": "실장비가 아닌 로컬 API 시험용 인벤토리",
+            "version": 0
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/servers",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "09fd3bd5-f205-48ec-92d7-c44188346dd1",
+          "Cache-Control": "no-store"
+        },
+        "body": [
+          {
+            "id": 1,
+            "categoryId": 1,
+            "displayName": "연습 서버 1",
+            "nodeName": "demo-node-1",
+            "cpuModel": "DEMO CPU",
+            "memoryGb": 64,
+            "gpuModel": "DEMO GPU",
+            "status": "AVAILABLE",
+            "observedStatus": "UNKNOWN",
+            "observedAt": "2026-10-06T09:23:30.192523Z",
+            "inventorySource": "DEMO",
+            "version": 0,
+            "reservationAllowed": true
+          },
+          {
+            "id": 2,
+            "categoryId": 1,
+            "displayName": "연습 서버 2",
+            "nodeName": "demo-node-2",
+            "cpuModel": "DEMO CPU",
+            "memoryGb": 64,
+            "gpuModel": "DEMO GPU",
+            "status": "AVAILABLE",
+            "observedStatus": "UNKNOWN",
+            "observedAt": "2026-10-06T09:23:30.192523Z",
+            "inventorySource": "DEMO",
+            "version": 0,
+            "reservationAllowed": true
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rental-previews",
+        "authRole": "student",
+        "body": {
+          "serverId": 1,
+          "purpose": "API 전달 문서 응답 예시",
+          "slots": [
+            {
+              "startAt": "2026-10-09T08:00:00+09:00",
+              "endAt": "2026-10-09T15:00:00+09:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "3a101fa7-1e9b-41da-8da2-7d3f89b6170c",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "serverAvailable": true,
+          "minimumSwitchSeconds": 3600,
+          "serverId": 1,
+          "conflicts": [],
+          "slots": [
+            {
+              "startAt": "2026-10-08T23:00:00Z",
+              "endAt": "2026-10-09T06:00:00Z"
+            }
+          ],
+          "horizonPolicy": "CALENDAR_TWO_MONTHS",
+          "canReserve": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals",
+        "authRole": "student",
+        "body": {
+          "serverId": 1,
+          "purpose": "API 전달 문서 응답 예시",
+          "slots": [
+            {
+              "startAt": "2026-10-09T08:00:00+09:00",
+              "endAt": "2026-10-09T15:00:00+09:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "X-Request-Id": "962ce830-02b5-4dee-8ee3-c0baec60e0cd",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "RESERVED",
+          "id": 2,
+          "version": 0,
+          "desiredRevision": 0,
+          "jobId": 2,
+          "slots": [
+            {
+              "startAt": "2026-10-08T23:00:00Z",
+              "endAt": "2026-10-09T06:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals",
+        "authRole": "student",
+        "body": {
+          "serverId": 1,
+          "purpose": "API 전달 문서 응답 예시",
+          "slots": [
+            {
+              "startAt": "2026-10-09T08:00:00+09:00",
+              "endAt": "2026-10-09T15:00:00+09:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "X-Request-Id": "29acde50-f8a9-4d45-8294-36ed4f0d9fbb",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "id": 2,
+          "jobId": 2,
+          "slots": [
+            {
+              "endAt": "2026-10-09T06:00:00Z",
+              "startAt": "2026-10-08T23:00:00Z"
+            }
+          ],
+          "status": "RESERVED",
+          "version": 0,
+          "desiredRevision": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "f10ff63a-4f2f-4c36-898e-6dc5c52399af",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "id": 2,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RESERVED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T23:00:00Z",
+          "contractEnd": "2026-10-09T06:00:00Z",
+          "purpose": "API 전달 문서 응답 예시",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 0,
+          "createdAt": "2026-10-07T03:30:29.492008Z",
+          "slots": [
+            {
+              "id": 2,
+              "startAt": "2026-10-08T23:00:00Z",
+              "endAt": "2026-10-09T06:00:00Z",
+              "blockedStart": "2026-10-08T23:00:00Z",
+              "blockedEnd": "2026-10-09T06:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 2,
+              "type": "PREPARE",
+              "status": "PENDING",
+              "step": "QUEUED",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T22:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2/connection",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "c4955315-921d-486c-9ecd-4a9dce94cd3c",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+          "available": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2",
+        "authRole": "otherStudent",
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "X-Request-Id": "b673e3a6-9200-49f3-80e3-51123368d1da",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "requestId": "b673e3a6-9200-49f3-80e3-51123368d1da",
+          "code": "FORBIDDEN",
+          "message": "본인 계약만 이용할 수 있습니다.",
+          "status": 403
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals",
+        "authRole": "otherStudent",
+        "body": {
+          "serverId": 1,
+          "purpose": "API 전달 문서 응답 예시",
+          "slots": [
+            {
+              "startAt": "2026-10-09T08:00:00+09:00",
+              "endAt": "2026-10-09T15:00:00+09:00"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "X-Request-Id": "f708e6c0-24c6-418c-9c3b-798c67695842",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "requestId": "f708e6c0-24c6-418c-9c3b-798c67695842",
+          "code": "SLOT_CONFLICT",
+          "message": "다른 예약과 겹치거나 VM 전환 준비 시간이 부족합니다.",
+          "status": 409
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2",
+        "authRole": "NONE",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "X-Request-Id": "dccad0bc-efe1-4eaa-a018-f083807df7ce",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "requestId": "dccad0bc-efe1-4eaa-a018-f083807df7ce",
+          "code": "UNAUTHENTICATED",
+          "message": "유효한 인증 토큰이 필요합니다.",
+          "status": 401
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "8e5ae8ba-16b2-4b07-ad91-d29a0e984139",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "id": 2,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "RESERVED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T23:00:00Z",
+          "contractEnd": "2026-10-09T06:00:00Z",
+          "purpose": "API 전달 문서 응답 예시",
+          "desiredRevision": 0,
+          "reasonCode": null,
+          "version": 0,
+          "createdAt": "2026-10-07T03:30:29.492008Z",
+          "slots": [
+            {
+              "id": 2,
+              "startAt": "2026-10-08T23:00:00Z",
+              "endAt": "2026-10-09T06:00:00Z",
+              "blockedStart": "2026-10-08T23:00:00Z",
+              "blockedEnd": "2026-10-09T06:00:00Z",
+              "state": "SCHEDULED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 2,
+              "type": "PREPARE",
+              "status": "PENDING",
+              "step": "QUEUED",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T22:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/rentals/2/cancel",
+        "authRole": "student",
+        "body": {
+          "expectedVersion": 0,
+          "reason": "문서 예시 확인 종료"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "70123805-ea2b-4b23-8abf-4c8e2af8d4d3",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "id": 2,
+          "status": "CANCELLED",
+          "version": 1,
+          "desiredRevision": 1,
+          "jobId": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/rentals/2",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "9606a775-1364-47a0-8e71-fff6b9ac686f",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "id": 2,
+          "memberId": 1001,
+          "serverId": 1,
+          "status": "CANCELLED",
+          "retainedReason": null,
+          "contractStart": "2026-10-08T23:00:00Z",
+          "contractEnd": "2026-10-09T06:00:00Z",
+          "purpose": "API 전달 문서 응답 예시",
+          "desiredRevision": 1,
+          "reasonCode": "USER_CANCEL",
+          "version": 1,
+          "createdAt": "2026-10-07T03:30:29.492008Z",
+          "slots": [
+            {
+              "id": 2,
+              "startAt": "2026-10-08T23:00:00Z",
+              "endAt": "2026-10-09T06:00:00Z",
+              "blockedStart": "2026-10-08T23:00:00Z",
+              "blockedEnd": "2026-10-09T06:00:00Z",
+              "state": "CANCELLED"
+            }
+          ],
+          "jobs": [
+            {
+              "id": 2,
+              "type": "PREPARE",
+              "status": "SUPERSEDED",
+              "step": "INVALIDATED",
+              "desiredRevision": 0,
+              "retryCount": 0,
+              "nextRunAt": "2026-10-08T22:00:00Z",
+              "reasonCode": null
+            }
+          ],
+          "vm": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/servers/1/availability?from=2026-10-09T08%3A00%3A00%2B09%3A00&to=2026-10-09T15%3A00%3A00%2B09%3A00",
+        "authRole": "student",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "c17f297f-ed61-46df-9463-6521388c5375",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "inventorySource": "DEMO",
+          "minimumSwitchSeconds": 3600,
+          "serverId": 1,
+          "from": "2026-10-08T23:00:00Z",
+          "reservationAllowed": true,
+          "to": "2026-10-09T06:00:00Z",
+          "blockedSlots": []
+        }
+      }
+    }
+  ]
+}

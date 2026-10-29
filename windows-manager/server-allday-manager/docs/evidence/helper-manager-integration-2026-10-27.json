@@ -1,0 +1,43 @@
+{
+  "implementedAt": "2026-10-27",
+  "implementation": "NODE_HELPER_V02",
+  "tests": 54,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "helperStateMachine": "Unmodified team-provided v0.2 fixture, SimulationHost",
+  "pveApi": "FAKE",
+  "sshTransport": "FAKE",
+  "actualWindowsVerified": false,
+  "realVmLifecycleVerified": false,
+  "sourceHashes": {
+    "manager/__init__.py": "4eb8e9a4270bdab172e35fb4331da1a08f76fc256fb9e800777abdbcb314c3b3",
+    "manager/agent.py": "7423eca17f248f121d3cf46fde89a87c7a7d3916654c3133aa3234cabaa15a06",
+    "manager/common.py": "545c6abea5564c1b0520fc9ddd189d6e892a65bfd5373bd6a791d654d235d6a9",
+    "manager/demo.py": "c9729d38893cd749ff55624fb8d846debd7f2e1e2e7ade293d452bca201d294d",
+    "manager/helper_client.py": "c8e2b47f956f1ca8be40db3dc37b4e7650083d628576e80129417c5d49b6bda1",
+    "manager/helper_driver.py": "17a8f6db80a8b2102cff082a690c86c24a05b8baea800dc58bee488858d36c80",
+    "manager/proxmox.py": "e5522a28c761d3728e282a2dcd5e3fb6758cf4b693909091043d102d290a6e6f",
+    "manager/server.py": "100e020408e8b95aa052f962561f90ae4fdcb0d4bc440528dcd560aeb8d164ab",
+    "manager/store.py": "07fec41e73cdb18675ce1e3da12f8475b7f4d2523ab0697a09e71bc7bf028b21",
+    "manager/worker.py": "e58564f2875c20a20216ee72a2168b9bec073d51426b9aec051b2022e50bbea3",
+    "scripts/demo_e2e.py": "d255ff816161394b51271d7315a732c3836dd83025fd63752d8ed99f01ff2827",
+    "scripts/gateway.py": "4bad8aa198d5de55ca1ea10a835691f92dfa6c25af64b2ad6f668d37867e2ea4",
+    "scripts/local.py": "9425b06fe6aeb9b359b07766892d1e0a7957426ebecc1c869c42a15eeff3e8eb",
+    "scripts/package_transfer.py": "05a0cacc6595b81b5470d8d50e93367536056d12bebdbf8b752eab9e5917103a",
+    "scripts/probe_equipment.py": "4e5cad437ccb10c4245537b8d734c0a6fa6931ab0ba19a324d6573cbe7388a0c",
+    "scripts/test.py": "8e9f53c8eed9efb5a3818014722baeff7455f62e8d8f40d68dfa4f64b9ddc4c7",
+    "scripts/test_transfer.py": "ba6c55da5620e94d9ae9c3c65ea184a47a55b8250a1f241400cde10795880b35"
+  },
+  "actualBackendUrl": "https://herbal-ribcage-basics.ngrok-free.dev",
+  "backendDataChangedThisTurn": false,
+  "liveServerId": 57,
+  "nodeName": "pve01",
+  "pending": [
+    "Windows source/config update and equipment probe",
+    "Confirmed free IP/VMID ranges",
+    "Student SSH route",
+    "Template image identifier and backend approval",
+    "Real VM/SSH/STOP/RETURN acceptance test"
+  ]
+}

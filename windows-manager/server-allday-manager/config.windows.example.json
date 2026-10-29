@@ -1,0 +1,42 @@
+{
+  "mode": "DEMO",
+  "backend_url": "https://REPLACE.ngrok-free.app",
+  "worker_id": "manager-computer-1",
+  "worker_token": "REPLACE_FROM_BACKEND_PRIVATE_WORKER_TOKEN",
+  "agent_token": "REPLACE_WITH_DISTINCT_RANDOM_32_BYTE_TOKEN",
+  "bind": "127.0.0.1",
+  "port": 19090,
+  "state_path": ".local/state.sqlite3",
+  "server_ids": [],
+  "allow_real_mutations": false,
+  "network_isolation_confirmed": false,
+  "proxmox": {
+    "url": "https://192.168.64.20:8006",
+    "token_id": "allday@pve!manager",
+    "token_secret": "REPLACE_PRIVATE_PVE_TOKEN_SECRET",
+    "ca_file": "C:/ServerAllday/private/pve-root-ca.pem"
+  },
+  "nodes": {
+    "REPLACE_BACKEND_SERVER_ID": {
+      "node_name": "REPLACE_NODE",
+      "gpu_enabled": true,
+      "gpu_mapping": "REPLACE_GPU_MAPPING",
+      "gateway": "REPLACE_VM_GATEWAY_IP",
+      "public_ssh_port": 2201
+    }
+  },
+  "gateway_command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "allday-gateway@192.168.64.20",
+    "sudo",
+    "-n",
+    "python3",
+    "/opt/server-allday-manager/scripts/gateway.py",
+    "--settings",
+    "/etc/server-allday-gateway.json"
+  ]
+}

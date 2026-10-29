@@ -1,0 +1,35 @@
+{
+  "runtimeMode": "REAL_TEST",
+  "apiOperations": 36,
+  "privateRuntimeDataIncluded": false,
+  "files": [
+    {
+      "path": "API_LIST.md",
+      "sha256": "6ed35ea8319d5ade0f01b989d9b7593caca56a3f5e2c208d1ab474d2f9f74e6f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "df8f48c4b784d416fc0b334cf7185f52b87bfd68339f11ef2c3be4285b710e53"
+    },
+    {
+      "path": "connection-checks.json",
+      "sha256": "9490ff6cec6bd50c690c3635d0c107e357bec82a0e79010ea4be9facfecad132"
+    },
+    {
+      "path": "demo-api.js",
+      "sha256": "b25788f6d804f1d6581a6f2c95258368480928704cec8f189e8fb0952b1ab94d"
+    },
+    {
+      "path": "frontend-openapi.json",
+      "sha256": "ea920310d54b82a936f7f5525d19d0bbd27c24ec3b53ab61c776f3b8ecf4d0fb"
+    },
+    {
+      "path": "frontend.postman_collection.json",
+      "sha256": "19e400aba946e34fd0e3d49df3c6968bd0da09593cb1d370e1ffc3154f1123ec"
+    },
+    {
+      "path": "server-current.json",
+      "sha256": "918f60dade47f348b854266e99c12cbdc1066f07203bbed31d5be631038173f6"
+    }
+  ]
+}

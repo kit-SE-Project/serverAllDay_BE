@@ -1,0 +1,75 @@
+{
+  "verifiedAt": "2026-10-27T16:08:15.521273+09:00",
+  "publicBackendUrl": "https://herbal-ribcage-basics.ngrok-free.dev",
+  "upstream": "http://127.0.0.1:18082",
+  "checks": [
+    {
+      "check": "local backend and database",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "existing ngrok tunnel to backend",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://localhost:3000",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://127.0.0.1:3000",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://localhost:3001",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://127.0.0.1:3001",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://localhost:5173",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "frontend preflight",
+      "origin": "http://127.0.0.1:5173",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "worker authentication",
+      "status": "PASSED",
+      "httpStatus": 200
+    },
+    {
+      "check": "internal API rejects unauthenticated request",
+      "status": "PASSED",
+      "httpStatus": 401
+    }
+  ],
+  "sourceUpdatedAndRestarted": true,
+  "embeddedDemoWorkerEnabled": false,
+  "inventoryBySource": {
+    "DEMO": 8,
+    "MANUAL": 1
+  },
+  "recentNgrokInternalTraffic": [],
+  "realHardwareVerified": false,
+  "managerPolling200Observed": false,
+  "physicalBackupFilesVerified": 2371,
+  "numberedCacheCopiesPreserved": 11,
+  "logicalBackupArchiveReadable": true
+}

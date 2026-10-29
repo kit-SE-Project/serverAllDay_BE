@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-10-23T11:42:29.245075+09:00",
+  "backendHosting": "Mac + ngrok, retained",
+  "sshKeys": "Completed per user report; no regeneration",
+  "backendTests": {
+    "tests": 94,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "configurationToolTests": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0
+  },
+  "contractOperations": 52,
+  "capturedHttpContractValidation": {
+    "testResponses": 331,
+    "operationsCovered": 42,
+    "frontendHistoricalExamples": 27,
+    "passed": true
+  },
+  "liveBackendRestarted": false,
+  "databaseMigrationsAdded": false,
+  "rentalComputerRegistered": false,
+  "realHardwareVerified": false,
+  "pending": [
+    "Actual rental-computer inventory and template values",
+    "Application of updated backend source at an appropriate restart",
+    "Windows adapter integration and joint physical-equipment tests"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-10-29T06:48:53.711442+00:00",
+  "upstreamManagerCommit": "356f303f3928f2074718bc02e2bfa5f44084fba8",
+  "backendTests": {
+    "tests": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "managerTests": {
+    "tests": 167,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtimeProfileTests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "authenticationRequired": true,
+  "testAuthNoExpiry": "explicit REAL_TEST runtime setting",
+  "cycle": {
+    "passed": true,
+    "database": "capdi_test",
+    "physicalHardwareVerified": false,
+    "pveAndGuest": "SIMULATED",
+    "backendWorkerAgentHelperContract": "VERIFIED",
+    "cycles": [
+      {
+        "rentalId": 1,
+        "memberId": 10000,
+        "vmid": 2000,
+        "ip": "10.10.0.10",
+        "status": "RETURNED",
+        "verification": "PASS",
+        "resourceReuse": false
+      },
+      {
+        "rentalId": 2,
+        "memberId": 10001,
+        "vmid": 2000,
+        "ip": "10.10.0.10",
+        "status": "RETURNED",
+        "verification": "PASS",
+        "resourceReuse": true
+      }
+    ],
+    "timeline": [
+      {
+        "rentalId": 1,
+        "stage": "RESERVED",
+        "atKST": "2026-10-29T15:50:43.914179+09:00"
+      },
+      {
+        "rentalId": 1,
+        "stage": "ACTIVE",
+        "atKST": "2026-10-29T15:50:45.634086+09:00"
+      },
+      {
+        "rentalId": 1,
+        "stage": "RETURNED",
+        "atKST": "2026-10-29T15:50:45.864881+09:00"
+      },
+      {
+        "rentalId": 2,
+        "stage": "RESERVED",
+        "atKST": "2026-10-29T15:50:46.047677+09:00"
+      },
+      {
+        "rentalId": 2,
+        "stage": "ACTIVE",
+        "atKST": "2026-10-29T15:50:46.559884+09:00"
+      },
+      {
+        "rentalId": 2,
+        "stage": "RETURNED",
+        "atKST": "2026-10-29T15:50:46.890231+09:00"
+      }
+    ]
+  },
+  "windowsExecutionVerified": false,
+  "physicalHardwareVerified": false
+}

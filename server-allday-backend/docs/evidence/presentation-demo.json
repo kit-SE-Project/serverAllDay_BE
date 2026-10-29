@@ -1,0 +1,129 @@
+{
+  "executedAt": "2026-10-14T12:04:15.204012+09:00",
+  "database": "real PostgreSQL / capdi_demo",
+  "authentication": "real BCrypt / signed JWT / database roles and sessions",
+  "equipment": "SIMULATED; no SSH or Proxmox execution",
+  "rawSecretsIncluded": false,
+  "checks": [
+    {
+      "name": "폼 로그인 junseok@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "폼 로그인 admin@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "폼 로그인 student2@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "폼 로그인 guest@demo.local",
+      "status": "PASSED"
+    },
+    {
+      "name": "복수 역할·별도 회원 매핑",
+      "status": "PASSED"
+    },
+    {
+      "name": "브라우저에서 읽을 수 있는 401",
+      "status": "PASSED"
+    },
+    {
+      "name": "일반 회원 관리자 접근 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "관리자 장비 조회",
+      "status": "PASSED"
+    },
+    {
+      "name": "발표 데이터 및 SIMULATED 표시",
+      "status": "PASSED"
+    },
+    {
+      "name": "미인증 회원 예약 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "미리보기",
+      "status": "PASSED"
+    },
+    {
+      "name": "실제 DB 예약 생성",
+      "status": "PASSED"
+    },
+    {
+      "name": "동일 요청 재전송",
+      "status": "PASSED"
+    },
+    {
+      "name": "경쟁 예약 충돌",
+      "status": "PASSED"
+    },
+    {
+      "name": "타인 예약 조회 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "연결된 데모 worker를 통한 ACTIVE 전환",
+      "status": "PASSED"
+    },
+    {
+      "name": "시뮬레이션 접속 정보",
+      "status": "PASSED"
+    },
+    {
+      "name": "적용된 VM 암호 조회",
+      "status": "PASSED"
+    },
+    {
+      "name": "관리자도 타인 암호 조회 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "암호 재설정 접수",
+      "status": "PASSED"
+    },
+    {
+      "name": "새 암호 적용·조회",
+      "status": "PASSED"
+    },
+    {
+      "name": "반납 접수",
+      "status": "PASSED"
+    },
+    {
+      "name": "5항목 시뮬레이션 반납 검증",
+      "status": "PASSED"
+    },
+    {
+      "name": "반납 후 암호 조회 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "사용자 JWT로 worker 접근 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "refresh의 access 대용 사용 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "토큰 갱신",
+      "status": "PASSED"
+    },
+    {
+      "name": "이전 refresh 재사용 차단",
+      "status": "PASSED"
+    },
+    {
+      "name": "로그아웃",
+      "status": "PASSED"
+    },
+    {
+      "name": "로그아웃 후 access 차단",
+      "status": "PASSED"
+    }
+  ]
+}

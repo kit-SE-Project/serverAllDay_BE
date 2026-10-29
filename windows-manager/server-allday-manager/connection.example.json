@@ -1,0 +1,4 @@
+{
+  "backend_url": "https://REPLACE_WITH_REACHABLE_BACKEND_ADDRESS",
+  "worker_token": "REPLACE_FROM_BACKEND_PRIVATE_WORKER_TOKEN"
+}

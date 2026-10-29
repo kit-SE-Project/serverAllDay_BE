@@ -1,0 +1,24 @@
+{
+  "executedAt": "2026-10-07T12:28:20.044138+09:00",
+  "scope": "LOCAL_API_DB_ONLY",
+  "databaseDownHttpStatus": 503,
+  "databaseDownErrorCode": "DATABASE_UNAVAILABLE",
+  "databaseInterruptionAndRecoverySeconds": 0.743,
+  "apiDatabaseRestartSeconds": 4.703,
+  "trackedTableCountsUnchanged": true,
+  "trackedTables": [
+    "rental",
+    "rental_slot",
+    "job",
+    "rental_event",
+    "vm_credential",
+    "idempotency_record",
+    "flyway_schema_history"
+  ],
+  "finalHealth": {
+    "status": "UP",
+    "database": "UP",
+    "vmIntegration": "NOT_VERIFIED"
+  },
+  "realHardwareE2E": false
+}

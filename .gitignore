@@ -1,0 +1,52 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Runtime state and private machine configuration
+.local/
+.runtime/
+private/
+/tools/proxmox/local/
+.env
+.env.*
+!.env.example
+*.private.json
+manager-connection.json
+*.sqlite3*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.pid
+*.process.lock
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Generated distributions (tracked installation packages stay tracked)
+artifacts/
+dist/
+build/
+*.zip
+*.zip.sha256
+*.tar.gz
+*.deb
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Backend build and private data
+target/
+*.dump
+*.bak

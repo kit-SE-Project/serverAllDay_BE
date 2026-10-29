@@ -1,0 +1,219 @@
+{
+  "reviewedOn": "2026-10-23",
+  "implementationVersion": "0.2.0",
+  "source": "User-provided Server_Allday_Node_Helper_StarterPack 2",
+  "originalModified": false,
+  "environment": {
+    "os": "macOS",
+    "python": "3.11.0"
+  },
+  "unitTests": {
+    "total": 56,
+    "passed": 54,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0
+  },
+  "skippedReason": "Two opt-in Linux kernel integration tests; not run on macOS",
+  "simulation": {
+    "ok": true,
+    "mode": "simulation",
+    "switchCount": 20
+  },
+  "distributionIntegrity": {
+    "manifestEntriesVerified": 44,
+    "debSourceFilesCompared": 35,
+    "debSourceFilesMatch": true,
+    "debControlFiles": [
+      "./control"
+    ],
+    "debSha256": "9d83633e2dedc8d8d75b5d42d2e870133e94cffac3ba1fbbde1a6910f70fd64c"
+  },
+  "verifiedFiles": [
+    {
+      "path": "00_먼저읽기.md",
+      "sha256": "2ddaf1b5900642ef4c78298b36538cf090fc9671f0926062aa13be0111ec8a19"
+    },
+    {
+      "path": "docs/API.md",
+      "sha256": "1a38d9c4cabbbc4c531533e17d460a822ce8df3a43a20c739b0ddea42fff29be"
+    },
+    {
+      "path": "docs/INSTALL.md",
+      "sha256": "eb633b78f0c36cd68035f227c80611f438742c1a0247d4c1c9c3207b564a90e8"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "sha256": "34050f4fc40a2192f9f5c7c7a1a68b0e919461a00ff1fbbff8719330df185930"
+    },
+    {
+      "path": "docs/WINDOWS_INTEGRATION.md",
+      "sha256": "004565790b75a35d51708b3efa2dd806d54f80198e788672d9af6009552d175f"
+    },
+    {
+      "path": "install/server-allday-node-helper_0.2.0_all.deb",
+      "sha256": "9d83633e2dedc8d8d75b5d42d2e870133e94cffac3ba1fbbde1a6910f70fd64c"
+    },
+    {
+      "path": "source/node-helper/.gitignore",
+      "sha256": "75521368afcb5cdceda4025ce49a27907811654fcfb8ef7ba96222afd7e40e9f"
+    },
+    {
+      "path": "source/node-helper/README.md",
+      "sha256": "e41c804181bf3e514f14d0d7b9da609f4f0309c9301947c5f25bdafe962ac09d"
+    },
+    {
+      "path": "source/node-helper/build_deb.py",
+      "sha256": "39068c5322e21d03b371355f780b97782fe0e92459fde0bb9765806cfa5a09d6"
+    },
+    {
+      "path": "source/node-helper/config/dev.json",
+      "sha256": "76af13d77a860b949360d4e58f8b547e801152a22b6d91d78b65b788ea4ca23f"
+    },
+    {
+      "path": "source/node-helper/config/proxmox.example.json",
+      "sha256": "fb55a4f919f8985858a2f151decdce3aecb224de50f1182d2228e444ad40409b"
+    },
+    {
+      "path": "source/node-helper/deploy/allday-node-helper",
+      "sha256": "eb98a6af2e429082fec5404d3863fb9f08e110579c7897c7da63be78566147df"
+    },
+    {
+      "path": "source/node-helper/deploy/allday-node-helper-bootstrap.service",
+      "sha256": "ffd2a2f818726a957ebe7c59957fa7ef4132cb9cdd79edd3ae79796eaaee3476"
+    },
+    {
+      "path": "source/node-helper/deploy/install.py",
+      "sha256": "ee5391d606299f7db1af76b5cd36e7abb9b70253eddc2c037ff3ef229ecd0692"
+    },
+    {
+      "path": "source/node-helper/docs/API.md",
+      "sha256": "1a38d9c4cabbbc4c531533e17d460a822ce8df3a43a20c739b0ddea42fff29be"
+    },
+    {
+      "path": "source/node-helper/docs/INSTALL.md",
+      "sha256": "eb633b78f0c36cd68035f227c80611f438742c1a0247d4c1c9c3207b564a90e8"
+    },
+    {
+      "path": "source/node-helper/docs/VERIFICATION.md",
+      "sha256": "34050f4fc40a2192f9f5c7c7a1a68b0e919461a00ff1fbbff8719330df185930"
+    },
+    {
+      "path": "source/node-helper/docs/WINDOWS_INTEGRATION.md",
+      "sha256": "004565790b75a35d51708b3efa2dd806d54f80198e788672d9af6009552d175f"
+    },
+    {
+      "path": "source/node-helper/examples/register.json",
+      "sha256": "dd5da023f22d92302f7c54235a69eedcff6838e23b6af07e5dcdac020006bfa9"
+    },
+    {
+      "path": "source/node-helper/examples/status.json",
+      "sha256": "55b51629e7b3ed4c9817a6073006eb6edbb6889411613b057436eecf3e2f8673"
+    },
+    {
+      "path": "source/node-helper/integration/__init__.py",
+      "sha256": "9bf3e517f67305184057118ae50890856ccdd942b21759f82145ee33dbab0aa8"
+    },
+    {
+      "path": "source/node-helper/integration/windows_adapter.py",
+      "sha256": "dbd7034fad80fbb76c55f862afbdb82ce5b6893041cbd7fea79e6e6bedbf3373"
+    },
+    {
+      "path": "source/node-helper/node_helper/__init__.py",
+      "sha256": "4520369008737453d8d4c35429e867aa6ba7075317ea32cf74d2724e90108df4"
+    },
+    {
+      "path": "source/node-helper/node_helper/cli.py",
+      "sha256": "3648dc58d868bf06a0637310d0c600aec6979444290f36e51960febfe4e64515"
+    },
+    {
+      "path": "source/node-helper/node_helper/config.py",
+      "sha256": "25be7e6b851e9aa7d55dbb7b580a9958ac91a5f64e611e11c910e2ec22088a90"
+    },
+    {
+      "path": "source/node-helper/node_helper/errors.py",
+      "sha256": "2a53b0e0148d4a204345851279f508125dbb2df17b47269cb2a80d58e00d1f33"
+    },
+    {
+      "path": "source/node-helper/node_helper/files.py",
+      "sha256": "be063059f0b10c103bfc8b914ce04361c306785388fa09dea81606039fe42017"
+    },
+    {
+      "path": "source/node-helper/node_helper/host.py",
+      "sha256": "a4377e1c253b7d4828dfb1ab9810c3c9cffab8c5e05fd31fa82e3e36fd4a00e4"
+    },
+    {
+      "path": "source/node-helper/node_helper/rules.py",
+      "sha256": "d336d594b2b6bb4f1ee697d812ed89341b3fc8e440fbf5da99ed5de540ff3763"
+    },
+    {
+      "path": "source/node-helper/node_helper/service.py",
+      "sha256": "c0f1d906eaace8cb24b2d145653f2defefc9d015dd9312ab34a566720cc1cdd4"
+    },
+    {
+      "path": "source/node-helper/node_helper/snippets.py",
+      "sha256": "c448d3ec172f2e35c986336aba6406f77f1e935b7b962ada9a739300888cb031"
+    },
+    {
+      "path": "source/node-helper/node_helper/store.py",
+      "sha256": "66cebcccc12b3815581f703f52c8a647a930539a1377f45d1641828121ac7bfb"
+    },
+    {
+      "path": "source/node-helper/node_helper/validation.py",
+      "sha256": "8409c486ccbef99303ef41ac165b705dc6742e98253333022706aa5de627110b"
+    },
+    {
+      "path": "source/node-helper/package_release.py",
+      "sha256": "597d7e72c03acca07adf2f3c698187f47d24bfd4eef78d6649446633d0e48c22"
+    },
+    {
+      "path": "source/node-helper/run_demo.py",
+      "sha256": "fca0aa0dbb8405bb320456fedac3d352b3492dfb6d50d29f0d1a1be2257ce1f0"
+    },
+    {
+      "path": "source/node-helper/run_helper.py",
+      "sha256": "77f7a5426b97e1452fc0e9766257632830ca2b9eb6aabb96b4453cf6394c27d1"
+    },
+    {
+      "path": "source/node-helper/tests/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "source/node-helper/tests/linux_netns_check.py",
+      "sha256": "4fb3397114acf684db35b2aeb453a474f95b7d8a74dde446027e4537ef43c07b"
+    },
+    {
+      "path": "source/node-helper/tests/linux_network_actor.py",
+      "sha256": "f45bc336865c99a6108e6c00caf2b883ce57353c2aea7ffdd7a06bbe9175f5bc"
+    },
+    {
+      "path": "source/node-helper/tests/linux_packet_check.py",
+      "sha256": "977d94153735e5dd2e540901dc87daf3102631633285ea11c579470c9c5ea205"
+    },
+    {
+      "path": "source/node-helper/tests/test_adapter.py",
+      "sha256": "a551fc1c46a1a44c8c030f9e450845bd8030dc9c4d6839b980ddc43029ee04a3"
+    },
+    {
+      "path": "source/node-helper/tests/test_helper.py",
+      "sha256": "39e1a725398a792e831aa146c6a1deff1dc1a9899ca1f0279a4fd379083c71fb"
+    },
+    {
+      "path": "source/node-helper/tests/test_host.py",
+      "sha256": "b8cd3fae9f2275e13b4ebb8945a61aef1289acc7070b79bf665f3eb140f365f1"
+    },
+    {
+      "path": "source/node-helper/tests/test_linux_kernel.py",
+      "sha256": "37bf3f4760e9b99f100d6d9470cc78d2fe4e6ee5f89e169c74330769d3440831"
+    }
+  ],
+  "realHardwareVerified": false,
+  "windowsManagerIntegrated": false,
+  "notPerformed": [
+    "Production install or firewall activation",
+    "Windows service integration",
+    "Real Proxmox SSH/API mutations",
+    "Real kernel packet timeout test",
+    "Ubuntu password login, GPU or Jupyter on physical rental equipment"
+  ]
+}

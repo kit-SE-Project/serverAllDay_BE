@@ -1,0 +1,678 @@
+{
+  "executedAt": "2026-10-29T06:49:53.385687+00:00",
+  "tests": 167,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "environment": "macOS / Python 3.10; Windows execution and real Proxmox not yet verified",
+  "cases": [
+    {
+      "name": "test_config_encoding.ConfigEncodingTests.test_load_utf8_and_bom_preserves_korean_path",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_config_encoding.ConfigEncodingTests.test_start_reads_unicode_config_without_starting_duplicate",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_config_encoding.ConfigEncodingTests.test_status_reads_unicode_config",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_actual_agent_error_code_is_reported_without_changing_uncertainty_flags",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_existing_agent_operation_prevents_false_not_dispatched_claim",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_legacy_blocked_predispatch_record_is_recovered_once",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_lost_claim_response_with_expired_lease_uses_positive_no_dispatch_evidence",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_lost_deferral_response_keeps_claim_for_replay",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_one_claim_per_server_keeps_start_from_overtaking_prepare",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_preflight_conflict_releases_execution_lease_without_submitting_vm_work",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_dispatch_deferral.DispatchDeferralTests.test_temporary_server_observation_failure_also_defers",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_equipment_probe.EquipmentProbeTests.test_missing_real_settings_are_reported_without_changing_demo_configuration",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_equipment_probe.EquipmentProbeTests.test_probe_uses_read_only_requests_and_omits_template_passwords",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_cloud_init_failure_disabled_or_invalid_response_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_deprecation_only_cloud_init_done_is_allowed",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_guest_command_timeout_fails_closed",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_guest_exec_polls_the_exact_pid_with_guard",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_invalid_pid_or_truncated_output_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_late_ip_assignment_is_polled_instead_of_single_shot_failure",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_missing_ip_and_cloud_init_are_bounded",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_guest_readiness.GuestReadinessTests.test_running_cloud_init_is_not_ready_even_when_agent_is_up",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_backend_access_revoked_closes_and_never_renews",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_backend_disconnect_closes_using_saved_revision",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_cleanup_unknown_never_releases_resource_or_emits_pass",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_cloud_init_and_disk_flush_precede_access_open",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_expired_lease_uses_disable_then_apply_after_fresh_authorization",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_failed_sync_cannot_open_student_access",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_foreign_vm_is_never_changed_or_deleted",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_graceful_shutdown_failure_does_not_fall_back_to_force_stop",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_hash_matches_ubuntu_format_and_not_plaintext",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_health_renews_with_new_command_without_new_generation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_helper_simulation_response_is_rejected_in_production_client",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_immutable_workflow_survives_store_reopen_and_is_not_rebased",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_lost_helper_response_reuses_exact_persisted_request",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_missing_pool_rights_rejected_before_any_helper_mutation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_new_prepare_attempt_reuses_preserved_snippets_after_rejected_clone",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_new_return_attempt_after_delete_resumes_cleanup_without_second_delete",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_newer_remote_revision_cannot_be_overwritten_by_old_health",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_prepare_creates_snippets_clones_starts_and_opens_with_original_helper",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_prepare_passes_pool_to_clone_after_pool_permission_check",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_prepare_resume_keeps_registered_disks_and_exact_snippet_hash",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_return_before_any_allocation_has_no_physical_side_effects",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_return_removes_owned_vm_volumes_snippets_then_verifies_before_release",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_return_replay_after_helper_release_reverifies_without_deleting_twice",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_return_then_another_rental_reuses_vmid_ip_without_pci_passthrough",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_returning_unallocated_future_rental_keeps_current_rentals_access",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_short_or_untrusted_windows_time_cannot_open_lease",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_stale_backend_revision_or_gpu_owner_cannot_renew",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_start_uses_graceful_shutdown_never_power_cut",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_helper_integration.HelperIntegrationTests.test_stop_start_keeps_same_vm_and_snippets_and_advances_helper_epoch_only_on_start",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_access_cannot_open_outside_authoritative_slot",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_another_command_cannot_use_busy_server",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_assignment_fence",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_authoritative_health_denial_closes_demo_access",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_backend_disconnect_closes_owned_demo_access",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_changed_command_payload_is_rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_claim_response_loss_replays_saved_claim_intent",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_concurrent_identical_commands_create_one_operation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_demo_full_lifecycle_retains_then_returns_owned_resources",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_demo_rejects_real_inventory",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_gateway_partial_open_retains_durable_expiry_cleanup_intent",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_http_agent_token_required_and_user_token_rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_ip_must_match_backend_allocation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_linux_gateway_cannot_open_without_independent_expiry_timer",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_linux_gateway_expiry_preserves_other_unexpired_owners",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_missing_and_invalid_address_fields_are_rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_non_start_operation_cannot_open_access",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_offline_check_rejects_invalid_port_and_missing_state_path",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_offline_configuration_check_does_not_contact_backend_or_create_store",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_prepare_stores_only_password_hash_and_replay_has_no_mutation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_pve_http_500_is_not_proof_that_vm_is_absent",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_pve_http_status_is_preserved_without_response_secrets",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_pve_ownership_fence_and_saved_upid_reuse",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_real_mode_requires_explicit_equipment_and_isolation_configuration",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_remote_http_and_credentials_in_url_rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_report_response_loss_replays_same_timestamp_and_payload",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_restart_marks_interrupted_mutation_unknown_and_blocks_server",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_second_process_cannot_recover_a_live_operation_store",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_secrets_and_bool_ids_rejected_from_operation_input",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_stale_revision_rejected_before_mutation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_start_claim_can_proceed_after_preparation_succeeds",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_start_claim_is_deferred_while_same_rental_prepare_is_incomplete",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_start_waits_until_successful_prepare_is_reported_to_backend",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_manager.ManagerTest.test_vm_owner_mismatch_never_changes_foreign_vm",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_audited_failure_preserves_registration_and_allows_new_prepare",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_check_only_preserves_unknown_and_never_leaks_password_hash",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_claimed_helper_or_live_task_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_clone_source_task_or_registered_effect_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_missing_snippet_or_uncertain_helper_evidence_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_pool_not_ready_or_not_empty_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_remaining_vm_and_disks_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_return_only_entry_point_cannot_resolve_prepare",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_prepare_recovery.PrepareRecoveryTests.test_valid_old_lease_blocks_recovery",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_existing_vm_with_passthrough_is_not_started",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_health_closes_access_if_passthrough_appears",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_prepare_clones_configures_starts_and_opens_without_pci",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_rejects_demo_or_backend_gpu_inventory",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_rejects_gpu_mapping_and_non_boolean_flag",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_stop_and_restart_do_not_delete_or_add_pci",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_cpu_template_with_any_passthrough_is_rejected_before_clone",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_explicit_cpu_setting_and_legacy_gpu_default",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_gpu_health_does_not_open_missing_or_wrong_mapping",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_cpu.CpuProxmoxTest.test_gpu_mode_still_attaches_and_detaches_expected_mapping",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_disabled_gpu_rejects_inherited_pci_before_start_or_network_update",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_legacy_gpu_mode_still_requires_matching_mapping",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_no_gpu_must_match_backend_and_requires_json_null_mapping",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_start_has_no_pci_configuration_and_preserves_nic_with_vmbr1",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_stop_verifies_all_owned_pci_devices_are_detached",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_proxmox_no_gpu.NoGpuProxmoxTests.test_stop_without_gpu_does_not_request_nonexistent_pci_deletion",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_delete_parameters_use_query_without_content_body",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_empty_delete_has_no_body",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_existing_query_and_lists_are_preserved",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_get_parameters_use_query",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_http_error_retains_status_without_echoing_body",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_pve_transport.PveTransportTests.test_post_and_put_keep_form_body",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_rental_pool.RentalPoolTests.test_clone_uses_scoped_persistent_pool",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_rental_pool.RentalPoolTests.test_legacy_configuration_without_pool_keeps_original_request",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_rental_pool.RentalPoolTests.test_missing_pool_permission_fails_closed",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_rental_pool.RentalPoolTests.test_pool_path_injection_and_empty_names_rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_rental_pool.RentalPoolTests.test_pool_permission_replaces_deleted_per_vm_acl_for_cloning",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_audit_different_rental_or_volume_checkpoint_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_deleted_vm_with_audited_partial_prepare_checkpoint_is_supported",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_failed_prepare_without_matching_audit_cannot_supply_manifest",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_helper_owner_changed_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_later_cleanup_phase_requires_different_recovery",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_read_only_probe_and_audited_failure_never_mark_return_success",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_registered_and_unregistered_remaining_volumes_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_running_failed_or_wrong_delete_task_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_tampered_delete_reference_cannot_unlock",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_vm_still_present_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_web_shell_or_open_ingress_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.DeletedReturnRecoveryTests.test_wrong_recovery_profile_does_not_accept_completed_delete",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_active_vm_and_task_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_backend_transport_error_is_not_lease_proof",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_check_only_has_no_mutation",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_helper_open_or_changed_generation_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_previous_delete_submission_and_task_history_require_other_procedure",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_remaining_mapping_is_refused_even_if_access_flag_false",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_resolution_is_idempotent",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_resolution_preserves_records_and_unlocks_only_with_failure_audit",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_stale_and_tampered_evidence_does_not_unlock",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_valid_old_lease_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_return_recovery.ReturnRecoveryTests.test_wrong_owner_and_changed_manifest_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_active_or_unfinished_task_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_audit_marks_failure_only_and_preserves_all_records",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_evidence_cannot_replace_recorded_task_upid",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_foreign_or_locked_vm_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_live_or_uncertain_lease_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_missing_or_extra_volume_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_missing_or_foreign_return_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_open_ingress_or_owner_drift_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_open_step_or_unexpected_effect_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_read_only_evidence_preserves_unknown_and_secrets",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_resolution_is_idempotent",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_return_changed_after_evidence_is_refused_atomically",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_start_recovery.StartRecoveryTests.test_return_revision_must_supersede_start",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_foreign_or_locked_vm_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_later_access_open_phase_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_live_or_uncertain_old_lease_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_missing_volume_or_snippet_is_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_open_access_and_helper_generation_drift_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_read_only_and_audited_failure_preserve_vm_resources_and_history",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_store_rejects_changed_effect_proof",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_store_rejects_changed_operation_and_preserves_unknown",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_started_prepare_recovery.StartedPrepareRecoveryTests.test_task_in_progress_and_failed_task_are_refused",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_worker_diagnostics.WorkerDiagnosticTests.test_arbitrary_remote_error_text_is_not_logged",
+      "status": "PASSED"
+    },
+    {
+      "name": "test_worker_diagnostics.WorkerDiagnosticTests.test_blocked_job_logs_public_code_without_context",
+      "status": "PASSED"
+    }
+  ]
+}

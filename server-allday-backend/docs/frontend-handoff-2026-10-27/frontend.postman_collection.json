@@ -1,0 +1,2769 @@
+{
+  "info": {
+    "name": "Server Allday frontend — REAL_TEST 2026-10-27",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "실제 장비 ID 57. 계정 3개 유지. 관리·예약 변경 요청은 개별 선택해 실행하고 전체 Runner는 사용하지 않습니다."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://herbal-ribcage-basics.ngrok-free.dev",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "junseok@demo.local",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "Demo1234!",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentTwoToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "serverId",
+      "value": "57",
+      "type": "string"
+    },
+    {
+      "key": "rentalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workerId",
+      "value": "eom-worker-1",
+      "type": "string"
+    },
+    {
+      "key": "commandId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expectedVersion",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "serverVersion",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "desiredRevision",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "credentialVersion",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "vmid",
+      "value": "2000",
+      "type": "string"
+    },
+    {
+      "key": "ip",
+      "value": "192.168.101.10",
+      "type": "string"
+    },
+    {
+      "key": "gpuGeneration",
+      "value": "0",
+      "type": "string"
+    },
+    {
+      "key": "bookingDate",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reservationKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "serverDeleteKey",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get('bookingDate')) {",
+          " const kst = new Date(Date.now() + 9*3600000 + 2*86400000);",
+          " pm.collectionVariables.set('bookingDate', kst.toISOString().slice(0,10));",
+          "}",
+          "if (!pm.collectionVariables.get('reservationKey')) pm.collectionVariables.set('reservationKey', pm.variables.replaceIn('{{$guid}}'));",
+          "if (!pm.collectionVariables.get('serverDeleteKey')) pm.collectionVariables.set('serverDeleteKey', pm.variables.replaceIn('{{$guid}}'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "PUBLIC",
+      "item": [
+        {
+          "name": "GET /health — DB 실행 확인. 실제 VM 검증 완료를 뜻하지 않음",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "description": "DB 실행 확인. 실제 VM 검증 완료를 뜻하지 않음\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DEMO_AUTH",
+      "item": [
+        {
+          "name": "POST /formLogin — SEBoard 형태의 데모 폼 로그인",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/formLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formLogin"
+              ],
+              "query": []
+            },
+            "description": "SEBoard 형태의 데모 폼 로그인\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}"
+                },
+                {
+                  "key": "largeLogin",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /refresh — 갱신 토큰 회전·이전 토큰 재사용 거부",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "refresh"
+              ],
+              "query": []
+            },
+            "description": "갱신 토큰 회전·이전 토큰 재사용 거부\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /logoutProc — 현재 로그인 세션 폐기",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/logoutProc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logoutProc"
+              ],
+              "query": []
+            },
+            "description": "현재 로그인 세션 폐기\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /mypage — 현재 회원·복수 역할·내부 ID 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mypage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mypage"
+              ],
+              "query": []
+            },
+            "description": "현재 회원·복수 역할·내부 ID 조회\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/demo/scenarios — 본인 발표 시나리오와 DEMO 서버 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/scenarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "scenarios"
+              ],
+              "query": []
+            },
+            "description": "본인 발표 시나리오와 DEMO 서버 조회\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "STUDENT_OR_ADMIN",
+      "item": [
+        {
+          "name": "GET /api/v1/me — 개발 인증 주체 확인",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me"
+              ],
+              "query": []
+            },
+            "description": "개발 인증 주체 확인\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/categories — 카테고리 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories"
+              ],
+              "query": []
+            },
+            "description": "카테고리 목록\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/servers — 서버 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "servers"
+              ],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "서버 목록\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/servers/{id}/availability — 예약 차단 구간",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/servers/{{serverId}}/availability?from={{bookingDate}}T00:00:00%2B09:00&to={{bookingDate}}T23:59:59%2B09:00",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "servers",
+                "{{serverId}}",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "{{bookingDate}}T00:00:00+09:00",
+                  "disabled": false
+                },
+                {
+                  "key": "to",
+                  "value": "{{bookingDate}}T23:59:59+09:00",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "예약 차단 구간\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rental-previews — 예약 미리보기 — 저장 없음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rental-previews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rental-previews"
+              ],
+              "query": []
+            },
+            "description": "예약 미리보기 — 저장 없음\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serverId\": {{serverId}},\n  \"purpose\": \"API 연결 확인\",\n  \"rule\": {\n    \"from\": \"{{bookingDate}}\",\n    \"to\": \"{{bookingDate}}\",\n    \"weekdays\": [\n      \"MONDAY\",\n      \"TUESDAY\",\n      \"WEDNESDAY\",\n      \"THURSDAY\",\n      \"FRIDAY\",\n      \"SATURDAY\",\n      \"SUNDAY\"\n    ],\n    \"bands\": [\n      \"MORNING\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals — 예약 확정 — VM 준비 완료와 구분",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{reservationKey}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals"
+              ],
+              "query": []
+            },
+            "description": "예약 확정 — VM 준비 완료와 구분\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serverId\": {{serverId}},\n  \"purpose\": \"API 연결 확인\",\n  \"rule\": {\n    \"from\": \"{{bookingDate}}\",\n    \"to\": \"{{bookingDate}}\",\n    \"weekdays\": [\n      \"MONDAY\",\n      \"TUESDAY\",\n      \"WEDNESDAY\",\n      \"THURSDAY\",\n      \"FRIDAY\",\n      \"SATURDAY\",\n      \"SUNDAY\"\n    ],\n    \"bands\": [\n      \"MORNING\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals — 내 계약 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "내 계약 목록\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id} — 계약·슬롯·작업·VM 상태",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}"
+              ],
+              "query": []
+            },
+            "description": "계약·슬롯·작업·VM 상태\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/cancel — 예약 취소",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "cancel"
+              ],
+              "query": []
+            },
+            "description": "예약 취소\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/return — 최종 반납 접수",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "return"
+              ],
+              "query": []
+            },
+            "description": "최종 반납 접수\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/rentals/{id}/credential-resets — 암호 재설정 접수",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/credential-resets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "credential-resets"
+              ],
+              "query": []
+            },
+            "description": "암호 재설정 접수\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/credential — 본인 적용 완료 암호 재조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/credential",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "credential"
+              ],
+              "query": []
+            },
+            "description": "본인 적용 완료 암호 재조회\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/connection — 시간·관측·접근 경로 검증 후 접속 안내",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/connection",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "connection"
+              ],
+              "query": []
+            },
+            "description": "시간·관측·접근 경로 검증 후 접속 안내\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/events — 감사 타임라인",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "events"
+              ],
+              "query": []
+            },
+            "description": "감사 타임라인\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/rentals/{id}/return-verifications — 항목별 반납 검증",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rentals/{{rentalId}}/return-verifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rentals",
+                "{{rentalId}}",
+                "return-verifications"
+              ],
+              "query": []
+            },
+            "description": "항목별 반납 검증\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/notifications — 내 서비스 알림",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "query": []
+            },
+            "description": "내 서비스 알림\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/notifications/{id}/read — 본인 알림 읽음",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/{{notificationId}}/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "{{notificationId}}",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "본인 알림 읽음\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "item": [
+        {
+          "name": "GET /api/v1/admin/rentals — 관리자 전체 계약 목록",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "관리자 전체 계약 목록\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/rentals/{id}/force-return — 관리자 사유 필수 강제 반납",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/rentals/{{rentalId}}/force-return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "rentals",
+                "{{rentalId}}",
+                "force-return"
+              ],
+              "query": []
+            },
+            "description": "관리자 사유 필수 강제 반납\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/categories — 카테고리 등록",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "categories"
+              ],
+              "query": []
+            },
+            "description": "카테고리 등록\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"새 분류 이름\",\n  \"description\": \"실제 분류 설명\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/servers — 서버 등록 — 최초 UNKNOWN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers"
+              ],
+              "query": []
+            },
+            "description": "서버 등록 — 최초 UNKNOWN\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 10,\n  \"displayName\": \"새 실제 장비 이름\",\n  \"nodeName\": \"REPLACE_CONFIRMED_NODE\",\n  \"cpuModel\": \"REPLACE_CONFIRMED_CPU\",\n  \"memoryGb\": {{newMemoryGb}},\n  \"gpuModel\": \"REPLACE_CONFIRMED_GPU\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/admin/servers — 관리자 장비·자원 pool 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers"
+              ],
+              "query": []
+            },
+            "description": "관리자 장비·자원 pool 조회\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id}/status — 점검·격리·상태 변경",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "description": "점검·격리·상태 변경\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"status\": \"MAINTENANCE\",\n  \"reason\": \"개발 환경 점검\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/jobs/{id}/retry — 현재 의도의 실패 작업 재시도",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/jobs/{{jobId}}/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "jobs",
+                "{{jobId}}",
+                "retry"
+              ],
+              "query": []
+            },
+            "description": "현재 의도의 실패 작업 재시도\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"reason\": \"개발 환경 연결 확인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /api/v1/admin/events — 관리자 감사 로그",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "관리자 감사 로그\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id} — 서버 표시 정보 전체 편집. 진행 대여 중 표시명만 변경",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}"
+              ],
+              "query": []
+            },
+            "description": "서버 표시 정보 전체 편집. 진행 대여 중 표시명만 변경\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"categoryId\": 10,\n  \"displayName\": \"대여 컴퓨터 001\",\n  \"cpuModel\": \"미확인\",\n  \"memoryGb\": 2,\n  \"gpuModel\": \"Intel UHD Graphics 630\",\n  \"reason\": \"실제 확인 사양 수정\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /api/v1/admin/servers/{id} — 서버 등록 논리 삭제. 물리 장비·VM 변경 없음",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{serverDeleteKey}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}"
+              ],
+              "query": []
+            },
+            "description": "서버 등록 논리 삭제. 물리 장비·VM 변경 없음\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"reason\": \"대여 장비 운영 종료\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /api/v1/admin/servers/{id}/configuration — 실제 장비 자원·접속 설정. 활성 대여 자원 존재 시 변경 금지",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/configuration",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "configuration"
+              ],
+              "query": []
+            },
+            "description": "실제 장비 자원·접속 설정. 활성 대여 자원 존재 시 변경 금지\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"vmSubnet\": \"10.10.0.0/24\",\n  \"ipPoolStart\": \"{{ipPoolStart}}\",\n  \"ipPoolEnd\": \"{{ipPoolEnd}}\",\n  \"vmidStart\": {{vmidStart}},\n  \"vmidEnd\": {{vmidEnd}},\n  \"gpuEnabled\": false,\n  \"gpuMappingRef\": null,\n  \"publicSshHost\": \"{{publicSshHost}}\",\n  \"publicSshPort\": {{publicSshPort}},\n  \"reason\": \"관리 서버의 실제 확인 값을 입력한 뒤 실행\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/servers/{id}/templates — 관리자 검증 템플릿 승인·활성화",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/servers/{{serverId}}/templates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "servers",
+                "{{serverId}}",
+                "templates"
+              ],
+              "query": []
+            },
+            "description": "관리자 검증 템플릿 승인·활성화\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{serverVersion}},\n  \"templateVmid\": 100,\n  \"imageHash\": \"{{imageHash}}\",\n  \"driverVersion\": \"{{driverVersion}}\",\n  \"reason\": \"검증한 실제 템플릿만 승인\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /api/v1/admin/jobs/{id}/reconcile — 만료·이전 의도의 실행 작업에 실제 종료 확인을 반영",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "ngrok-skip-browser-warning",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/jobs/{{jobId}}/reconcile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "jobs",
+                "{{jobId}}",
+                "reconcile"
+              ],
+              "query": []
+            },
+            "description": "만료·이전 의도의 실행 작업에 실제 종료 확인을 반영\n\n본문과 제약은 API_LIST.md 및 frontend-openapi.json을 따른다. 관리자 변경 요청은 수동 실행한다.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": {{expectedVersion}},\n  \"commandId\": \"{{commandId}}\",\n  \"observedAt\": \"{{$isoTimestamp}}\",\n  \"terminalConfirmed\": false,\n  \"accessBlocked\": false,\n  \"operationId\": \"REPLACE_ACTUAL_OPERATION_ID\",\n  \"reason\": \"실제 Agent·PVE 확인 내용을 기록\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300 && pm.response.code !== 204) {",
+                  " const b=pm.response.json();",
+                  " const save=(k,v)=>{pm.collectionVariables.set(k,v);pm.environment.set(k,v);};",
+                  " if (b.accessToken) {save('accessToken',b.accessToken);save(pm.variables.get('username')==='admin@demo.local'?'adminToken':pm.variables.get('username')==='student2@demo.local'?'studentTwoToken':'studentToken',b.accessToken);}",
+                  " if (b.refreshToken) save('refreshToken',b.refreshToken);",
+                  " if (b.version !== undefined) pm.collectionVariables.set(pm.request.url.getPath().includes('/servers')?'serverVersion':'expectedVersion',b.version);",
+                  " if (b.serverVersion !== undefined) pm.collectionVariables.set('serverVersion',b.serverVersion);",
+                  " if (b.credentialVersion !== undefined) pm.collectionVariables.set('credentialVersion',b.credentialVersion);",
+                  " if (b.allocation) pm.collectionVariables.set('vmid',b.allocation.vmid);",
+                  " if (b.ip) pm.collectionVariables.set('ip',b.ip.address);",
+                  " if (b.gpu) pm.collectionVariables.set('gpuGeneration',b.gpu.generation);",
+                  " if (b.desiredRevision !== undefined) pm.collectionVariables.set('desiredRevision',b.desiredRevision);",
+                  " if (b.jobId !== undefined) pm.collectionVariables.set('jobId',b.jobId);",
+                  " if (b.commandId !== undefined) {pm.collectionVariables.set('commandId',b.commandId);pm.collectionVariables.set('jobId',b.id);}",
+                  " if (pm.request.method==='POST' && pm.request.url.getPath()==='/api/v1/rentals') pm.collectionVariables.set('rentalId',b.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "database": "capdi_test",
+  "passed": true,
+  "counts": {
+    "accounts": 3,
+    "admins": 1,
+    "demoServers": 0,
+    "realServers": 1,
+    "rentals": 1,
+    "jobs": 1
+  },
+  "realNodeRentalJobAllocationManifestIpGpuUnchanged": true,
+  "sqlSha256": "311dccf7b2837be449dd638f15d6776523248986a3201a115802ca9e3585f3df"
+}

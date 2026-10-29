@@ -1,0 +1,38 @@
+{
+  "executedAt": "2026-10-14T02:25:00.157085+00:00",
+  "backend": "http://127.0.0.1:18082",
+  "mode": "DEMO",
+  "rentalId": 13,
+  "vmid": 20200,
+  "checks": [
+    {
+      "name": "첫 슬롯 ACTIVE와 별도 관리 VM 생성",
+      "status": "PASSED"
+    },
+    {
+      "name": "슬롯 종료 STOPPED 및 GPU 분리",
+      "status": "PASSED"
+    },
+    {
+      "name": "관리 서버 STOP 결과 GPU 분리 확인",
+      "status": "PASSED"
+    },
+    {
+      "name": "다음 슬롯에서 같은 VMID 재사용",
+      "status": "PASSED"
+    },
+    {
+      "name": "다음 슬롯 접속 안내",
+      "status": "PASSED"
+    },
+    {
+      "name": "반납 5항목은 명시적으로 시뮬레이션",
+      "status": "PASSED"
+    },
+    {
+      "name": "반납 결과 전송 완료",
+      "status": "PASSED"
+    }
+  ],
+  "realHardwareVerified": false
+}

@@ -1,0 +1,8 @@
+{
+  "external_interface": "REPLACE_EXTERNAL_INTERFACE",
+  "allowed_subnets": [
+    "10.77.1.0/24"
+  ],
+  "state_path": "/var/lib/server-allday-gateway/routes.json",
+  "lease_seconds": 45
+}

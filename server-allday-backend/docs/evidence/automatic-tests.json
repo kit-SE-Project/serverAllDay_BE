@@ -1,0 +1,790 @@
+{
+  "exportedAt": "2026-10-29T15:47:40.941779+09:00",
+  "database": "real PostgreSQL / capdi_test",
+  "hardwareReports": "SIMULATED",
+  "totals": {
+    "tests": 143,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "kr.ac.capdi.allday.AccessWindowServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.002,
+      "cases": [
+        {
+          "name": "validWindowNeverExceedsSixtySecondsOrSlotEnd",
+          "status": "PASSED"
+        },
+        {
+          "name": "missingOrNearlyExpiredSlotCannotProduceHelperLease",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.ApiIntegrationTest",
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 10.107,
+      "cases": [
+        {
+          "name": "oldRentalSnapshotAndServerNameSurviveEditAndDeletion",
+          "status": "PASSED"
+        },
+        {
+          "name": "managementInventoryAndHealthTargetsRequireWorkerIdentity",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryRejectsIncompleteStaleOrFutureWindowsEvidence",
+          "status": "PASSED"
+        },
+        {
+          "name": "everyNonterminalRentalStateBlocksDeactivation",
+          "status": "PASSED"
+        },
+        {
+          "name": "allocatorIncludesTemplateIdsAndRollsBackOnGlobalPoolExhaustion",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareNowReusesOneJobPreservesUsageTimesAndReservesPreparationInterval",
+          "status": "PASSED"
+        },
+        {
+          "name": "lifecycleCreatesDurableSlotIntentsOnlyOnce",
+          "status": "PASSED"
+        },
+        {
+          "name": "undispatchedOldPrepareCannotBlockReturnAfterIntentChanges",
+          "status": "PASSED"
+        },
+        {
+          "name": "availabilityReturnsAuthoritativeClockAndExactSwitchGapIsAccepted",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareWithoutAccessDoesNotSuppressNeededStart",
+          "status": "PASSED"
+        },
+        {
+          "name": "differentServersCanBeReservedAtSameTime",
+          "status": "PASSED"
+        },
+        {
+          "name": "previewDoesNotSaveAndFinalRequestRechecksCompetition",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareNowDoesNotRecreateFailedOrDuplicatePreparationJobs",
+          "status": "PASSED"
+        },
+        {
+          "name": "runtimeRoleCannotAlterSchemaOrMigrationHistory",
+          "status": "PASSED"
+        },
+        {
+          "name": "deferralRejectsOtherWorkersStaleCommandsAndMissingDispatchEvidence",
+          "status": "PASSED"
+        },
+        {
+          "name": "onlyApprovedMembersCanPreviewOrCreateRealEquipmentReservations",
+          "status": "PASSED"
+        },
+        {
+          "name": "failureDuringSecondSlotInsertRollsBackWholeRequest",
+          "status": "PASSED"
+        },
+        {
+          "name": "staleRunningCommandRequiresExplicitConfirmedReconciliation",
+          "status": "PASSED"
+        },
+        {
+          "name": "concurrentIdenticalDeleteCommitsOneAuditAndOneVersion",
+          "status": "PASSED"
+        },
+        {
+          "name": "healthLeaseDeadlineTracksSlotEndCancellationAndGpuOwnership",
+          "status": "PASSED"
+        },
+        {
+          "name": "unknownResourcesBlockDeletionEvenWithoutAnActiveRental",
+          "status": "PASSED"
+        },
+        {
+          "name": "adminMetadataEditReturnsFreshModelAndChecksRoleAndCategory",
+          "status": "PASSED"
+        },
+        {
+          "name": "undispatchedClaimCanBeDeferredWithoutLosingOwnedResourcesOrCreatingAnAttempt",
+          "status": "PASSED"
+        },
+        {
+          "name": "inventoryAcceptsExplicitNoGpuAndRejectsStringNullOrMissingEnabledMapping",
+          "status": "PASSED"
+        },
+        {
+          "name": "newRentalCapturesEditedMetadataAndDuplicateDisplayNamesAreAllowed",
+          "status": "PASSED"
+        },
+        {
+          "name": "unknownServerObservationIsNotTreatedAsAvailable",
+          "status": "PASSED"
+        },
+        {
+          "name": "sameUserDifferentContractStillNeedsSwitchPreparation",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryIsIdempotentAcrossConcurrentRequests",
+          "status": "PASSED"
+        },
+        {
+          "name": "rejectsSameKeyWithDifferentPayload",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryPreservesOwnershipAndRequiresSeparateRealPrepareRetry",
+          "status": "PASSED"
+        },
+        {
+          "name": "twentyConcurrentConflictingRequestsCommitExactlyOneContract",
+          "status": "PASSED"
+        },
+        {
+          "name": "startNowPreservesOwnershipReadinessAndConflictGuards",
+          "status": "PASSED"
+        },
+        {
+          "name": "freshServerObservationCannotOverrideAdministrativeMaintenance",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryRequiresAnIntactManifestAndExistingOwner",
+          "status": "PASSED"
+        },
+        {
+          "name": "continuousLongRentalStaysActiveAndConnectableAtKoreanMidnight",
+          "status": "PASSED"
+        },
+        {
+          "name": "unknownVerificationDoesNotReleaseAnyResources",
+          "status": "PASSED"
+        },
+        {
+          "name": "databasePreventsReleaseAndReturnedWithoutVerification",
+          "status": "PASSED"
+        },
+        {
+          "name": "managementContextIncludesAuthoritativeSlotAndInventorySource",
+          "status": "PASSED"
+        },
+        {
+          "name": "savesContractSlotsJobAndEncryptedCredentialAtomically",
+          "status": "PASSED"
+        },
+        {
+          "name": "unknownWorkerFailureHoldsResourcesAndPreventsGpuTheft",
+          "status": "PASSED"
+        },
+        {
+          "name": "staleRevisionCannotApplyReturnResult",
+          "status": "PASSED"
+        },
+        {
+          "name": "deletedServersDisappearFromListsAndRejectAvailabilityAndNewReservations",
+          "status": "PASSED"
+        },
+        {
+          "name": "configurationRejectsInvalidSubnetAndTemplateIsIdempotent",
+          "status": "PASSED"
+        },
+        {
+          "name": "expirationWithoutResourcesCancelsOnceWithoutClaimingDeletion",
+          "status": "PASSED"
+        },
+        {
+          "name": "activeRentalAllowsDisplayNameButRejectsSpecificationAndCategoryChanges",
+          "status": "PASSED"
+        },
+        {
+          "name": "healthCannotClearUnknownCredentialOrOpenAccessOutsideTheSlot",
+          "status": "PASSED"
+        },
+        {
+          "name": "validatesEvidenceAgainstManifestBeforeFreeingResources",
+          "status": "PASSED"
+        },
+        {
+          "name": "concurrentPrepareNowRequestsShareOneJobAndOneChange",
+          "status": "PASSED"
+        },
+        {
+          "name": "deleteIs204IdempotentAndPreservesRegistration",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryRequiresReconciledFailedJobEvenAfterLeaseExpires",
+          "status": "PASSED"
+        },
+        {
+          "name": "mergedContinuousBandDoesNotCreateIntermediateStop",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryRejectsPhysicalGpuAccessEnabledAndReturningRental",
+          "status": "PASSED"
+        },
+        {
+          "name": "metadataValidationRejectsPartialNullUnknownAndFractionalMemoryInputs",
+          "status": "PASSED"
+        },
+        {
+          "name": "allPassVerificationReturnsAndReleasesResourcesWithIdempotentCompletion",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryInspectionAndMutationRequireAdmin",
+          "status": "PASSED"
+        },
+        {
+          "name": "protectsOwnershipAdminRoutesAndWorkerTokenBoundary",
+          "status": "PASSED"
+        },
+        {
+          "name": "appliedPasswordBecomesReadableAndFailedResetKeepsPreviousPassword",
+          "status": "PASSED"
+        },
+        {
+          "name": "rejectsStaleVersionWithoutChangingContract",
+          "status": "PASSED"
+        },
+        {
+          "name": "catalogAdministrationAuditAndNotificationsHaveUsableHttpResponses",
+          "status": "PASSED"
+        },
+        {
+          "name": "metadataAndStatusShareVersionAndMissingServersReturn404",
+          "status": "PASSED"
+        },
+        {
+          "name": "expiredPreparationIsRejectedBeforeTheNextSchedulerTick",
+          "status": "PASSED"
+        },
+        {
+          "name": "resourceLockRecoveryRejectsChangedIdentityRevisionOrGeneration",
+          "status": "PASSED"
+        },
+        {
+          "name": "expirationWithResourcesQueuesVerifiedReturnAndRetainsLeases",
+          "status": "PASSED"
+        },
+        {
+          "name": "unknownPasswordApplicationBlocksOldPasswordDisclosure",
+          "status": "PASSED"
+        },
+        {
+          "name": "schedulerAfterActivePrepareCreatesStableSupersededStartInsteadOfRedispatch",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareNowChecksOtherReservationsAndRollsBackChangesOnConflict",
+          "status": "PASSED"
+        },
+        {
+          "name": "morningToAfternoonUsesOneHourButNightTransitionUsesActualGap",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareNowKeepsMinimumSwitchTimeAndDoesNotPreemptForeignResources",
+          "status": "PASSED"
+        },
+        {
+          "name": "verifiedStopRetainsVmAndDiskButReleasesGpuOnlyAfterDetachment",
+          "status": "PASSED"
+        },
+        {
+          "name": "connectionAndCredentialAreBlockedBeforeRealPreparation",
+          "status": "PASSED"
+        },
+        {
+          "name": "startNowReusesStartJobAndOpensConnectionOnlyAfterActualWorkerObservation",
+          "status": "PASSED"
+        },
+        {
+          "name": "unconfiguredInventoryCannotAllocateAndDoesNotInventResources",
+          "status": "PASSED"
+        },
+        {
+          "name": "activePrepareSupersedesOnlyCurrentPendingStartWithoutClosingWorkingAccess",
+          "status": "PASSED"
+        },
+        {
+          "name": "prepareNowRequiresAdminMatchingOwnerServerAndCurrentVersion",
+          "status": "PASSED"
+        },
+        {
+          "name": "noGpuConfigurationAllocatesAndKeepsOwnershipFenceWithoutMapping",
+          "status": "PASSED"
+        },
+        {
+          "name": "noGpuUnknownLockExplainsResourceUncertaintyAndKeepsAllocation",
+          "status": "PASSED"
+        },
+        {
+          "name": "vmidUniquenessIncludesTemplatesAcrossNodes",
+          "status": "PASSED"
+        },
+        {
+          "name": "cancelsUnstartedReservationWithoutClaimingVmDeletion",
+          "status": "PASSED"
+        },
+        {
+          "name": "concurrentSameKeyReturnsOriginalResultAndDoesNotDuplicate",
+          "status": "PASSED"
+        },
+        {
+          "name": "startAndPeriodicHealthRequireCurrentSlotOwnershipAndFreshness",
+          "status": "PASSED"
+        },
+        {
+          "name": "deletionAndReservationRaceCannotDeactivateAnActiveServer",
+          "status": "PASSED"
+        },
+        {
+          "name": "adminForceReturnStoresActorAndReason",
+          "status": "PASSED"
+        },
+        {
+          "name": "configuredAllocationReplaysWithoutDuplicatingAndManifestOnlyAppends",
+          "status": "PASSED"
+        },
+        {
+          "name": "corsAcceptsNgrokBrowserWarningHeaderBeforeAuthentication",
+          "status": "PASSED"
+        },
+        {
+          "name": "adminPatchDeletePreflightAndUnauthorizedRequestIdAreReadableFromAllowedOrigin",
+          "status": "PASSED"
+        },
+        {
+          "name": "administrativeRetryUsesNewAttemptAndOldCommandCannotComplete",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.CredentialServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.009,
+      "cases": [
+        {
+          "name": "generatesThirteenCharacterPasswords",
+          "status": "PASSED"
+        },
+        {
+          "name": "encryptsWithDistinctNoncesAndBindsRentalAndVersion",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.DemoAuthIntegrationTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 13.238,
+      "cases": [
+        {
+          "name": "suspendedAccountCannotLoginAndDeletingAccountRevokesExistingAccess",
+          "status": "PASSED"
+        },
+        {
+          "name": "simulatorCannotClaimRealInventory",
+          "status": "PASSED"
+        },
+        {
+          "name": "resetDuringClaimedStartConvergesAndLongPasswordsFailAsInputErrors",
+          "status": "PASSED"
+        },
+        {
+          "name": "thirtyDayRefreshWorksAfterOrdinaryRefreshHasExpired",
+          "status": "PASSED"
+        },
+        {
+          "name": "rejectsMissingForgedExpiredAndLegacyTokens",
+          "status": "PASSED"
+        },
+        {
+          "name": "betweenSlotsRetainsSameVmAndCredentialWhileGpuIsReleased",
+          "status": "PASSED"
+        },
+        {
+          "name": "refreshRotatesAtomicallyAndTokenTypesCannotBeInterchanged",
+          "status": "PASSED"
+        },
+        {
+          "name": "workerDatabaseRoleCannotReadPasswordsOrAuthenticationSessions",
+          "status": "PASSED"
+        },
+        {
+          "name": "eligibilityAndOwnershipAndWorkerBoundaryUseVerifiedUser",
+          "status": "PASSED"
+        },
+        {
+          "name": "currentDatabaseRoleRemovalRevokesAdminDespiteOldJwtClaim",
+          "status": "PASSED"
+        },
+        {
+          "name": "twoConcurrentRefreshRequestsHaveExactlyOneSuccess",
+          "status": "PASSED"
+        },
+        {
+          "name": "formLoginUsesBcryptAndReturnsCurrentRolesWithDistinctMemberMapping",
+          "status": "PASSED"
+        },
+        {
+          "name": "demoWorkerCompletesRealReservationResetAndFiveItemReturnFlow",
+          "status": "PASSED"
+        },
+        {
+          "name": "loginCorsAllowsOnlyConfiguredFrontend",
+          "status": "PASSED"
+        },
+        {
+          "name": "cancellationBetweenSimulationClaimAndCompletionDoesNotBlockReturn",
+          "status": "PASSED"
+        },
+        {
+          "name": "failedLoginIsPersistedAndFifthAttemptLocksAccount",
+          "status": "PASSED"
+        },
+        {
+          "name": "seedIsIdempotentAndDoesNotResetPasswordsOrReservations",
+          "status": "PASSED"
+        },
+        {
+          "name": "logoutRejectsAnotherSessionAndRevokesAccessAndRefresh",
+          "status": "PASSED"
+        },
+        {
+          "name": "loginRequiresFormEncodingAndReportsClientErrorsInsteadOfServerFailure",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.ImmediateReservationIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.414,
+      "cases": [
+        {
+          "name": "userAndWorkerInventoryExcludePresentationFixturesAndEmptyCategories",
+          "status": "PASSED"
+        },
+        {
+          "name": "retainedAccountUsesRealTestModeAndScenarioEndpointDoesNotInventVmSuccess",
+          "status": "PASSED"
+        },
+        {
+          "name": "previewAndCreateUseImmediateTimeAndOnlyOnePreparationJob",
+          "status": "PASSED"
+        },
+        {
+          "name": "shiftedReservationStillRejectsTimeConflicts",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.ImmediateReservationPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.006,
+      "cases": [
+        {
+          "name": "bothExplicitlyApprovedTestAccountsCanRentImmediately",
+          "status": "PASSED"
+        },
+        {
+          "name": "onlyConfiguredAccountAndEquipmentUseNowAndRetainEndTime",
+          "status": "PASSED"
+        },
+        {
+          "name": "deadlineAutomaticallyRestoresNormalReservationTimes",
+          "status": "PASSED"
+        },
+        {
+          "name": "noExpiryModeRemainsEnabledUntilExplicitlyDisabledAndKeepsScope",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.NoExpiryAuthIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.296,
+      "cases": [
+        {
+          "name": "disabledAccountAndMissingSessionStillInvalidatePermanentTokens",
+          "status": "PASSED"
+        },
+        {
+          "name": "malformedTokensAndAccessRefreshTypeConfusionRemainRejected",
+          "status": "PASSED"
+        },
+        {
+          "name": "databaseRoleRemovalAppliesImmediatelyToPermanentAdminTokens",
+          "status": "PASSED"
+        },
+        {
+          "name": "refreshWorksWithoutExpiryAndStillRotatesTheRefreshToken",
+          "status": "PASSED"
+        },
+        {
+          "name": "explicitLogoutStillRevokesNonExpiringAccessAndRefreshTokens",
+          "status": "PASSED"
+        },
+        {
+          "name": "adminAndBothStudentSessionsRemainUsableWithoutExpiry",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.NoExpiryJwtTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.006,
+      "cases": [
+        {
+          "name": "nonExpiringModeRequiresExplicitRealTestAndDemoJwtAuthentication",
+          "status": "PASSED"
+        },
+        {
+          "name": "permanentTokensAreRejectedWhenModeIsDisabledAndTokenKindsRemainDistinct",
+          "status": "PASSED"
+        },
+        {
+          "name": "permanentTokensHaveNoExpiryClaimAndVerifyWithoutTimeLimit",
+          "status": "PASSED"
+        },
+        {
+          "name": "ordinaryTokenExpiryStillAppliesWhenPermanentModeIsEnabled",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.RealRentalPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.01,
+      "cases": [
+        {
+          "name": "defaultDeniesPhysicalEquipmentEvenForAdminButPreservesDemo",
+          "status": "PASSED"
+        },
+        {
+          "name": "malformedConfigurationCannotEnableAllUsers",
+          "status": "PASSED"
+        },
+        {
+          "name": "approvalUsesMemberIdAndStillRequiresRentalEligibility",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.RealTestIntegrationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.537,
+      "cases": [
+        {
+          "name": "userAndWorkerInventoryExcludePresentationFixturesAndEmptyCategories",
+          "status": "PASSED"
+        },
+        {
+          "name": "retainedAccountUsesRealTestModeAndScenarioEndpointDoesNotInventVmSuccess",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.RealTestModeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.002,
+      "cases": [
+        {
+          "name": "realEquipmentModeCannotStartPresentationWorkersOrSeeds",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.ReservationCompilerTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.005,
+      "cases": [
+        {
+          "name": "preservesNonContinuousSlotsAcrossDays",
+          "status": "PASSED"
+        },
+        {
+          "name": "continuousMultiDaySlotDoesNotSplitAtNight",
+          "status": "PASSED"
+        },
+        {
+          "name": "requiresExactlyOneInputRepresentation",
+          "status": "PASSED"
+        },
+        {
+          "name": "monthEndHorizonAcceptsExactInstantAndRejectsOneNanosecondLater",
+          "status": "PASSED"
+        },
+        {
+          "name": "usesCalendarMonthsRatherThanSixtyDays",
+          "status": "PASSED"
+        },
+        {
+          "name": "rejectsPastEmptyAndReversedSlots",
+          "status": "PASSED"
+        },
+        {
+          "name": "mergesMorningAfternoonOfSameContractWithoutMaintenanceStop",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "name": "kr.ac.capdi.allday.ReservationOpeningIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.358,
+      "cases": [
+        {
+          "name": "retainedAccountUsesRealTestModeAndScenarioEndpointDoesNotInventVmSuccess",
+          "status": "PASSED"
+        },
+        {
+          "name": "reservationCanBeAcceptedWithoutInventingEquipmentReadinessOrAllocatingVm",
+          "status": "PASSED"
+        },
+        {
+          "name": "userAndWorkerInventoryExcludePresentationFixturesAndEmptyCategories",
+          "status": "PASSED"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "src/main/java/kr/ac/capdi/allday/AccessWindowService.java": "bd607a300a09776e4d5510a05cd1aeadf735c7eabd11da49c600cbef53198a07",
+    "src/main/java/kr/ac/capdi/allday/Actor.java": "6cb372830acb0f58b0bf0a663e11b7e066615c35416f4767b6a159b86c928782",
+    "src/main/java/kr/ac/capdi/allday/AdminController.java": "1e0d4ea70a380754254c33d80fae5ec03c45753a66b87165098b244270bae9f3",
+    "src/main/java/kr/ac/capdi/allday/AdminService.java": "48158080c9239440ff6644c3f1fa462543ba0b92446a027e6323b7ddb3fd43ac",
+    "src/main/java/kr/ac/capdi/allday/AlldayApplication.java": "61d4edd22af0b6a945bcd620fec7ae869c06f08296eeec4cf9032708170d06d3",
+    "src/main/java/kr/ac/capdi/allday/ApiController.java": "f75c81f070a26393264ab097b6e65094151cf0195616483104c61ee0312d3f52",
+    "src/main/java/kr/ac/capdi/allday/ApiErrors.java": "4544df35531c496ed3006420da9e3a6893561d077ccc522bb4d89b54ae6dec61",
+    "src/main/java/kr/ac/capdi/allday/ApiProblem.java": "75e8b5a1c02a74e52dffb68e0a679c5602e05e63783c6f3ac7a293cdb3606dd8",
+    "src/main/java/kr/ac/capdi/allday/AuditService.java": "77c2d376215e21df2b8bdbe307638f17d3967879d937478b80c0c028c4db4660",
+    "src/main/java/kr/ac/capdi/allday/AuthController.java": "8edd0f5f61b8c2a412a5781946b7298453bbadc75e40881f9d66c1b0e36f0e37",
+    "src/main/java/kr/ac/capdi/allday/AuthFilter.java": "1c1aaea4dceb0771f9c7d89dc70655c56b5446368ef2ab1c2263a7c5219474b5",
+    "src/main/java/kr/ac/capdi/allday/CredentialService.java": "66bfae8ec365fa017adc876aa428acd0d5023e20eca324e55ef9e4f55fe29e6a",
+    "src/main/java/kr/ac/capdi/allday/DemoAuthService.java": "f3089e525b32f6c107747c079337aa2df18bf3d08a12f33b056d0b34405ecc05",
+    "src/main/java/kr/ac/capdi/allday/DemoController.java": "dffa8001d545728f197597a3f9e8ed3a509f1af927b2cc5fd77a488dfe54d9f3",
+    "src/main/java/kr/ac/capdi/allday/DemoEnvironment.java": "f95ab27af522cef8d672af878fa6df5fa3ca2434eb09ec8a3b63a2c8be382677",
+    "src/main/java/kr/ac/capdi/allday/DemoJwt.java": "8dfb262efd0be216bdafc04967a224a477d5bc1d0d8b88cd91d79cb84301e1db",
+    "src/main/java/kr/ac/capdi/allday/DemoRunner.java": "4be7bc522adde097749d46a67c8a18ee58a41fd370b7c84bc51d2d66690c0af1",
+    "src/main/java/kr/ac/capdi/allday/DemoSeed.java": "a585f78ed2c291dbf100ceb2a93316a47e291faba4ed4b22eaf7a074906c3c2b",
+    "src/main/java/kr/ac/capdi/allday/DemoWorker.java": "3120f9e43179e4bcce78d30685232ee7e737711d9dd38282675bbf2ab2bd9813",
+    "src/main/java/kr/ac/capdi/allday/DevSeed.java": "9e0ee9920364deb1cd82ca85a0d74add232d0cd32bb7707abf650dbb694e5f28",
+    "src/main/java/kr/ac/capdi/allday/HealthService.java": "45ad0ce6754257d8b31b3f4439f4cc227d63019edc07b7d22622414b09dbcbe0",
+    "src/main/java/kr/ac/capdi/allday/IdempotencyService.java": "88b0e5f7d562405595204da5720d3e1195794cc8c0b37c4112d734c629169e58",
+    "src/main/java/kr/ac/capdi/allday/ImmediateReservationPolicy.java": "7b3f61229801c3fb7a3c9295e6800f37ffbcd48dc60a06c450a6a3289c56bc86",
+    "src/main/java/kr/ac/capdi/allday/IntegrationController.java": "c0ef47f516898b00ba593a3487e8d3f4fe15c895553079862299c6230509155c",
+    "src/main/java/kr/ac/capdi/allday/InventoryService.java": "e918e6938d9f63c6c22028085f589c7b3ae8050bf0bf0f9a73a8bc64bc3ae48b",
+    "src/main/java/kr/ac/capdi/allday/JsonCodec.java": "bbe062fed11d74ccc2101e8e798434af747d57d49cbf3d0ef70e050cbec4bcfe",
+    "src/main/java/kr/ac/capdi/allday/LifecycleRunner.java": "b7421602fd06ce7fda5429fcd65b20ed4df8f6b9a60bed9f02747a303845fae0",
+    "src/main/java/kr/ac/capdi/allday/LifecycleService.java": "83081210cad1d186fdd175d424c0d2e1b19730c0837b23a92433937c4614ac20",
+    "src/main/java/kr/ac/capdi/allday/MigrationPermissions.java": "ccb1178eecc69f7fde3264bf64e2d967700d8b0a0e3e485062c6dc7d9e8dd45e",
+    "src/main/java/kr/ac/capdi/allday/NotificationController.java": "e44c9bef573f9e595ee6fda1137fd5a2c11820e5334f6476adddc0aa4d810e9d",
+    "src/main/java/kr/ac/capdi/allday/RealRentalPolicy.java": "7c21983c61a739730400644d3df92162b09493a9e6f61fede533fd8945bc64d0",
+    "src/main/java/kr/ac/capdi/allday/RealTestMode.java": "1f13c7e151260f318f6c3f546f646488d32085b80ba42f1825f3d2dd9003eb9c",
+    "src/main/java/kr/ac/capdi/allday/RecoveryService.java": "4704d107c5a8b3ea7e1e45e3d89fb27eb6a5f470e8f2b6cb76cb8ef9b6ca2635",
+    "src/main/java/kr/ac/capdi/allday/RentalService.java": "264029f5e5d0c07e899edf15a63ae721ee73404ed46e01774046f2ab0db5b803",
+    "src/main/java/kr/ac/capdi/allday/Requests.java": "732c46ad7bbd433c27099a11efd050ba963aa55811c94c67577c37c65845cee8",
+    "src/main/java/kr/ac/capdi/allday/ReservationCompiler.java": "f06e9ee4d1eed848dacc1555b3c41295f72c2d000610aa55ad4d2c4f23dac045",
+    "src/main/java/kr/ac/capdi/allday/ResourceRecoveryController.java": "67616aea8acb7a1b4816067b53924b6245549fb7fc4b7d8db368d8d58c2ef754",
+    "src/main/java/kr/ac/capdi/allday/ResourceRecoveryService.java": "a00b2adcd617114a1c5bd267bdf3e3059e1644bf63da9de5868381037373edaf",
+    "src/main/java/kr/ac/capdi/allday/ResourceService.java": "9bea611ac3c53dcc8dd19abc1f5110d1c421d972c13920e8e59cd0ddf8c99960",
+    "src/main/java/kr/ac/capdi/allday/Rows.java": "2cb66bd785ef48a9bf6505794b4c600dfeeb1e0a2096705185188e6ff3be6cfe",
+    "src/main/java/kr/ac/capdi/allday/SecurityConfiguration.java": "dfd46eb27277fb5f146582309267b413d1b5cbdd5e3c9fcdfe5ef572d4cf08dd",
+    "src/main/java/kr/ac/capdi/allday/WebConfiguration.java": "c5ceefee2dac753295dfafbc76bbc6563ca491ec805c3e2147c9135bc8c12e3f",
+    "src/main/java/kr/ac/capdi/allday/WorkerController.java": "084c56ed7d9461e2528209bb86a55600df98add05a6ca3b36568d66b5fbbe726",
+    "src/main/java/kr/ac/capdi/allday/WorkerService.java": "56b3ef9a6715960670ab188ed3b031984a969103c173f1053a5873ab8179cdc6",
+    "src/main/resources/application.yml": "5f95cb174490eec7184db7c4802feefe3777c283ecb51c6374838e56723f7082",
+    "src/main/resources/db/migration/V10__durable_job_priorities.sql": "8a80199f13997fb1dcf6b307de8a986c31d39476578dd131a1a28b3cf2833371",
+    "src/main/resources/db/migration/V11__demo_accounts_and_sessions.sql": "949e0cc3431f38817b0a9f9b1834bc85c60d527d0171f994273b1f6a33e21a15",
+    "src/main/resources/db/migration/V12__server_metadata_and_deactivation.sql": "7e8adf0c688ad92df7c08d433c7ce2c00b7661c270ff511d1d2c2ca34f9ca2fb",
+    "src/main/resources/db/migration/V13__optional_gpu_passthrough.sql": "f6ae953b5610e987ec4f2bd7aa452a9671eb059b9e4e77ed776331b43a167471",
+    "src/main/resources/db/migration/V14__optional_non_expiring_test_sessions.sql": "2ecc4102e105633d751b1011ccf9b244dbd7e7577d2631b54b2754316fd7306c",
+    "src/main/resources/db/migration/V1__inventory_and_reservations.sql": "62b570a88f6b74cbadb10c801190724629747f181c7a3bfac676db5b24a5462f",
+    "src/main/resources/db/migration/V2__vm_and_resource_ownership.sql": "c14a21c6c1b499e3ec18df61e46eebafb15f3efe10eddcd71e91e35636bf2d96",
+    "src/main/resources/db/migration/V3__jobs_audit_and_verification.sql": "87e05b4db701c3189831d475091e11a7d1d33f30ecf5e9d4958a0b7544b1dd61",
+    "src/main/resources/db/migration/V4__idempotency_outbox_metrics.sql": "b8dea66a48c3cad1ecd50c19d2cfc173953f3d983def2b95cbe7d3d5ebae9676",
+    "src/main/resources/db/migration/V5__completion_fencing_and_release_guards.sql": "d0e95621ac2a2094bb69ea93f0745ef262de7e685490f421c6fc366edf95ae54",
+    "src/main/resources/db/migration/V6__attempt_scoped_verification.sql": "19ac9563c91a2f27365ef57d8e8b9ece9138b3eadadc209b923df029c6e2f11d",
+    "src/main/resources/db/migration/V7__per_node_connection_routes.sql": "7ba2574d797dfe403a0f731b84a405964100de82581675d646852b7e7b848d8e",
+    "src/main/resources/db/migration/V8__inventory_and_lifecycle_integration.sql": "77753f99c1c6c6d1e79857e565d59c466e00ad9736a53f22b95e85c24237899f",
+    "src/main/resources/db/migration/V9__host_address_pool_comparison.sql": "4692f0e67a93f1d5d87e8ca25178d7903ba92846faebae07a06a4a3f15adab5a",
+    "src/test/java/kr/ac/capdi/allday/AccessWindowServiceTest.java": "6931306fd7d8f5466f79507ffa15a96a7089fbe56486c880cb330c49b224a5f7",
+    "src/test/java/kr/ac/capdi/allday/ApiIntegrationTest.java": "bce57d0e40d2bc8f3118fa553aa49b10231dd7eab7799bf7b7be8b04315c12c7",
+    "src/test/java/kr/ac/capdi/allday/CredentialServiceTest.java": "b42eb2092c79c66f7d03adc7e7118f18b6c34cc98f1aa09f800b5af906106e25",
+    "src/test/java/kr/ac/capdi/allday/DemoAuthIntegrationTest.java": "6c9cde6497484184d6440f4d348a24e4754bfe2a839e01f8738ce6c2cec9e376",
+    "src/test/java/kr/ac/capdi/allday/ImmediateReservationIntegrationTest.java": "8e24c35d91521d352d79d596762bc3dae1e57fa4fdda44dcde8c70e682c01e30",
+    "src/test/java/kr/ac/capdi/allday/ImmediateReservationPolicyTest.java": "54057380f73316eaea95f154140362093ea0bbf447644669d62dbce0f1fa0417",
+    "src/test/java/kr/ac/capdi/allday/NoExpiryAuthIntegrationTest.java": "d70a3509b62c5ef039b44d5bc4542751e20b7bed0ac0234a08ca8cfd2a83e8eb",
+    "src/test/java/kr/ac/capdi/allday/NoExpiryJwtTest.java": "3413555fff3727a198c3e40891c566fad230842562e547fac65494171ee9682d",
+    "src/test/java/kr/ac/capdi/allday/RealRentalPolicyTest.java": "68f581268eeb5f1e3822613af412ddcc8e16edda74f94e9e392be00b69fe242d",
+    "src/test/java/kr/ac/capdi/allday/RealTestIntegrationTest.java": "9fbfd9c16f04ad1337de034cd8dce816134fd9f9151c6f6948e2ac2882ef2427",
+    "src/test/java/kr/ac/capdi/allday/RealTestModeTest.java": "22830e94d5bd97ccfe75e4ed082cfbfe521e2166144903ea182c4a74a6e1dcee",
+    "src/test/java/kr/ac/capdi/allday/ReservationCompilerTest.java": "b70ce9a44df9177f2bb031f593bff3ffea9144f5564cede0906b66454743ac54",
+    "src/test/java/kr/ac/capdi/allday/ReservationOpeningIntegrationTest.java": "4934b672ff7ebc418634e5edae03e2bc9ac61ee2baa288c328046d2a6db85f1b",
+    "src/test/resources/application.properties": "258b09b9059e287bb6492f7862a48c77dcd5402ba44004ce5fd00425d15cf601"
+  }
+}

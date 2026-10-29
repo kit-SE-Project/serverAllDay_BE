@@ -1,0 +1,434 @@
+{
+  "createdAt": "2026-10-29T15:50:41.425562+09:00",
+  "component": "server-allday-manager",
+  "version": "0.1.0",
+  "targetOS": "Windows",
+  "testedOS": "macOS",
+  "tests": 167,
+  "backendSourceRequired": false,
+  "privateRuntimeDataIncluded": false,
+  "windowsExecutionVerified": false,
+  "realHardwareVerified": false,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 35,
+      "sha256": "e448ebd44b941853cf63d30374cd33cbe27318123ab9b6de75572db73bcdf5e2"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 191,
+      "sha256": "d255abbcdd6a15405d18190fa111cfbf8875a05149f27903d8558f6aabcfddff"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 347,
+      "sha256": "5ea0f7f1c4c92317f47d388566fdf53e5705a9e680b1358234b0d21eb32d6179"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13533,
+      "sha256": "ca4bd9ce459cd4ce338ff8ede5338e7ec690d978aabe8a340faf5eb9216e3a13"
+    },
+    {
+      "path": "Windows_설치_실행_가이드.md",
+      "bytes": 8702,
+      "sha256": "cb33f29849a54d05ac2da8a6f103ef8895faab834623192918749a9d7d6f9828"
+    },
+    {
+      "path": "config.example.json",
+      "bytes": 922,
+      "sha256": "e9e7f77f019fd0bc253fefeeee9deb968cd520a0882b09a47158ba54e390b1c2"
+    },
+    {
+      "path": "config.node-helper.example.json",
+      "bytes": 1186,
+      "sha256": "b4cb7dbc8bd27f31e6968baa8c47516994fe3bd11845802a654089580a519ce0"
+    },
+    {
+      "path": "config.windows.example.json",
+      "bytes": 1152,
+      "sha256": "ac5f99535225f16f5aaef51b5dbe58e3e5ac3b4aeecde2d9fc21d1c0831633d7"
+    },
+    {
+      "path": "connection.example.json",
+      "bytes": 133,
+      "sha256": "d532a87f854a3eaa49349335b6cac3b5d01fb7462c847b48e002459a9fe5709b"
+    },
+    {
+      "path": "deploy/allday-gateway-expiry.service",
+      "bytes": 216,
+      "sha256": "922de1ab585635c185f84934cbc27660655a5f163863384457a0ac32d7d531da"
+    },
+    {
+      "path": "deploy/allday-gateway-expiry.timer",
+      "bytes": 197,
+      "sha256": "b55d9cf77f18da326bf5275d294e9dc5e61e7f43f841857391ffe58e0e80f71c"
+    },
+    {
+      "path": "deploy/allday-jupyter@.service",
+      "bytes": 491,
+      "sha256": "462145fbfaa787e19c29bbf90788fea62bbecc27e5b990b434270f149ad135ab"
+    },
+    {
+      "path": "deploy/allday-manager.service",
+      "bytes": 463,
+      "sha256": "2bd647468c24518ab9344962890a46b319aedc1fd38362f4f4b00037503235aa"
+    },
+    {
+      "path": "docs/CPU_실장비_시험.md",
+      "bytes": 8435,
+      "sha256": "4f1d845a17a0efe27842f57845154a3113a23fa92f38889d697e9ff263677db9"
+    },
+    {
+      "path": "docs/UNKNOWN_RETURN_복구.md",
+      "bytes": 5080,
+      "sha256": "7695f6f5060e1deb41127e39a023affe3830075ffdf141177c0f4bc0c7fcc4fe"
+    },
+    {
+      "path": "docs/automatic-tests.json",
+      "bytes": 25010,
+      "sha256": "bada35aa4968fb847442daa1f990ec19c5771f20d8fa6be6f96fb162034c4ec2"
+    },
+    {
+      "path": "docs/demo-e2e.json",
+      "bytes": 857,
+      "sha256": "3c0638d368e1d7ddb0de9eb4363397c1cff5268dc4b0b4f458513996ed11e2ef"
+    },
+    {
+      "path": "docs/evidence/helper-manager-integration-2026-10-27.json",
+      "bytes": 2371,
+      "sha256": "a9829fb8095082505ecce865c116cbf536e94178ec067315adf66ba5fae39617"
+    },
+    {
+      "path": "docs/evidence/node-helper-review-2026-10-15.json",
+      "bytes": 6334,
+      "sha256": "2b87ff957a931a54a7d545b0d6f01d0495dc32d64f3e69c5bb13da0d80160322"
+    },
+    {
+      "path": "docs/evidence/node-helper-v02-review-2026-10-23.json",
+      "bytes": 7795,
+      "sha256": "805bb8b3958f8a48ad5e0c086029f4b4f898f822c8bfef816d7c85f7725790b1"
+    },
+    {
+      "path": "docs/openapi.json",
+      "bytes": 24834,
+      "sha256": "656e3b17aab5f76fa8fb91306aa58518a11f3eddd759a84f4448d4c8d734b47f"
+    },
+    {
+      "path": "docs/pve01_GPU미사용_적용_2026-10-27.md",
+      "bytes": 6261,
+      "sha256": "ddca24b21b6d7ae44cc5cf60b47c62cbe02962b8ab250e0aa21809f0db40c621"
+    },
+    {
+      "path": "docs/transfer-smoke.json",
+      "bytes": 2173,
+      "sha256": "e6757be9432ad336919e08186e4e114e33b022d8c8c1599b5a2ae8ec850a364b"
+    },
+    {
+      "path": "docs/노드헬퍼_v02_검토결과_2026-10-23.md",
+      "bytes": 5018,
+      "sha256": "15b2832c936c2abec4215b8514bd57391aa8045d30879ac8f9d3ce9e85c4f999"
+    },
+    {
+      "path": "docs/노드헬퍼_검토결과_2026-10-15.md",
+      "bytes": 13049,
+      "sha256": "25466eae551cee3ec8088d3537761e9d34592c7e24169998a80be47e2dbce003"
+    },
+    {
+      "path": "docs/반납후_VMID재사용_권한복구.md",
+      "bytes": 4722,
+      "sha256": "07666093452aa8e8d7aacba627b50db051631e5eb95cc2b85d4c66a93164b947"
+    },
+    {
+      "path": "docs/실장비_설정값_기입표_2026-10-23.md",
+      "bytes": 7690,
+      "sha256": "9cdfec828db281b6080db872b69aa98878bfea5929a7643975c75521ec2ff43f"
+    },
+    {
+      "path": "docs/실장비_연동_담당별_실행계획_2026-10-23.md",
+      "bytes": 33663,
+      "sha256": "8315ca226680fdb47cc928d6b184b1c1b84dd475ca375e62b45ca455afbb64b3"
+    },
+    {
+      "path": "docs/실제_Proxmox_연결.md",
+      "bytes": 7302,
+      "sha256": "4a7219ca5dc127e1a0dde85a27255f49ead02034416433bf953feb0eb0b0fafa"
+    },
+    {
+      "path": "docs/실제_VM_첫연결_2026-10-27.md",
+      "bytes": 8004,
+      "sha256": "c23973237929280057c3375ff8adef9dc8dd441fe4303287b33527766d03d527"
+    },
+    {
+      "path": "docs/재부팅_IP유실_방지.md",
+      "bytes": 2967,
+      "sha256": "7685c1e0baafac506d5c1004ecf81790c41853dd4a25d0929002caaaf4be761d"
+    },
+    {
+      "path": "gateway.example.json",
+      "bytes": 189,
+      "sha256": "87cf6b66a324582ffc49820dafba20c93d964894b4b8aaca875ac011486f84a6"
+    },
+    {
+      "path": "manager/__init__.py",
+      "bytes": 58,
+      "sha256": "4eb8e9a4270bdab172e35fb4331da1a08f76fc256fb9e800777abdbcb314c3b3"
+    },
+    {
+      "path": "manager/agent.py",
+      "bytes": 4660,
+      "sha256": "ffb36d7db1dd3f555694e303f536dd3b90ca215513a885cd4f08261c736b3c73"
+    },
+    {
+      "path": "manager/common.py",
+      "bytes": 2111,
+      "sha256": "545c6abea5564c1b0520fc9ddd189d6e892a65bfd5373bd6a791d654d235d6a9"
+    },
+    {
+      "path": "manager/demo.py",
+      "bytes": 3959,
+      "sha256": "c9729d38893cd749ff55624fb8d846debd7f2e1e2e7ade293d452bca201d294d"
+    },
+    {
+      "path": "manager/helper_client.py",
+      "bytes": 7612,
+      "sha256": "c8e2b47f956f1ca8be40db3dc37b4e7650083d628576e80129417c5d49b6bda1"
+    },
+    {
+      "path": "manager/helper_driver.py",
+      "bytes": 20586,
+      "sha256": "02ac6fc2e81f00a32dd5acd4daf268837c5bdcbfc4368555c227138c8be562a2"
+    },
+    {
+      "path": "manager/proxmox.py",
+      "bytes": 15478,
+      "sha256": "3d6cf17fc342cab7dd8802f5b1dc76edfda7814d28c538fc936290c72e82dcd2"
+    },
+    {
+      "path": "manager/recovery.py",
+      "bytes": 40721,
+      "sha256": "907782158a8c8070d46f0467859bd5715fc5b338d3496c20abdb5fcc824460c3"
+    },
+    {
+      "path": "manager/server.py",
+      "bytes": 7457,
+      "sha256": "af8f6c1811e695742ef6932a956f4730539374085e755a43017d2371cae38317"
+    },
+    {
+      "path": "manager/store.py",
+      "bytes": 11594,
+      "sha256": "7a81634ecbefe00438a7e3205112cd613ad5a4d81d4bf8611ecd089bfd1fb0f5"
+    },
+    {
+      "path": "manager/worker.py",
+      "bytes": 12324,
+      "sha256": "756d6e9247309565964035d29621ecbd272892d589993d82040ba1e2810a07a1"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 173,
+      "sha256": "616cb06baf9ef212f08a846d8d88f33a0b454b7ca6c67676bf45b6aed1291e29"
+    },
+    {
+      "path": "scripts/demo_e2e.py",
+      "bytes": 4460,
+      "sha256": "d255ff816161394b51271d7315a732c3836dd83025fd63752d8ed99f01ff2827"
+    },
+    {
+      "path": "scripts/gateway.py",
+      "bytes": 5526,
+      "sha256": "4bad8aa198d5de55ca1ea10a835691f92dfa6c25af64b2ad6f668d37867e2ea4"
+    },
+    {
+      "path": "scripts/install-logon-task.ps1",
+      "bytes": 1016,
+      "sha256": "6666e36dfd854da5e1bc6898357b8c28cbc7c1267a7710f677b6151e7f215df2"
+    },
+    {
+      "path": "scripts/local.py",
+      "bytes": 7633,
+      "sha256": "2ad5921753adb0c0a9a17a25f827f82c4f027bf9bf5d6c3a2bb84460130698f0"
+    },
+    {
+      "path": "scripts/package_transfer.py",
+      "bytes": 3632,
+      "sha256": "de66095b1e97e8a8107584c6d9205cc8b78ffc38dbd5afc3b180bd42c4068aff"
+    },
+    {
+      "path": "scripts/probe_equipment.py",
+      "bytes": 5109,
+      "sha256": "4e5cad437ccb10c4245537b8d734c0a6fa6931ab0ba19a324d6573cbe7388a0c"
+    },
+    {
+      "path": "scripts/recover_prepare.py",
+      "bytes": 194,
+      "sha256": "976ba455cfa514d64ee406382b8391c50ee578f7b3a438a273af675cb8e03ff3"
+    },
+    {
+      "path": "scripts/recover_return.py",
+      "bytes": 4131,
+      "sha256": "6b9e09372575b3166158c98210761c8342c7af7638f47ce5ab1b9f2d767f9784"
+    },
+    {
+      "path": "scripts/recover_start.py",
+      "bytes": 3511,
+      "sha256": "df951aaa22da7b8eb3f5b1783ba180a620972f6ba921e2984a0a287761c31210"
+    },
+    {
+      "path": "scripts/start-manager.ps1",
+      "bytes": 720,
+      "sha256": "4b1948e10a832c126877651e814d3b896b273061fb1387d5435fe008db032e76"
+    },
+    {
+      "path": "scripts/test.py",
+      "bytes": 1016,
+      "sha256": "8e9f53c8eed9efb5a3818014722baeff7455f62e8d8f40d68dfa4f64b9ddc4c7"
+    },
+    {
+      "path": "scripts/test_transfer.py",
+      "bytes": 5633,
+      "sha256": "ba6c55da5620e94d9ae9c3c65ea184a47a55b8250a1f241400cde10795880b35"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/PROVENANCE.json",
+      "bytes": 1672,
+      "sha256": "f6f70da2d9effc4f9b00a67d64825c846ebd8cfa0484557b14dd6dc77e8bef12"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/__init__.py",
+      "bytes": 70,
+      "sha256": "4520369008737453d8d4c35429e867aa6ba7075317ea32cf74d2724e90108df4"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/cli.py",
+      "bytes": 2185,
+      "sha256": "3648dc58d868bf06a0637310d0c600aec6979444290f36e51960febfe4e64515"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/config.py",
+      "bytes": 5399,
+      "sha256": "25be7e6b851e9aa7d55dbb7b580a9958ac91a5f64e611e11c910e2ec22088a90"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/errors.py",
+      "bytes": 180,
+      "sha256": "2a53b0e0148d4a204345851279f508125dbb2df17b47269cb2a80d58e00d1f33"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/files.py",
+      "bytes": 1962,
+      "sha256": "be063059f0b10c103bfc8b914ce04361c306785388fa09dea81606039fe42017"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/host.py",
+      "bytes": 9746,
+      "sha256": "a4377e1c253b7d4828dfb1ab9810c3c9cffab8c5e05fd31fa82e3e36fd4a00e4"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/rules.py",
+      "bytes": 11763,
+      "sha256": "62d731e4887d72368f6593c003a919c66d414e8b2ea570f6bb74e340a94be1a0"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/service.py",
+      "bytes": 15680,
+      "sha256": "c0f1d906eaace8cb24b2d145653f2defefc9d015dd9312ab34a566720cc1cdd4"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/snippets.py",
+      "bytes": 3178,
+      "sha256": "c448d3ec172f2e35c986336aba6406f77f1e935b7b962ada9a739300888cb031"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/store.py",
+      "bytes": 5496,
+      "sha256": "66cebcccc12b3815581f703f52c8a647a930539a1377f45d1641828121ac7bfb"
+    },
+    {
+      "path": "tests/fixtures/node_helper_v02/node_helper/validation.py",
+      "bytes": 5208,
+      "sha256": "8409c486ccbef99303ef41ac165b705dc6742e98253333022706aa5de627110b"
+    },
+    {
+      "path": "tests/test_config_encoding.py",
+      "bytes": 2391,
+      "sha256": "7f1d60a731b09027c69830281f9627c0d01c75b2e4ecc1e2b872ab79f8b91dd2"
+    },
+    {
+      "path": "tests/test_dispatch_deferral.py",
+      "bytes": 5087,
+      "sha256": "c99fe93b9e5f3e4c7045dd65a4168fec40fe4b3c4ef29bde7aad6829d9463230"
+    },
+    {
+      "path": "tests/test_equipment_probe.py",
+      "bytes": 2062,
+      "sha256": "7be3537f9f0d5dc8225a96f8bbcffb04a7d65af4a723b6e577f56b292d4f4915"
+    },
+    {
+      "path": "tests/test_guest_readiness.py",
+      "bytes": 4021,
+      "sha256": "486260c49431c637f68c0cc29bb8876f0216561cdfeca23607416146bc20535d"
+    },
+    {
+      "path": "tests/test_helper_integration.py",
+      "bytes": 24342,
+      "sha256": "64638aa2e0e3e6b076ad0bb13a4b5dabd561db9e30fc26fc061c9d2b8384d25a"
+    },
+    {
+      "path": "tests/test_manager.py",
+      "bytes": 20934,
+      "sha256": "5a331f967ad50ce5168b6b3de669a6eb4122fb03d55b628d875451e502c69707"
+    },
+    {
+      "path": "tests/test_prepare_recovery.py",
+      "bytes": 8165,
+      "sha256": "a9c35dcf5ac89d1b6406664351825f81e7e618a42daf6830d2dbecc12dc1870b"
+    },
+    {
+      "path": "tests/test_proxmox_cpu.py",
+      "bytes": 8459,
+      "sha256": "e7746431ba415dce604cdcef8c709cb500a87c1a062d77211073003def82434c"
+    },
+    {
+      "path": "tests/test_proxmox_no_gpu.py",
+      "bytes": 4197,
+      "sha256": "6ca84f29d7a53991cba404cfb2a090f36d251954f2dadd3ad91b2798bdea006d"
+    },
+    {
+      "path": "tests/test_pve_transport.py",
+      "bytes": 3204,
+      "sha256": "96675dd99b281890bb1d891152687e13f52a463483f23becbde82f2909a4f9ea"
+    },
+    {
+      "path": "tests/test_rental_pool.py",
+      "bytes": 1989,
+      "sha256": "e27413505165bdd276015084a57a76240ed3a0fbd663fca09aff8fe1e993c3dd"
+    },
+    {
+      "path": "tests/test_return_recovery.py",
+      "bytes": 16460,
+      "sha256": "7c5092d6f33165563f7ee8e81fb42e93e8dc348fe12a707453c40e981696193d"
+    },
+    {
+      "path": "tests/test_start_recovery.py",
+      "bytes": 10580,
+      "sha256": "45eb9f33be6a023661527aac3c22d5621e64278cb773a6c0e0f68598d3377e40"
+    },
+    {
+      "path": "tests/test_started_prepare_recovery.py",
+      "bytes": 8697,
+      "sha256": "067432c1d2e719ca8711ae94120a485736c5d5d0d7f52c38839432a8bc40071d"
+    },
+    {
+      "path": "tests/test_worker_diagnostics.py",
+      "bytes": 992,
+      "sha256": "06d954e9a8804c69411ce1aa21eb207351c3024ebb48c35115369303a5373ca8"
+    },
+    {
+      "path": "관리컴퓨터_터미널_실행.md",
+      "bytes": 5228,
+      "sha256": "7aef085a519fa40189c7721fc65cf4fd1d239047fe67612eb634955c2a1ac86c"
+    }
+  ]
+}
