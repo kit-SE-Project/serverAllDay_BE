@@ -195,7 +195,7 @@ class DeletedReturnRecoveryTests(unittest.TestCase):
                 self.task=old
 
     def test_web_shell_or_open_ingress_is_refused(self):
-        self.fixture.tasks=[{'type':'vncshell'}]
+        self.fixture.tasks=[{'type':'vzdump'}]
         with self.assertRaisesRegex(Problem,'RECOVERY_ACTIVE_TASKS'):self.inspect()
         self.fixture.tasks=[];self.fixture.helper['accessEnabled']=True
         with self.assertRaisesRegex(Problem,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED'):self.inspect()

@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-11-03T07:33:16.422977+00:00",
+  "profile": "WINDOWS_MAIN",
+  "checks": [
+    {
+      "name": "Dedicated MAIN PostgreSQL cluster",
+      "passed": true
+    },
+    {
+      "name": "MAIN DB, migrations and no demo inventory",
+      "passed": true
+    },
+    {
+      "name": "Worker DB role cannot read authentication data",
+      "passed": true
+    },
+    {
+      "name": "Backend, manager and frontend belong to MAIN",
+      "passed": true
+    },
+    {
+      "name": "Physical manager connects to local backend",
+      "passed": true
+    },
+    {
+      "name": "Retired rental 21 physical resources are fully cleaned",
+      "passed": true
+    },
+    {
+      "name": "PROXMOX Worker is connected",
+      "passed": true
+    },
+    {
+      "name": "PostgreSQL-backed API is healthy",
+      "passed": true
+    },
+    {
+      "name": "Administrator login uses MAIN identity",
+      "passed": true
+    },
+    {
+      "name": "One real C server and approved template",
+      "passed": true
+    },
+    {
+      "name": "Old resources excluded from new assignments",
+      "passed": true
+    },
+    {
+      "name": "Rental user login and eligibility",
+      "passed": true
+    },
+    {
+      "name": "Student cannot access admin operations",
+      "passed": true
+    },
+    {
+      "name": "Live C observation permits reservations",
+      "passed": true
+    },
+    {
+      "name": "Real rental preview preserves selected times",
+      "passed": true
+    },
+    {
+      "name": "Verification creates no reservation or job",
+      "passed": true
+    },
+    {
+      "name": "Session refresh works",
+      "passed": true
+    },
+    {
+      "name": "Prior physical operation history preserved",
+      "passed": true
+    },
+    {
+      "name": "Prior incomplete jobs archived without replay",
+      "passed": true
+    },
+    {
+      "name": "Original operation DB is unchanged",
+      "passed": true
+    },
+    {
+      "name": "Pre-cutover SQLite backup contains every original row",
+      "passed": true
+    },
+    {
+      "name": "New job/rental namespace avoids historical IDs",
+      "passed": true
+    }
+  ],
+  "physicalVmLifecycleVerified": false,
+  "vmMutationsPerformed": false,
+  "legacyRental21SnippetsRemain": false
+}

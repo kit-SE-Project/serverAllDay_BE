@@ -1,0 +1,11 @@
+{
+  "rentalId": 1000010,
+  "vmid": 10001,
+  "ip": "10.10.0.102",
+  "accountKey": "student2",
+  "hostKeyVerified": true,
+  "passwordLoginVerified": true,
+  "hostnameVerified": true,
+  "passed": true,
+  "checkedAt": "2026-11-04T02:38:33.795464+00:00"
+}

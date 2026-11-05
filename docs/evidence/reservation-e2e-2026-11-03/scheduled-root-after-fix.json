@@ -1,0 +1,340 @@
+{
+  "case": "scheduled-root-after-fix",
+  "kind": "scheduled",
+  "account": "root",
+  "timeline": [
+    {
+      "at": "2026-11-03T13:35:57.689Z",
+      "status": "RESERVED",
+      "jobs": [
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:36:00.236Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:36:43.095Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:39:01.625Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:39:31.823Z",
+      "status": "ACTIVE",
+      "jobs": [
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:40:28.080Z",
+      "status": "RETURNING",
+      "jobs": [
+        {
+          "id": 1000743,
+          "type": "RETURN",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:40:27.919243Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:40:30.591Z",
+      "status": "RETURNING",
+      "jobs": [
+        {
+          "id": 1000743,
+          "type": "RETURN",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:40:27.919243Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:40:48.216Z",
+      "status": "RETURNED",
+      "jobs": [
+        {
+          "id": 1000743,
+          "type": "RETURN",
+          "status": "SUCCEEDED",
+          "step": "VERIFIED",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:40:27.919243Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000689,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:39:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000688,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:39:00Z",
+          "reasonCode": null
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "rentalId": 1000002,
+  "requestedStart": "2026-11-03T13:39:00.000Z",
+  "requestedEnd": "2026-11-03T13:49:00.000Z",
+  "submitted": {
+    "serverId": 57,
+    "purpose": "[E2E scheduled root] real UI / real clock / real Proxmox",
+    "slots": [
+      {
+        "startAt": "2026-11-03T22:39:00+09:00",
+        "endAt": "2026-11-03T22:49:00+09:00"
+      }
+    ]
+  },
+  "memberId": 10002,
+  "createdAt": "2026-11-03T13:35:57.670Z",
+  "accessBlockedBeforeStart": true,
+  "preparedBeforeStart": true,
+  "activeObservedAt": "2026-11-03T13:39:31.823Z",
+  "actualStart": "2026-11-03T13:39:00Z",
+  "vm": {
+    "vmid": 10001,
+    "ip": "10.10.0.102",
+    "state": "RUNNING",
+    "observedAt": "2026-11-03T13:39:28.692145Z",
+    "hostKeyFingerprint": "SHA256:DRHhY0TvfbEU/A1neXKO0wcv48+1x3xyDC+LL7FGad8"
+  },
+  "startDelaySeconds": 31.824,
+  "automaticStartVerified": true,
+  "sshVerified": true,
+  "harnessRetries": [
+    {
+      "at": "2026-11-03T13:40:27.515Z",
+      "error": "locator.click: Error: strict mode violation: getByText('내 대여 현황', { exact: true }) resolved to 2 elements:\n    1) <div dir=\"auto\" class=\"css-text-146c3p1 text-sm text-brand\">내 대여 현황</div> aka getByText('내 대여 현황').first()\n    2) <h1 dir=\"auto\" role=\"heading\" class=\"css-text-146c3p1 mb-6 text-[30px] font-bold text-ink\">내 대여 현황</h1> aka getByRole('heading', { name: '내 대여 현황' })\n\nCall log:\n\u001b[2m  - waiting for getByText('내 대여 현황', { exact: true })\u001b[22m\n"
+    }
+  ],
+  "returnVerified": true,
+  "returnVerification": {
+    "id": 3,
+    "rentalId": 1000002,
+    "jobId": 1000743,
+    "result": "PASS",
+    "verifiedAt": "2026-11-03T13:40:44.771084Z",
+    "attempt": 0,
+    "items": [
+      {
+        "kind": "ACCESS_BLOCKED",
+        "passed": true,
+        "evidence": {
+          "checked": true
+        },
+        "checkedAt": "2026-11-03T13:40:44.771084Z"
+      },
+      {
+        "kind": "INGRESS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "allday-r1000002-s57"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:40:44.771084Z"
+      },
+      {
+        "kind": "SNIPPETS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local:snippets/allday-r1000002-meta.yaml",
+            "local:snippets/allday-r1000002-network.yaml",
+            "local:snippets/allday-r1000002-user.yaml"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:40:44.771084Z"
+      },
+      {
+        "kind": "VM_ABSENT",
+        "passed": true,
+        "evidence": {
+          "vmid": 10001
+        },
+        "checkedAt": "2026-11-03T13:40:44.771084Z"
+      },
+      {
+        "kind": "VOLUMES_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local-lvm:vm-10001-cloudinit",
+            "local-lvm:vm-10001-disk-0"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:40:44.771084Z"
+      }
+    ]
+  },
+  "browserErrors": [],
+  "writes": [
+    {
+      "at": "2026-11-03T13:40:27.968Z",
+      "path": "/api/v1/rentals/1000002/return",
+      "method": "POST"
+    }
+  ],
+  "finishedAt": "2026-11-03T13:40:48.302Z"
+}

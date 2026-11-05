@@ -71,7 +71,9 @@ class HelperIntegrationTests(unittest.TestCase):
         self.transport=transport;self.store=Store(root/'manager.sqlite3');self.driver=object.__new__(HelperProxmoxDriver);self.driver.store=self.store
         self.driver.helper=HelperClient(self.store,{'57':transport});self.driver.nodes={'57':{'node_name':'pve01','gpu_enabled':False,'gpu_mapping':None,'gateway':'10.10.0.1','vm_bridge':'vmbr1','public_ssh_port':7540}}
         self.driver.config={'worker_id':'fixture'};self.driver.api=FakePve(self.host,self.trace);self.driver.backend=Mock();self.manifest={'volumeIds':[],'snippetIds':[],'ingressRuleIds':[]}
-        def checkpoint(method,path,body):
+        self.health_targets=None
+        def checkpoint(method,path,body=None):
+            if method=='GET' and path=='/api/internal/health-targets':return copy.deepcopy(self.health_targets if self.health_targets is not None else [self.target()])
             for k in self.manifest:self.manifest[k]=sorted(set(self.manifest[k]+body.get(k,[])))
             return {}
         self.driver.backend.call.side_effect=checkpoint
@@ -256,8 +258,39 @@ class HelperIntegrationTests(unittest.TestCase):
         self.assertTrue(all(5<=r['payload']['leaseSeconds']<=45 for r in renew));self.assertEqual(1,self.team.store.state()['generation'])
 
     def test_backend_access_revoked_closes_and_never_renews(self):
-        self.execute();self.driver.health(self.target(False));self.assertFalse(self.host.ingress()['leaseValid'])
+        self.execute();self.health_targets=[self.target(False)];self.driver.health(self.target(False));self.assertFalse(self.host.ingress()['leaseValid'])
         self.assertFalse(any(r['operation']=='RENEW_INGRESS' for r in self.requests))
+
+    def test_health_waiting_behind_start_does_not_close_newly_authorized_access(self):
+        self.execute();before=len(self.requests)
+        report=self.driver.health(self.target(False))
+        self.assertTrue(report['accessEnabled'])
+        self.assertTrue(self.host.ingress()['leaseValid'])
+        self.assertEqual(['READ_STATUS','RENEW_INGRESS'],[r['operation'] for r in self.requests[before:]])
+
+    def test_health_uses_fresh_revocation_even_when_collected_target_allowed_access(self):
+        self.execute();self.health_targets=[self.target(False)]
+        report=self.driver.health(self.target())
+        self.assertFalse(report['accessEnabled'])
+        self.assertFalse(self.host.ingress()['leaseValid'])
+
+    def test_removed_or_revised_health_target_cannot_mutate_access(self):
+        self.execute();before=len(self.requests)
+        for targets in [[],[self.target()|{'desiredRevision':1}]]:
+            self.health_targets=targets
+            self.assertIsNone(self.driver.health(self.target()))
+        self.assertEqual(before,len(self.requests))
+
+    def test_completed_agent_must_be_reported_before_health_can_reinterpret_backend_ready_state(self):
+        operation,_=self.execute();payload=json.loads(operation['payload'])
+        self.store.job(payload['jobId'],payload['commandId'],'WAITING_AGENT',payload,operation['id'])
+        self.health_targets=[self.target(False)];before=len(self.requests)
+        self.assertIsNone(self.driver.health(self.target(False)))
+        self.assertEqual(before,len(self.requests))
+        self.assertTrue(self.host.ingress()['leaseValid'])
+        self.store.job(payload['jobId'],payload['commandId'],'DONE',payload,operation['id'])
+        self.health_targets=[self.target()]
+        self.assertTrue(self.driver.health(self.target(False))['accessEnabled'])
 
     def test_expired_lease_uses_disable_then_apply_after_fresh_authorization(self):
         self.execute();self.host.change(leaseDeadline=0);before=len(self.trace);result=self.driver.health(self.target())

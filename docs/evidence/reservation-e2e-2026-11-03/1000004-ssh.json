@@ -1,0 +1,11 @@
+{
+  "rentalId": 1000004,
+  "vmid": 10001,
+  "ip": "10.10.0.102",
+  "accountKey": "root",
+  "hostKeyVerified": true,
+  "passwordLoginVerified": true,
+  "hostnameVerified": true,
+  "passed": true,
+  "checkedAt": "2026-11-03T13:46:23.168782+00:00"
+}

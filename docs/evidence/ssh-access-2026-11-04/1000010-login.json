@@ -1,0 +1,36 @@
+{
+  "rentalId": 1000010,
+  "checkedAt": "2026-11-04T02:15:44.925133+00:00",
+  "readOnlyGuestChecks": true,
+  "vmid": 10001,
+  "ip": "10.10.0.102",
+  "sshCommand": "ssh -p 2201 student@192.168.64.20",
+  "credentialVersion": 1,
+  "forwardedPort": {
+    "passwordLoginPassed": true,
+    "hostKeyMatched": true,
+    "username": "student",
+    "hostname": "allday-r1000010",
+    "ipMatched": true
+  },
+  "viaPveJump": {
+    "passwordLoginPassed": true,
+    "hostKeyMatched": true,
+    "username": "student",
+    "hostname": "allday-r1000010",
+    "ipMatched": true
+  },
+  "ingressMapping": "table inet allday {\n\tmap ingress_target {\n\t\ttype inet_service : ipv4_addr\n\t\telements = { 2201 : 10.10.0.102 }\n\t}\n}",
+  "passed": true,
+  "windowsOpenSsh": {
+    "initialError": "REMOTE HOST IDENTIFICATION HAS CHANGED",
+    "staleKnownHostsLine": 7,
+    "entryUpdatedAfterGuestAgentAndBackendAndNetworkKeyMatch": true,
+    "originalCommandPasswordLoginPassed": true,
+    "rentalAliasCommandPasswordLoginPassed": true,
+    "username": "student",
+    "hostname": "allday-r1000010",
+    "hostKeyAlias": "allday-r1000010",
+    "hostVerificationDisabled": false
+  }
+}

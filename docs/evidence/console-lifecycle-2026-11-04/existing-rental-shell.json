@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-04T15:33:47+09:00",
+  "shell": {
+    "pid": 39016,
+    "openedAt": "2026-11-04T06:32:16.084Z",
+    "connected": true,
+    "terminalCommandsSent": false,
+    "lastCheckedAt": "2026-11-04T06:33:46.393Z",
+    "upid": "UPID:pve01:001C71E8:0BD9165D:6AEAD170:vncshell::root@pam:",
+    "connectedAt": "2026-11-04T06:32:16.255Z"
+  },
+  "helper": {
+    "ok": true,
+    "ownerRentalId": 1000011,
+    "accessEnabled": true,
+    "activeTaskCount": 1,
+    "blockingTaskCount": 0,
+    "observationalTaskCount": 1,
+    "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+    "generation": 27,
+    "needsRecovery": false,
+    "pendingCleanup": []
+  },
+  "tasks": [
+    {
+      "type": "vncshell",
+      "id": "",
+      "user": "root@pam",
+      "starttime": 1793773936
+    }
+  ],
+  "rentals": [
+    {
+      "id": 1000011,
+      "endAt": "2026-11-04T15:54:00+09:00",
+      "status": "ACTIVE",
+      "startAt": "2026-11-04T15:24:00+09:00",
+      "memberId": 10001,
+      "serverId": 57,
+      "reasonCode": null,
+      "account": "student"
+    }
+  ]
+}

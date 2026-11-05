@@ -5,6 +5,7 @@ import sqlite3
 from .errors import HelperError
 from .snippets import SnippetManager
 from .store import OperationStore
+from .task_policy import TASK_POLICY, blocking_tasks
 from .validation import READ_OPERATIONS, validate_request
 
 
@@ -105,7 +106,7 @@ class NodeHelper:
             self.store.save_state(state)
 
     def quiescent(self, vm_id=None):
-        if self.host.tasks():
+        if blocking_tasks(self.host.tasks()):
             raise HelperError("TASK_IN_PROGRESS", "A Proxmox task is still active. Recheck its outcome before continuing.")
         vms = self.host.vms()
         relevant = [x for x in vms if x["vmid"] == vm_id] if vm_id else [
@@ -123,11 +124,14 @@ class NodeHelper:
             self.require_control_revision(request, state)
         if op == "READ_STATUS":
             ingress = self.host.ingress()
+            tasks = self.host.tasks()
+            blockers = blocking_tasks(tasks)
             return {"generation": state["generation"], "controlRevision": state.get("controlRevision"),
                     "ownerRentalId": state["owner"], "accessEnabled": ingress["leaseValid"],
                     "needsRecovery": state["needsRecovery"], "pendingCleanup": state["pendingCleanup"],
                     "ingress": ingress, "vms": self.host.vms(),
-                    "activeTaskCount": len(self.host.tasks())}
+                    "activeTaskCount": len(tasks), "blockingTaskCount": len(blockers),
+                    "observationalTaskCount": len(tasks) - len(blockers), "taskPolicy": TASK_POLICY}
         if op == "REGISTER_RESOURCE":
             resource = self.store.register({**p, "snippetHashes": {}})
             return {"rentalId": resource["rentalId"], "vmId": resource["vmId"], "vmIp": resource["vmIp"]}
@@ -205,7 +209,7 @@ class NodeHelper:
             raise HelperError("LEASE_EXPIRED", "Access expired. Disable and reconcile current intent before reopening; renewal cannot reopen expired access.")
         if renew and (current != resource["vmIp"] or not state["active"]):
             raise HelperError("LEASE_NOT_ACTIVE", "Renewal cannot open closed ingress.")
-        if self.host.tasks():
+        if blocking_tasks(self.host.tasks()):
             raise HelperError("TASK_IN_PROGRESS", "A Proxmox task is still active.")
         vms = self.host.vms()
         running = [x for x in vms if self.config.vm_id_min <= x["vmid"] <= self.config.vm_id_max and x["status"] != "stopped"]
@@ -257,7 +261,7 @@ class NodeHelper:
                 checks.append({"kind": kind, "status": "UNKNOWN"})
 
         check("VM", lambda: [x["vmid"] for x in self.host.vms() if x["vmid"] == resource["vmId"]])
-        check("TASKS", lambda: [x["upid"] for x in self.host.tasks()])
+        check("TASKS", lambda: [x["upid"] for x in blocking_tasks(self.host.tasks())])
         for storage in self.config.storage_ids:
             def volumes(storage=storage):
                 return [x["volid"] for x in self.host.volumes(storage)

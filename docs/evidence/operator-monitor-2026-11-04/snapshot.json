@@ -1,0 +1,1838 @@
+{
+  "at": "2026-11-04T10:24:51+09:00",
+  "services": {
+    "postgres": {
+      "ok": true,
+      "port": 25433
+    },
+    "backend": {
+      "ok": true,
+      "port": 18082,
+      "health": {
+        "status": "UP",
+        "database": "UP",
+        "vmIntegration": "NOT_VERIFIED"
+      }
+    },
+    "manager": {
+      "ok": true,
+      "port": 19090,
+      "health": {
+        "status": "UP",
+        "mode": "PROXMOX",
+        "backend": "CONNECTED",
+        "workerId": "manager-5b2914c546ae",
+        "operationStore": "SQLite",
+        "realHardwareVerified": false
+      }
+    },
+    "frontend": {
+      "ok": true,
+      "port": 3000
+    }
+  },
+  "database": {
+    "jobs": [
+      {
+        "id": 1007009,
+        "step": "QUEUED",
+        "type": "START",
+        "status": "PENDING",
+        "rentalId": 1000009,
+        "serverId": 57,
+        "nextRunAt": "2026-11-04T11:00:00+09:00",
+        "reasonCode": null,
+        "rentalStatus": "READY"
+      },
+      {
+        "id": 1007008,
+        "step": "OBSERVED",
+        "type": "PREPARE",
+        "status": "SUCCEEDED",
+        "rentalId": 1000009,
+        "serverId": 57,
+        "nextRunAt": "2026-11-04T10:00:00+09:00",
+        "reasonCode": null,
+        "rentalStatus": "READY"
+      },
+      {
+        "id": 1006842,
+        "step": "WORKER_REPORTED_FAILURE",
+        "type": "START",
+        "status": "FAILED",
+        "rentalId": 1000008,
+        "serverId": 57,
+        "nextRunAt": "2026-11-04T09:50:00+09:00",
+        "reasonCode": "OPERATION_OUTCOME_UNKNOWN",
+        "rentalStatus": "RETURNED"
+      }
+    ],
+    "events": [
+      {
+        "at": "2026-11-04T10:05:09.722665+09:00",
+        "id": 85,
+        "jobId": 1007008,
+        "source": "WORKER",
+        "rentalId": 1000009,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "READY",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T10:05:09.687477+09:00",
+        "id": 84,
+        "jobId": 1007008,
+        "source": "WORKER",
+        "rentalId": 1000009,
+        "reasonCode": "CREDENTIAL_APPLIED",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T10:04:26.144205+09:00",
+        "id": 83,
+        "jobId": 1007008,
+        "source": "WORKER",
+        "rentalId": 1000009,
+        "reasonCode": "WORKER_CLAIMED_PREPARE",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-04T10:04:24.296965+09:00",
+        "id": 82,
+        "jobId": 1007008,
+        "source": "API",
+        "rentalId": 1000009,
+        "reasonCode": "RESERVATION_CREATED",
+        "afterStatus": "RESERVED",
+        "beforeStatus": null
+      },
+      {
+        "at": "2026-11-04T10:02:18.968886+09:00",
+        "id": 81,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "RETURN_VERIFICATION_PASS",
+        "afterStatus": "RETURNED",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T10:00:37.91319+09:00",
+        "id": 80,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "DISPATCH_DEFERRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T10:00:27.659263+09:00",
+        "id": 79,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "DISPATCH_DEFERRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T10:00:15.89024+09:00",
+        "id": 78,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "DISPATCH_DEFERRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T10:00:05.617213+09:00",
+        "id": 77,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "DISPATCH_DEFERRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T10:00:02.345396+09:00",
+        "id": 76,
+        "jobId": 1007007,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "CONTRACT_EXPIRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-04T09:50:11.036479+09:00",
+        "id": 75,
+        "jobId": 1006842,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "OPERATION_OUTCOME_UNKNOWN",
+        "afterStatus": "READY",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-04T09:46:56.897001+09:00",
+        "id": 74,
+        "jobId": 1006841,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "READY",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T09:46:56.847521+09:00",
+        "id": 73,
+        "jobId": 1006841,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "CREDENTIAL_APPLIED",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T09:46:13.570433+09:00",
+        "id": 72,
+        "jobId": 1006841,
+        "source": "WORKER",
+        "rentalId": 1000008,
+        "reasonCode": "WORKER_CLAIMED_PREPARE",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-04T09:46:11.610681+09:00",
+        "id": 71,
+        "jobId": 1006841,
+        "source": "API",
+        "rentalId": 1000008,
+        "reasonCode": "RESERVATION_CREATED",
+        "afterStatus": "RESERVED",
+        "beforeStatus": null
+      },
+      {
+        "at": "2026-11-04T09:45:51.824669+09:00",
+        "id": 70,
+        "jobId": 1006840,
+        "source": "WORKER",
+        "rentalId": 1000007,
+        "reasonCode": "RETURN_VERIFICATION_PASS",
+        "afterStatus": "RETURNED",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T09:45:34.03375+09:00",
+        "id": 69,
+        "jobId": 1006840,
+        "source": "API",
+        "rentalId": 1000007,
+        "reasonCode": "USER_RETURN",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-04T09:40:34.672117+09:00",
+        "id": 68,
+        "jobId": 1006771,
+        "source": "WORKER",
+        "rentalId": 1000007,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "READY",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T09:40:34.638131+09:00",
+        "id": 67,
+        "jobId": 1006771,
+        "source": "WORKER",
+        "rentalId": 1000007,
+        "reasonCode": "CREDENTIAL_APPLIED",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T09:39:51.608449+09:00",
+        "id": 66,
+        "jobId": 1006771,
+        "source": "WORKER",
+        "rentalId": 1000007,
+        "reasonCode": "WORKER_CLAIMED_PREPARE",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-04T09:39:50.819379+09:00",
+        "id": 65,
+        "jobId": 1006771,
+        "source": "API",
+        "rentalId": 1000007,
+        "reasonCode": "RESERVATION_CREATED",
+        "afterStatus": "RESERVED",
+        "beforeStatus": null
+      },
+      {
+        "at": "2026-11-04T08:00:18.50951+09:00",
+        "id": 64,
+        "jobId": 1006770,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "RETURN_VERIFICATION_PASS",
+        "afterStatus": "RETURNED",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-04T08:00:01.568482+09:00",
+        "id": 63,
+        "jobId": 1006770,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "CONTRACT_EXPIRED",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "ACTIVE"
+      },
+      {
+        "at": "2026-11-04T03:00:31.458188+09:00",
+        "id": 62,
+        "jobId": 1000829,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "ACTIVE",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-04T02:00:51.398572+09:00",
+        "id": 61,
+        "jobId": 1000828,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "READY",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T02:00:51.364654+09:00",
+        "id": 60,
+        "jobId": 1000828,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "CREDENTIAL_APPLIED",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-04T02:00:01.760633+09:00",
+        "id": 59,
+        "jobId": 1000828,
+        "source": "WORKER",
+        "rentalId": 1000006,
+        "reasonCode": "WORKER_CLAIMED_PREPARE",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-03T23:42:36.401432+09:00",
+        "id": 58,
+        "jobId": 1000828,
+        "source": "API",
+        "rentalId": 1000006,
+        "reasonCode": "RESERVATION_CREATED",
+        "afterStatus": "RESERVED",
+        "beforeStatus": null
+      },
+      {
+        "at": "2026-11-03T22:48:26.05466+09:00",
+        "id": 57,
+        "jobId": 1000827,
+        "source": "WORKER",
+        "rentalId": 1000005,
+        "reasonCode": "RETURN_VERIFICATION_PASS",
+        "afterStatus": "RETURNED",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-03T22:48:07.081128+09:00",
+        "id": 56,
+        "jobId": 1000827,
+        "source": "API",
+        "rentalId": 1000005,
+        "reasonCode": "USER_RETURN",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "ACTIVE"
+      },
+      {
+        "at": "2026-11-03T22:48:06.183452+09:00",
+        "id": 55,
+        "jobId": null,
+        "source": "API",
+        "rentalId": 1000005,
+        "reasonCode": "CREDENTIAL_REVEALED",
+        "afterStatus": "ACTIVE",
+        "beforeStatus": "ACTIVE"
+      },
+      {
+        "at": "2026-11-03T22:48:02.837898+09:00",
+        "id": 54,
+        "jobId": 1000810,
+        "source": "WORKER",
+        "rentalId": 1000005,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "ACTIVE",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-03T22:47:31.56989+09:00",
+        "id": 53,
+        "jobId": 1000810,
+        "source": "API",
+        "rentalId": 1000005,
+        "reasonCode": "ADMIN_START_NOW",
+        "afterStatus": "READY",
+        "beforeStatus": "READY"
+      },
+      {
+        "at": "2026-11-03T22:47:30.882512+09:00",
+        "id": 52,
+        "jobId": 1000809,
+        "source": "WORKER",
+        "rentalId": 1000005,
+        "reasonCode": "VM_OBSERVED",
+        "afterStatus": "READY",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-03T22:47:30.850299+09:00",
+        "id": 51,
+        "jobId": 1000809,
+        "source": "WORKER",
+        "rentalId": 1000005,
+        "reasonCode": "CREDENTIAL_APPLIED",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "PROVISIONING"
+      },
+      {
+        "at": "2026-11-03T22:46:47.606353+09:00",
+        "id": 50,
+        "jobId": 1000809,
+        "source": "WORKER",
+        "rentalId": 1000005,
+        "reasonCode": "WORKER_CLAIMED_PREPARE",
+        "afterStatus": "PROVISIONING",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-03T22:46:47.125309+09:00",
+        "id": 49,
+        "jobId": 1000809,
+        "source": "API",
+        "rentalId": 1000005,
+        "reasonCode": "ADMIN_PREPARE_NOW",
+        "afterStatus": "RESERVED",
+        "beforeStatus": "RESERVED"
+      },
+      {
+        "at": "2026-11-03T22:46:45.680715+09:00",
+        "id": 48,
+        "jobId": 1000809,
+        "source": "API",
+        "rentalId": 1000005,
+        "reasonCode": "RESERVATION_CREATED",
+        "afterStatus": "RESERVED",
+        "beforeStatus": null
+      },
+      {
+        "at": "2026-11-03T22:46:41.383724+09:00",
+        "id": 47,
+        "jobId": 1000808,
+        "source": "WORKER",
+        "rentalId": 1000004,
+        "reasonCode": "RETURN_VERIFICATION_PASS",
+        "afterStatus": "RETURNED",
+        "beforeStatus": "RETURNING"
+      },
+      {
+        "at": "2026-11-03T22:46:23.411178+09:00",
+        "id": 46,
+        "jobId": 1000808,
+        "source": "API",
+        "rentalId": 1000004,
+        "reasonCode": "USER_RETURN",
+        "afterStatus": "RETURNING",
+        "beforeStatus": "ACTIVE"
+      }
+    ],
+    "rentals": [
+      {
+        "id": 1000009,
+        "endAt": "2026-11-04T11:04:00+09:00",
+        "status": "READY",
+        "startAt": "2026-11-04T11:00:00+09:00",
+        "memberId": 10003,
+        "serverId": 57,
+        "reasonCode": null,
+        "account": "student2"
+      }
+    ],
+    "ok": true
+  },
+  "pve": {
+    "ok": true,
+    "node": "pve01",
+    "uptime": 1969317,
+    "vms": [
+      {
+        "vmid": 100,
+        "name": "VM 100",
+        "status": "stopped",
+        "template": 1
+      },
+      {
+        "vmid": 10001,
+        "name": "allday-1000009",
+        "status": "running",
+        "template": null
+      }
+    ],
+    "tasks": []
+  },
+  "helper": {
+    "ok": true,
+    "ownerRentalId": 1000009,
+    "accessEnabled": false,
+    "activeTaskCount": 0,
+    "generation": 22,
+    "needsRecovery": false,
+    "pendingCleanup": []
+  },
+  "local": {
+    "operations": [
+      {
+        "id": "op-5e6a118e-ea3a-4f40-83b5-30c8098eac46",
+        "command_id": "job:1007008:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-04T01:04:26.232973+00:00",
+        "updated_at": "2026-11-04T01:05:08.206108+00:00",
+        "jobId": 1007008,
+        "rentalId": 1000009,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-e2132bb8-2310-46bb-8cce-6a1d131eb9d6",
+        "command_id": "job:1007007:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-04T01:02:04.676030+00:00",
+        "updated_at": "2026-11-04T01:02:17.953805+00:00",
+        "jobId": 1007007,
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+        "command_id": "job:1006842:attempt:0:r0",
+        "status": "FAILED",
+        "reason": "RECOVERED_START_INCOMPLETE",
+        "created_at": "2026-11-04T00:50:00.738280+00:00",
+        "updated_at": "2026-11-04T01:02:00.609986+00:00",
+        "jobId": 1006842,
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+        "command_id": "job:1006841:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-04T00:46:13.658641+00:00",
+        "updated_at": "2026-11-04T00:46:55.338066+00:00",
+        "jobId": 1006841,
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-c53902b1-b53b-48b4-8356-75fb40bbd411",
+        "command_id": "job:1006840:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-04T00:45:35.410423+00:00",
+        "updated_at": "2026-11-04T00:45:51.469288+00:00",
+        "jobId": 1006840,
+        "rentalId": 1000007,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-63f4fa75-db46-4beb-9878-c4d8f56c38d6",
+        "command_id": "job:1006771:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-04T00:39:51.693273+00:00",
+        "updated_at": "2026-11-04T00:40:33.094914+00:00",
+        "jobId": 1006771,
+        "rentalId": 1000007,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-02b8ab52-891c-4e6a-a8e6-2a03191737c1",
+        "command_id": "job:1006770:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T23:00:02.133266+00:00",
+        "updated_at": "2026-11-03T23:00:18.022703+00:00",
+        "jobId": 1006770,
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-68ceb3dc-fa10-423a-b23f-299398d774cd",
+        "command_id": "job:1000829:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T18:00:01.968234+00:00",
+        "updated_at": "2026-11-03T18:00:30.096580+00:00",
+        "jobId": 1000829,
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-aff03a3e-4c53-4f52-a9a3-dd6f23eefbab",
+        "command_id": "job:1000828:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T17:00:01.826919+00:00",
+        "updated_at": "2026-11-03T17:00:49.882244+00:00",
+        "jobId": 1000828,
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-810d980e-ec93-4812-be49-18d0d699033d",
+        "command_id": "job:1000827:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:48:09.024430+00:00",
+        "updated_at": "2026-11-03T13:48:24.689213+00:00",
+        "jobId": 1000827,
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-2ad733c2-a9bd-4779-987d-0723b6bc8dfb",
+        "command_id": "job:1000810:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:47:33.021924+00:00",
+        "updated_at": "2026-11-03T13:48:01.416760+00:00",
+        "jobId": 1000810,
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-7f155ff2-99d4-40df-b49b-a4adf2458fe2",
+        "command_id": "job:1000809:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:46:47.693637+00:00",
+        "updated_at": "2026-11-03T13:47:29.278454+00:00",
+        "jobId": 1000809,
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-56a2e3f1-ad2c-4939-9bfe-e7b7e472d248",
+        "command_id": "job:1000808:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:46:23.564480+00:00",
+        "updated_at": "2026-11-03T13:46:39.216600+00:00",
+        "jobId": 1000808,
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-e90b9d64-f0bd-4bba-9488-745c6c0ff765",
+        "command_id": "job:1000792:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:45:49.760946+00:00",
+        "updated_at": "2026-11-03T13:46:18.027984+00:00",
+        "jobId": 1000792,
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-33f2ec7e-ab91-4aaa-a5a4-5cddef80eebb",
+        "command_id": "job:1000791:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:45:04.089837+00:00",
+        "updated_at": "2026-11-03T13:45:46.062802+00:00",
+        "jobId": 1000791,
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-622bcdcb-e6e9-4590-87e8-414e5f43c59e",
+        "command_id": "job:1000790:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:44:42.743573+00:00",
+        "updated_at": "2026-11-03T13:44:58.461960+00:00",
+        "jobId": 1000790,
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-452c0611-8ca0-4d48-9839-5bceb1516d48",
+        "command_id": "job:1000745:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:44:06.699912+00:00",
+        "updated_at": "2026-11-03T13:44:35.149470+00:00",
+        "jobId": 1000745,
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-3f2b2d01-122d-46a9-864e-74b39ce606d8",
+        "command_id": "job:1000744:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:40:50.431700+00:00",
+        "updated_at": "2026-11-03T13:41:32.342879+00:00",
+        "jobId": 1000744,
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-cd42d341-add9-4737-9dcb-80f38c450a00",
+        "command_id": "job:1000743:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:40:28.983390+00:00",
+        "updated_at": "2026-11-03T13:40:44.771201+00:00",
+        "jobId": 1000743,
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-0db9de1d-3e47-46d2-aa97-2c4bbeb2440a",
+        "command_id": "job:1000689:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:39:00.254734+00:00",
+        "updated_at": "2026-11-03T13:39:28.692181+00:00",
+        "jobId": 1000689,
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-dcd7681b-382a-4868-9bce-b31b80d15038",
+        "command_id": "job:1000688:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T13:35:57.947090+00:00",
+        "updated_at": "2026-11-03T13:36:39.289470+00:00",
+        "jobId": 1000688,
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-77c0bd2e-d7b4-456b-94c3-d4b4f1ca519a",
+        "command_id": "job:1000687:attempt:0:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T08:34:10.358643+00:00",
+        "updated_at": "2026-11-03T08:34:25.758475+00:00",
+        "jobId": 1000687,
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-d9e97ec5-251c-4ce7-9859-1d131ecd0167",
+        "command_id": "job:1000598:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T08:30:01.875410+00:00",
+        "updated_at": "2026-11-03T08:30:29.310102+00:00",
+        "jobId": 1000598,
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-9a6df9b6-dd0e-40f0-963f-2c727a4143e0",
+        "command_id": "job:1000597:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T08:26:43.855237+00:00",
+        "updated_at": "2026-11-03T08:27:24.899118+00:00",
+        "jobId": 1000597,
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-df677123-ebe3-469f-aad1-f03874a8aba4",
+        "command_id": "job:1000596:attempt:1:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T08:22:58.100567+00:00",
+        "updated_at": "2026-11-03T08:23:09.398039+00:00",
+        "jobId": 1000596,
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-350c9316-e778-4b45-bbe9-f9b3a21e90bd",
+        "command_id": "job:1000596:attempt:0:r1",
+        "status": "FAILED",
+        "reason": "RECOVERED_RETURN_INCOMPLETE",
+        "created_at": "2026-11-03T08:15:54.270016+00:00",
+        "updated_at": "2026-11-03T08:22:37.515645+00:00",
+        "jobId": 1000596,
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10001
+      },
+      {
+        "id": "op-ee03b4aa-957a-45b7-abb4-a5635c721f49",
+        "command_id": "job:1000001:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T07:27:01.406177+00:00",
+        "updated_at": "2026-11-03T07:27:29.704826+00:00",
+        "jobId": 1000001,
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10001
+      },
+      {
+        "id": "op-5683277b-ec0e-4147-9275-6ba8989de920",
+        "command_id": "job:1000000:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-11-03T07:26:16.040653+00:00",
+        "updated_at": "2026-11-03T07:26:57.641791+00:00",
+        "jobId": 1000000,
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10001
+      },
+      {
+        "id": "op-b2a2cc5d-b12d-4077-9664-e1695afe1a37",
+        "command_id": "job:791292:attempt:0:r1",
+        "status": "FAILED",
+        "reason": "RECOVERED_RETURN_INCOMPLETE",
+        "created_at": "2026-10-28T00:24:55.296640+00:00",
+        "updated_at": "2026-10-28T00:28:05.026044+00:00",
+        "jobId": 791292,
+        "rentalId": 21,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10000
+      },
+      {
+        "id": "op-d6ce5d8d-371d-4b34-a65d-6451f507d46e",
+        "command_id": "job:759287:attempt:0:r0",
+        "status": "FAILED",
+        "reason": "RECOVERED_PREPARE_INCOMPLETE",
+        "created_at": "2026-10-27T14:58:02.809084+00:00",
+        "updated_at": "2026-10-27T15:11:22.730831+00:00",
+        "jobId": 759287,
+        "rentalId": 21,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10000
+      },
+      {
+        "id": "op-d0e2d37f-6fb5-471e-b979-9ef3cc4ac4bb",
+        "command_id": "job:759286:attempt:1:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-10-27T14:42:35.862689+00:00",
+        "updated_at": "2026-10-27T14:42:52.723104+00:00",
+        "jobId": 759286,
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10000
+      },
+      {
+        "id": "op-4d722e91-1a1b-4eba-a247-4fc6e7cab0ea",
+        "command_id": "job:747022:attempt:0:r0",
+        "status": "FAILED",
+        "reason": "RECOVERED_START_INCOMPLETE",
+        "created_at": "2026-10-27T14:22:07.684112+00:00",
+        "updated_at": "2026-10-27T14:38:58.767858+00:00",
+        "jobId": 747022,
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10000
+      },
+      {
+        "id": "op-d0ac7c4f-2a6b-46bc-821c-e460585ff6c8",
+        "command_id": "job:747021:attempt:2:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-10-27T14:21:13.827432+00:00",
+        "updated_at": "2026-10-27T14:21:59.758683+00:00",
+        "jobId": 747021,
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10000
+      },
+      {
+        "id": "op-08fab4f2-fb1e-46dc-87df-1391f91a7cd5",
+        "command_id": "job:747021:attempt:0:r0",
+        "status": "FAILED",
+        "reason": "RECOVERED_PREPARE_INCOMPLETE",
+        "created_at": "2026-10-27T13:35:59.569881+00:00",
+        "updated_at": "2026-10-27T14:01:18.778493+00:00",
+        "jobId": 747021,
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10000
+      },
+      {
+        "id": "op-be4e7b4a-b019-4850-8a4b-46e5b0508535",
+        "command_id": "job:744324:attempt:2:r1",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-10-27T13:11:56.137445+00:00",
+        "updated_at": "2026-10-27T13:12:09.881839+00:00",
+        "jobId": 744324,
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10000
+      },
+      {
+        "id": "op-3ca261de-7b04-4e7c-b900-c1d0213f03fa",
+        "command_id": "job:744324:attempt:1:r1",
+        "status": "FAILED",
+        "reason": "RECOVERED_RETURN_INCOMPLETE",
+        "created_at": "2026-10-27T12:58:26.001202+00:00",
+        "updated_at": "2026-10-27T13:10:04.501969+00:00",
+        "jobId": 744324,
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10000
+      },
+      {
+        "id": "op-c7677318-dd49-41e1-861d-7596f4dfe2b8",
+        "command_id": "job:744324:attempt:0:r1",
+        "status": "FAILED",
+        "reason": "RECOVERED_RETURN_INCOMPLETE",
+        "created_at": "2026-10-27T12:37:04.728335+00:00",
+        "updated_at": "2026-10-27T12:56:41.397963+00:00",
+        "jobId": 744324,
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 1,
+        "type": "RETURN",
+        "vmid": 10000
+      },
+      {
+        "id": "op-a31a340b-d7b6-4af1-a3f9-48d35df0bef4",
+        "command_id": "job:733739:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-10-27T12:25:59.061061+00:00",
+        "updated_at": "2026-10-27T12:26:21.027507+00:00",
+        "jobId": 733739,
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "START",
+        "vmid": 10000
+      },
+      {
+        "id": "op-dcbdc8cc-918c-469c-89b7-638ddb458cc4",
+        "command_id": "job:733738:attempt:0:r0",
+        "status": "SUCCEEDED",
+        "reason": null,
+        "created_at": "2026-10-27T12:15:23.008681+00:00",
+        "updated_at": "2026-10-27T12:16:05.947675+00:00",
+        "jobId": 733738,
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 0,
+        "type": "PREPARE",
+        "vmid": 10000
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": 1007008,
+        "command_id": "job:1007008:attempt:0:r0",
+        "operation_id": "op-5e6a118e-ea3a-4f40-83b5-30c8098eac46",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000009,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1007007,
+        "command_id": "job:1007007:attempt:0:r1",
+        "operation_id": "op-e2132bb8-2310-46bb-8cce-6a1d131eb9d6",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1006842,
+        "command_id": "job:1006842:attempt:0:r0",
+        "operation_id": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+        "stage": "BLOCKED",
+        "type": "START",
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1006841,
+        "command_id": "job:1006841:attempt:0:r0",
+        "operation_id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000008,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1006840,
+        "command_id": "job:1006840:attempt:0:r1",
+        "operation_id": "op-c53902b1-b53b-48b4-8356-75fb40bbd411",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000007,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1006771,
+        "command_id": "job:1006771:attempt:0:r0",
+        "operation_id": "op-63f4fa75-db46-4beb-9878-c4d8f56c38d6",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000007,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1006770,
+        "command_id": "job:1006770:attempt:0:r1",
+        "operation_id": "op-02b8ab52-891c-4e6a-a8e6-2a03191737c1",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000829,
+        "command_id": "job:1000829:attempt:0:r0",
+        "operation_id": "op-68ceb3dc-fa10-423a-b23f-299398d774cd",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000828,
+        "command_id": "job:1000828:attempt:0:r0",
+        "operation_id": "op-aff03a3e-4c53-4f52-a9a3-dd6f23eefbab",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000006,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000827,
+        "command_id": "job:1000827:attempt:0:r1",
+        "operation_id": "op-810d980e-ec93-4812-be49-18d0d699033d",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000810,
+        "command_id": "job:1000810:attempt:0:r0",
+        "operation_id": "op-2ad733c2-a9bd-4779-987d-0723b6bc8dfb",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000809,
+        "command_id": "job:1000809:attempt:0:r0",
+        "operation_id": "op-7f155ff2-99d4-40df-b49b-a4adf2458fe2",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000005,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000808,
+        "command_id": "job:1000808:attempt:0:r1",
+        "operation_id": "op-56a2e3f1-ad2c-4939-9bfe-e7b7e472d248",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000792,
+        "command_id": "job:1000792:attempt:0:r0",
+        "operation_id": "op-e90b9d64-f0bd-4bba-9488-745c6c0ff765",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000791,
+        "command_id": "job:1000791:attempt:0:r0",
+        "operation_id": "op-33f2ec7e-ab91-4aaa-a5a4-5cddef80eebb",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000004,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000790,
+        "command_id": "job:1000790:attempt:0:r1",
+        "operation_id": "op-622bcdcb-e6e9-4590-87e8-414e5f43c59e",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000745,
+        "command_id": "job:1000745:attempt:0:r0",
+        "operation_id": "op-452c0611-8ca0-4d48-9839-5bceb1516d48",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000744,
+        "command_id": "job:1000744:attempt:0:r0",
+        "operation_id": "op-3f2b2d01-122d-46a9-864e-74b39ce606d8",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000003,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000743,
+        "command_id": "job:1000743:attempt:0:r1",
+        "operation_id": "op-cd42d341-add9-4737-9dcb-80f38c450a00",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000689,
+        "command_id": "job:1000689:attempt:0:r0",
+        "operation_id": "op-0db9de1d-3e47-46d2-aa97-2c4bbeb2440a",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000688,
+        "command_id": "job:1000688:attempt:0:r0",
+        "operation_id": "op-dcd7681b-382a-4868-9bce-b31b80d15038",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000002,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000687,
+        "command_id": "job:1000687:attempt:0:r1",
+        "operation_id": "op-77c0bd2e-d7b4-456b-94c3-d4b4f1ca519a",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000598,
+        "command_id": "job:1000598:attempt:0:r0",
+        "operation_id": "op-d9e97ec5-251c-4ce7-9859-1d131ecd0167",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000597,
+        "command_id": "job:1000597:attempt:0:r0",
+        "operation_id": "op-9a6df9b6-dd0e-40f0-963f-2c727a4143e0",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000001,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000596,
+        "command_id": "job:1000596:attempt:1:r1",
+        "operation_id": "op-df677123-ebe3-469f-aad1-f03874a8aba4",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 1000001,
+        "command_id": "job:1000001:attempt:0:r0",
+        "operation_id": "op-ee03b4aa-957a-45b7-abb4-a5635c721f49",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 1000000,
+        "command_id": "job:1000000:attempt:0:r0",
+        "operation_id": "op-5683277b-ec0e-4147-9275-6ba8989de920",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 1000000,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 791292,
+        "command_id": "job:791292:attempt:0:r1",
+        "operation_id": "op-b2a2cc5d-b12d-4077-9664-e1695afe1a37",
+        "stage": "ARCHIVED_PRE_MAIN",
+        "type": "RETURN",
+        "rentalId": 21,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 759288,
+        "command_id": "job:759288:attempt:0:r0",
+        "operation_id": null,
+        "stage": "ARCHIVED_PRE_MAIN",
+        "type": "START",
+        "rentalId": 21,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 759287,
+        "command_id": "job:759287:attempt:1:r0",
+        "operation_id": null,
+        "stage": "ARCHIVED_PRE_MAIN",
+        "type": "PREPARE",
+        "rentalId": 21,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 759286,
+        "command_id": "job:759286:attempt:1:r1",
+        "operation_id": "op-d0e2d37f-6fb5-471e-b979-9ef3cc4ac4bb",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 747022,
+        "command_id": "job:747022:attempt:0:r0",
+        "operation_id": "op-4d722e91-1a1b-4eba-a247-4fc6e7cab0ea",
+        "stage": "ARCHIVED_PRE_MAIN",
+        "type": "START",
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 747021,
+        "command_id": "job:747021:attempt:2:r0",
+        "operation_id": "op-d0ac7c4f-2a6b-46bc-821c-e460585ff6c8",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 20,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 744324,
+        "command_id": "job:744324:attempt:2:r1",
+        "operation_id": "op-be4e7b4a-b019-4850-8a4b-46e5b0508535",
+        "stage": "DONE",
+        "type": "RETURN",
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 1
+      },
+      {
+        "job_id": 733739,
+        "command_id": "job:733739:attempt:0:r0",
+        "operation_id": "op-a31a340b-d7b6-4af1-a3f9-48d35df0bef4",
+        "stage": "DONE",
+        "type": "START",
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 0
+      },
+      {
+        "job_id": 733738,
+        "command_id": "job:733738:attempt:0:r0",
+        "operation_id": "op-dcbdc8cc-918c-469c-89b7-638ddb458cc4",
+        "stage": "DONE",
+        "type": "PREPARE",
+        "rentalId": 18,
+        "serverId": 57,
+        "desiredRevision": 0
+      }
+    ],
+    "effects": [
+      {
+        "operation_id": "op-5e6a118e-ea3a-4f40-83b5-30c8098eac46",
+        "step": "start",
+        "upid": "UPID:pve01:001AA724:0BBB1C5D:6AEA84B2:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-5e6a118e-ea3a-4f40-83b5-30c8098eac46",
+        "step": "clone",
+        "upid": "UPID:pve01:001AA673:0BBB143B:6AEA849D:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-e2132bb8-2310-46bb-8cce-6a1d131eb9d6",
+        "step": "delete",
+        "upid": "UPID:pve01:001AA2F6:0BBADC03:6AEA840E:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+        "step": "quiesce",
+        "upid": "UPID:pve01:001A9464:0BB9C15F:6AEA813A:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+        "step": "start",
+        "upid": "UPID:pve01:001A8D64:0BB97185:6AEA806E:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+        "step": "clone",
+        "upid": "UPID:pve01:001A8C8C:0BB96968:6AEA8059:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-c53902b1-b53b-48b4-8356-75fb40bbd411",
+        "step": "delete",
+        "upid": "UPID:pve01:001A8AD5:0BB95AA1:6AEA8033:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-c53902b1-b53b-48b4-8356-75fb40bbd411",
+        "step": "return-stop",
+        "upid": "UPID:pve01:001A8AB9:0BB959C2:6AEA8031:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-63f4fa75-db46-4beb-9878-c4d8f56c38d6",
+        "step": "start",
+        "upid": "UPID:pve01:001A7DE9:0BB8DC21:6AEA7EEF:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-63f4fa75-db46-4beb-9878-c4d8f56c38d6",
+        "step": "clone",
+        "upid": "UPID:pve01:001A7D03:0BB8D407:6AEA7EDA:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-02b8ab52-891c-4e6a-a8e6-2a03191737c1",
+        "step": "delete",
+        "upid": "UPID:pve01:0019F35C:0BAFB0AC:6AEA6776:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-02b8ab52-891c-4e6a-a8e6-2a03191737c1",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0019F343:0BAFAFD1:6AEA6773:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-68ceb3dc-fa10-423a-b23f-299398d774cd",
+        "step": "start",
+        "upid": "UPID:pve01:0017E0E1:0B943B1A:6AEA212A:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-68ceb3dc-fa10-423a-b23f-299398d774cd",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0017E0A4:0B9438DD:6AEA2124:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-aff03a3e-4c53-4f52-a9a3-dd6f23eefbab",
+        "step": "start",
+        "upid": "UPID:pve01:0017556C:0B8EC5F0:6AEA1331:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-aff03a3e-4c53-4f52-a9a3-dd6f23eefbab",
+        "step": "clone",
+        "upid": "UPID:pve01:00175458:0B8EBB5B:6AEA1316:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-810d980e-ec93-4812-be49-18d0d699033d",
+        "step": "delete",
+        "upid": "UPID:pve01:0015E35C:0B7D2A39:6AE9E61D:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-810d980e-ec93-4812-be49-18d0d699033d",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0015E332:0B7D2958:6AE9E61B:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-2ad733c2-a9bd-4779-987d-0723b6bc8dfb",
+        "step": "start",
+        "upid": "UPID:pve01:0015E182:0B7D1D9C:6AE9E5FD:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-2ad733c2-a9bd-4779-987d-0723b6bc8dfb",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0015E13D:0B7D1B5D:6AE9E5F7:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-7f155ff2-99d4-40df-b49b-a4adf2458fe2",
+        "step": "start",
+        "upid": "UPID:pve01:0015DFC5:0B7D1283:6AE9E5E1:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-7f155ff2-99d4-40df-b49b-a4adf2458fe2",
+        "step": "clone",
+        "upid": "UPID:pve01:0015DECA:0B7D0A55:6AE9E5CC:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-56a2e3f1-ad2c-4939-9bfe-e7b7e472d248",
+        "step": "delete",
+        "upid": "UPID:pve01:0015DD63:0B7D0101:6AE9E5B4:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-56a2e3f1-ad2c-4939-9bfe-e7b7e472d248",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0015DD4E:0B7D0022:6AE9E5B2:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-e90b9d64-f0bd-4bba-9488-745c6c0ff765",
+        "step": "start",
+        "upid": "UPID:pve01:0015DBA4:0B7CF544:6AE9E596:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-e90b9d64-f0bd-4bba-9488-745c6c0ff765",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0015DB54:0B7CF30F:6AE9E590:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-33f2ec7e-ab91-4aaa-a5a4-5cddef80eebb",
+        "step": "start",
+        "upid": "UPID:pve01:0015D9C4:0B7CEA24:6AE9E579:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-33f2ec7e-ab91-4aaa-a5a4-5cddef80eebb",
+        "step": "clone",
+        "upid": "UPID:pve01:0015D8DB:0B7CE1F3:6AE9E564:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-622bcdcb-e6e9-4590-87e8-414e5f43c59e",
+        "step": "delete",
+        "upid": "UPID:pve01:0015D787:0B7CD9A7:6AE9E54F:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-622bcdcb-e6e9-4590-87e8-414e5f43c59e",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0015D76E:0B7CD8CB:6AE9E54D:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-452c0611-8ca0-4d48-9839-5bceb1516d48",
+        "step": "start",
+        "upid": "UPID:pve01:0015D5C4:0B7CCD0D:6AE9E52F:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-452c0611-8ca0-4d48-9839-5bceb1516d48",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0015D574:0B7CCACC:6AE9E529:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-3f2b2d01-122d-46a9-864e-74b39ce606d8",
+        "step": "start",
+        "upid": "UPID:pve01:0015CE19:0B7C8707:6AE9E47C:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-3f2b2d01-122d-46a9-864e-74b39ce606d8",
+        "step": "clone",
+        "upid": "UPID:pve01:0015CD31:0B7C7EE7:6AE9E467:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-cd42d341-add9-4737-9dcb-80f38c450a00",
+        "step": "delete",
+        "upid": "UPID:pve01:0015CBCF:0B7C768F:6AE9E451:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-cd42d341-add9-4737-9dcb-80f38c450a00",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0015CBA7:0B7C75AF:6AE9E44F:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-0db9de1d-3e47-46d2-aa97-2c4bbeb2440a",
+        "step": "start",
+        "upid": "UPID:pve01:0015C813:0B7C5558:6AE9E3FC:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-0db9de1d-3e47-46d2-aa97-2c4bbeb2440a",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0015C7CC:0B7C5318:6AE9E3F7:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-dcd7681b-382a-4868-9bce-b31b80d15038",
+        "step": "start",
+        "upid": "UPID:pve01:0015C0FB:0B7C1498:6AE9E357:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-dcd7681b-382a-4868-9bce-b31b80d15038",
+        "step": "clone",
+        "upid": "UPID:pve01:0015BFFF:0B7C0C7E:6AE9E342:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-77c0bd2e-d7b4-456b-94c3-d4b4f1ca519a",
+        "step": "delete",
+        "upid": "UPID:pve01:00145938:0B606B3E:6AE99C86:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-77c0bd2e-d7b4-456b-94c3-d4b4f1ca519a",
+        "step": "return-stop",
+        "upid": "UPID:pve01:00145924:0B606A6D:6AE99C84:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d9e97ec5-251c-4ce7-9859-1d131ecd0167",
+        "step": "start",
+        "upid": "UPID:pve01:00145024:0B600B5A:6AE99B91:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d9e97ec5-251c-4ce7-9859-1d131ecd0167",
+        "step": "quiesce",
+        "upid": "UPID:pve01:00144FEE:0B600934:6AE99B8B:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-9a6df9b6-dd0e-40f0-963f-2c727a4143e0",
+        "step": "start",
+        "upid": "UPID:pve01:0014486F:0B5FC4AA:6AE99ADC:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-9a6df9b6-dd0e-40f0-963f-2c727a4143e0",
+        "step": "clone",
+        "upid": "UPID:pve01:00144787:0B5FBCC3:6AE99AC8:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-350c9316-e778-4b45-bbe9-f9b3a21e90bd",
+        "step": "delete",
+        "upid": "UPID:pve01:001436B4:0B5EBEF3:6AE9983E:qmdestroy:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-350c9316-e778-4b45-bbe9-f9b3a21e90bd",
+        "step": "return-stop",
+        "upid": "UPID:pve01:001436A2:0B5EBE1F:6AE9983C:qmstop:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-ee03b4aa-957a-45b7-abb4-a5635c721f49",
+        "step": "start",
+        "upid": "UPID:pve01:0013EBAD:0B5A46E4:6AE98CCD:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-ee03b4aa-957a-45b7-abb4-a5635c721f49",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0013EB7C:0B5A44AA:6AE98CC7:qmshutdown:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-5683277b-ec0e-4147-9275-6ba8989de920",
+        "step": "start",
+        "upid": "UPID:pve01:0013EA39:0B5A3BB9:6AE98CB1:qmstart:10001:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-5683277b-ec0e-4147-9275-6ba8989de920",
+        "step": "clone",
+        "upid": "UPID:pve01:0013E983:0B5A339C:6AE98C9C:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-b2a2cc5d-b12d-4077-9664-e1695afe1a37",
+        "step": "delete",
+        "upid": "UPID:pve01:003B4393:081C9CC1:6AE140DC:qmdestroy:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-b2a2cc5d-b12d-4077-9664-e1695afe1a37",
+        "step": "return-stop",
+        "upid": "UPID:pve01:003B437F:081C9C6B:6AE140DB:qmstop:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d6ce5d8d-371d-4b34-a65d-6451f507d46e",
+        "step": "start",
+        "upid": "UPID:pve01:0035ED50:07E8C098:6AE0BC19:qmstart:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d6ce5d8d-371d-4b34-a65d-6451f507d46e",
+        "step": "clone",
+        "upid": "UPID:pve01:0035ECA0:07E8B7FD:6AE0BC03:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d0e2d37f-6fb5-471e-b979-9ef3cc4ac4bb",
+        "step": "delete",
+        "upid": "UPID:pve01:0035D78D:07E74CF3:6AE0B862:qmdestroy:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d0e2d37f-6fb5-471e-b979-9ef3cc4ac4bb",
+        "step": "return-stop",
+        "upid": "UPID:pve01:0035D76A:07E74C9D:6AE0B861:qmstop:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-4d722e91-1a1b-4eba-a247-4fc6e7cab0ea",
+        "step": "start",
+        "upid": "UPID:pve01:0035BED8:07E56DA7:6AE0B397:qmstart:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-4d722e91-1a1b-4eba-a247-4fc6e7cab0ea",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0035BEB0:07E56C69:6AE0B394:qmstop:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d0ac7c4f-2a6b-46bc-821c-e460585ff6c8",
+        "step": "start",
+        "upid": "UPID:pve01:0035BD47:07E56159:6AE0B377:qmstart:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-d0ac7c4f-2a6b-46bc-821c-e460585ff6c8",
+        "step": "clone",
+        "upid": "UPID:pve01:0035BC97:07E558C7:6AE0B361:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-3ca261de-7b04-4e7c-b900-c1d0213f03fa",
+        "step": "delete",
+        "upid": "UPID:pve01:00356659:07DDC2E6:6AE09FF6:qmdestroy:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-c7677318-dd49-41e1-861d-7596f4dfe2b8",
+        "step": "return-stop",
+        "upid": "UPID:pve01:00355419:07DBCE3D:6AE09AF4:qmstop:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-a31a340b-d7b6-4af1-a3f9-48d35df0bef4",
+        "step": "start",
+        "upid": "UPID:pve01:00354374:07DACB9E:6AE0985E:qmstart:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-a31a340b-d7b6-4af1-a3f9-48d35df0bef4",
+        "step": "quiesce",
+        "upid": "UPID:pve01:0035434B:07DACA55:6AE0985B:qmstop:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-dcbdc8cc-918c-469c-89b7-638ddb458cc4",
+        "step": "start",
+        "upid": "UPID:pve01:0035331A:07D9DBE6:6AE095F9:qmstart:10000:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      },
+      {
+        "operation_id": "op-dcbdc8cc-918c-469c-89b7-638ddb458cc4",
+        "step": "clone",
+        "upid": "UPID:pve01:0035325D:07D9D353:6AE095E3:qmclone:100:allday@pve!manager:",
+        "status": "SUCCEEDED"
+      }
+    ]
+  },
+  "issues": []
+}

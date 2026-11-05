@@ -102,6 +102,8 @@ class Worker:
         self.store.job(job,command,'DONE',claim,operation['id'])
     def tick(self):
         self.recover_undispatched()
+        from .return_recovery import recover_for_return
+        recover_for_return(self)
         if time.monotonic()-self.last_health>20:
             self.health();self.last_health=time.monotonic()
         self.claim_due()
@@ -135,6 +137,8 @@ class Worker:
                 self.log_blocked(record['job_id'],record['stage'],e)
                 if record['stage']!='CLAIMED':self.store.job(record['job_id'],record['command_id'],'BLOCKED',json.loads(record['payload']),record['operation_id'])
         if heartbeat_due:self.last_heartbeat=time.monotonic()
+    def log_return_recovery(self,start_job,return_job,audit):
+        log.warning('audited return convergence: failedStartJobId=%s returnJobId=%s auditId=%s; old START remains failed; RETURN must verify cleanup',start_job,return_job,audit)
     def health(self):
         for server in self.backend.call('GET','/api/internal/inventory'):
             if self.permitted(server):

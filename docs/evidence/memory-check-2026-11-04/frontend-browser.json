@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-04T06:25:37.839Z",
+  "mode": "STATIC",
+  "cases": [
+    {
+      "account": "root",
+      "role": "ADMIN",
+      "loginPassed": true,
+      "pageErrors": [],
+      "rentalMutations": []
+    },
+    {
+      "account": "student2",
+      "role": "STUDENT",
+      "loginPassed": true,
+      "pageErrors": [],
+      "rentalMutations": []
+    }
+  ]
+}

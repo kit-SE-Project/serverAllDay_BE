@@ -1,0 +1,20 @@
+{
+  "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+  "installedQuiescentClassification": {
+    "vncshell": false,
+    "vncproxy": false,
+    "spiceproxy": false,
+    "qmclone": true,
+    "qmstart": true,
+    "qmshutdown": true,
+    "qmdestroy": true,
+    "vzdump": true,
+    "qmigrate": true,
+    "unexpected": true,
+    "None": true
+  },
+  "realVmMutationPerformed": false,
+  "realConsoleSessionOpened": false,
+  "serviceSha256": "2302e910fa030626e962a2cc87040ef4ca365db9a724674af99d4012704c30dd",
+  "matchesReviewedService": true
+}

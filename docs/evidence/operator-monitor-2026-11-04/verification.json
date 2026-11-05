@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-04T10:24:51+09:00",
+  "operatorTests": {
+    "run": 14,
+    "passed": 14
+  },
+  "managerTests": {
+    "run": 189,
+    "passed": 186,
+    "skippedLinuxOnly": 3
+  },
+  "visibleConsole": {
+    "cmdPid": 10964,
+    "title": "Server AllDay - 관리 서버 모니터"
+  },
+  "actualChecks": [
+    "DB/backend/manager/frontend/PVE/Helper connected",
+    "Read-only inspection of recovered START 1006842",
+    "PENDING START 1007009 retry refused before admin API mutation",
+    "Interactive console process alive and latest snapshot updating"
+  ],
+  "policiesDisabled": false,
+  "scheduledRetest": {
+    "rentalId": 1000009,
+    "start": "2026-11-04T11:00:00+09:00",
+    "end": "2026-11-04T11:04:00+09:00",
+    "result": "PENDING"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "databasePreserved": true,
+  "keysPreserved": true,
+  "accountsPreserved": true,
+  "repeatStartIdempotent": true
+}

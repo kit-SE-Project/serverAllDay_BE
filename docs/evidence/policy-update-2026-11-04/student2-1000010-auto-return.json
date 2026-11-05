@@ -1,0 +1,129 @@
+{
+  "rentalId": 1000010,
+  "status": "RETURNED",
+  "contractStart": "2026-11-04T02:15:00Z",
+  "contractEnd": "2026-11-04T02:45:00Z",
+  "connection": {
+    "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+    "available": false
+  },
+  "events": [
+    {
+      "at": "2026-11-04T11:09:43.58978+09:00",
+      "after": "RESERVED",
+      "before": null,
+      "reason": "RESERVATION_CREATED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T11:12:00.678343+09:00",
+      "after": "PROVISIONING",
+      "before": "RESERVED",
+      "reason": "WORKER_CLAIMED_PREPARE",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:12:42.764274+09:00",
+      "after": "PROVISIONING",
+      "before": "PROVISIONING",
+      "reason": "CREDENTIAL_APPLIED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:12:42.779832+09:00",
+      "after": "READY",
+      "before": "PROVISIONING",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:15:29.439821+09:00",
+      "after": "ACTIVE",
+      "before": "READY",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:45:00.500662+09:00",
+      "after": "RETURNING",
+      "before": "ACTIVE",
+      "reason": "CONTRACT_EXPIRED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:45:18.638439+09:00",
+      "after": "RETURNED",
+      "before": "RETURNING",
+      "reason": "RETURN_VERIFICATION_PASS",
+      "source": "WORKER",
+      "actorId": null
+    }
+  ],
+  "returnVerifications": [
+    {
+      "id": 11,
+      "rentalId": 1000010,
+      "jobId": 1008144,
+      "result": "PASS",
+      "verifiedAt": "2026-11-04T02:45:17.338677Z",
+      "attempt": 0,
+      "items": [
+        {
+          "kind": "ACCESS_BLOCKED",
+          "passed": true,
+          "evidence": {
+            "checked": true
+          },
+          "checkedAt": "2026-11-04T02:45:17.338677Z"
+        },
+        {
+          "kind": "INGRESS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "allday-r1000010-s57"
+            ]
+          },
+          "checkedAt": "2026-11-04T02:45:17.338677Z"
+        },
+        {
+          "kind": "SNIPPETS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local:snippets/allday-r1000010-meta.yaml",
+              "local:snippets/allday-r1000010-network.yaml",
+              "local:snippets/allday-r1000010-user.yaml"
+            ]
+          },
+          "checkedAt": "2026-11-04T02:45:17.338677Z"
+        },
+        {
+          "kind": "VM_ABSENT",
+          "passed": true,
+          "evidence": {
+            "vmid": 10001
+          },
+          "checkedAt": "2026-11-04T02:45:17.338677Z"
+        },
+        {
+          "kind": "VOLUMES_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local-lvm:vm-10001-cloudinit",
+              "local-lvm:vm-10001-disk-0"
+            ]
+          },
+          "checkedAt": "2026-11-04T02:45:17.338677Z"
+        }
+      ]
+    }
+  ]
+}

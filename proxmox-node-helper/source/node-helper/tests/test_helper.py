@@ -175,6 +175,29 @@ class HelperTests(unittest.TestCase):
         result = self.send("ADVANCE_GENERATION", {"rentalId": 1042, "expectedGeneration": 0}, 1)
         self.assertEqual(result["code"], "TASK_IN_PROGRESS")
 
+    def test_console_tasks_allow_start_renew_and_verified_cleanup(self):
+        self.host.change(tasks=[{"upid": "console-" + kind, "type": kind}
+                                for kind in ("vncshell", "vncproxy", "spiceproxy")])
+        self.prepare()
+        self.start()
+        self.assertTrue(self.send("RENEW_INGRESS", {"rentalId": 1042})["ok"])
+        status = self.send("READ_STATUS")["result"]
+        self.assertEqual((3, 0, 3), (status["activeTaskCount"], status["blockingTaskCount"], status["observationalTaskCount"]))
+        self.assertTrue(self.send("DISABLE_INGRESS")["ok"])
+        self.host.change(vms=[], volumes={storage: [] for storage in self.config.storage_ids})
+        self.assertTrue(self.send("REMOVE_SNIPPET", {"rentalId": 1042})["ok"])
+        self.assertEqual("PASS", self.send("VERIFY_CLEANUP", {"rentalId": 1042})["result"]["result"])
+        self.assertTrue(self.send("RELEASE_RESOURCE", {"rentalId": 1042})["ok"])
+
+    def test_console_exception_does_not_allow_real_or_unknown_tasks(self):
+        self.prepare()
+        for kind in ("qmclone", "qmstart", "qmstop", "qmshutdown", "qmdestroy", "vzdump", "qmigrate", "new-task", None):
+            with self.subTest(kind=kind):
+                self.host.change(tasks=[{"upid": "console", "type": "vncshell"}, {"upid": "mutation", "type": kind}])
+                result = self.send("ADVANCE_GENERATION", {"rentalId": 1042, "expectedGeneration": 0}, 1)
+                self.assertEqual("TASK_IN_PROGRESS", result["code"])
+                self.assertEqual(0, self.helper.store.state()["generation"])
+
     def test_generation_cannot_skip_or_go_back(self):
         self.prepare()
         self.assertEqual(self.send("ADVANCE_GENERATION", {"rentalId": 1042, "expectedGeneration": 0}, 2)["code"], "INVALID_REQUEST")

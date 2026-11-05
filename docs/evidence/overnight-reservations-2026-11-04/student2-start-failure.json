@@ -1,0 +1,66 @@
+{
+  "rentalId": 1000008,
+  "checkedAt": "2026-11-04T00:51:59.450738+00:00",
+  "operations": [
+    {
+      "id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+      "type": "PREPARE",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-04T00:46:13.658641+00:00",
+      "updated_at": "2026-11-04T00:46:55.338066+00:00"
+    },
+    {
+      "id": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+      "type": "START",
+      "status": "UNKNOWN",
+      "reason": "HELPER_TASK_IN_PROGRESS",
+      "created_at": "2026-11-04T00:50:00.738280+00:00",
+      "updated_at": "2026-11-04T00:50:09.277923+00:00"
+    }
+  ],
+  "effects": [
+    {
+      "operation_id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+      "step": "clone",
+      "upid": "UPID:pve01:001A8C8C:0BB96968:6AEA8059:qmclone:100:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    },
+    {
+      "operation_id": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+      "step": "start",
+      "upid": "UPID:pve01:001A8D64:0BB97185:6AEA806E:qmstart:10001:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    },
+    {
+      "operation_id": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+      "step": "quiesce",
+      "upid": "UPID:pve01:001A9464:0BB9C15F:6AEA813A:qmshutdown:10001:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "startHelperSteps": [
+    {
+      "step": "initial-close",
+      "operation": "DISABLE_INGRESS",
+      "succeeded": 1
+    },
+    {
+      "step": "claim",
+      "operation": "ADVANCE_GENERATION",
+      "succeeded": 0
+    }
+  ],
+  "physical": {
+    "at": "2026-11-04T00:52:00.871965+00:00",
+    "vmids": [
+      100,
+      10001
+    ],
+    "ownerRentalId": 1000008,
+    "accessEnabled": false,
+    "activeTaskCount": 0,
+    "needsRecovery": false,
+    "pendingCleanup": []
+  }
+}

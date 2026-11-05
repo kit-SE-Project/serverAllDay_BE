@@ -36,6 +36,7 @@ def load_config(path):
     if cfg.get('gateway_protocol','LEGACY_GATEWAY') not in ['LEGACY_GATEWAY','NODE_HELPER_V02']:raise ValueError('Invalid gateway protocol')
     if len(cfg.get('agent_token',''))<32 or len(cfg.get('worker_token',''))<24 or cfg['agent_token']==cfg['worker_token']:raise ValueError('Separate agent and worker tokens required')
     if cfg['mode']=='PROXMOX' and not cfg.get('server_ids'):raise ValueError('Real mode requires assigned server IDs')
+    if type(cfg.get('auto_recover_return',False)) is not bool:raise ValueError('auto_recover_return must be boolean')
     return cfg
 
 class Runtime:

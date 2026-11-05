@@ -11,18 +11,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class RentalService {
     private final JdbcTemplate db;private final ReservationCompiler compiler;private final AuditService audit;
     private final CredentialService credentials;private final JsonCodec json;private final Clock clock;
-    private final long minimumSwitch,maximumAge;
+    private final long minimumSwitch,prepareLead,maximumAge;
     private final Set<Long> reservationOpenServers;
     private final ImmediateReservationPolicy immediate;
     private final String sshHost;private final int sshPort;private final RealRentalPolicy realRentals;private final RealTestMode mode;
     public RentalService(JdbcTemplate db,ReservationCompiler compiler,AuditService audit,CredentialService credentials,
         JsonCodec json,Clock clock,@Value("${allday.minimum-switch-seconds}") long minimumSwitch,
+        @Value("${allday.prepare-lead-seconds:3600}") long prepareLead,
         @Value("${allday.observation-max-age-seconds}") long maximumAge,
         @Value("${allday.public-ssh-host}") String sshHost,@Value("${allday.public-ssh-port}") int sshPort,RealRentalPolicy realRentals,RealTestMode mode,
         @Value("${allday.reservation-open-server-ids:}") String reservationOpenServers,ImmediateReservationPolicy immediate) {
         this.db=db;this.compiler=compiler;this.audit=audit;this.credentials=credentials;this.json=json;this.clock=clock;
-        if(minimumSwitch<0||maximumAge<1) throw new IllegalStateException("시간 정책 설정을 확인하세요.");
-        this.minimumSwitch=minimumSwitch;this.maximumAge=maximumAge;this.sshHost=sshHost;this.sshPort=sshPort;this.realRentals=realRentals;this.mode=mode;
+        if(minimumSwitch<0||prepareLead<0||maximumAge<1) throw new IllegalStateException("시간 정책 설정을 확인하세요.");
+        this.minimumSwitch=minimumSwitch;this.prepareLead=prepareLead;this.maximumAge=maximumAge;this.sshHost=sshHost;this.sshPort=sshPort;this.realRentals=realRentals;this.mode=mode;
         var open=new HashSet<Long>();
         if(!reservationOpenServers.isBlank())for(String item:reservationOpenServers.split(",",-1)) {
             try {long id=Long.parseLong(item.trim());if(id<=0)throw new NumberFormatException();open.add(id);}
@@ -71,7 +72,7 @@ public class RentalService {
         var s=activeServer(serverId,false);var serverNow=clock.instant();
         var slots=db.queryForList("SELECT start_at,end_at,blocked_start,blocked_end,state FROM rental_slot WHERE server_id=? AND state<>'CANCELLED' AND blocked_start<=? AND blocked_end>=? ORDER BY start_at",serverId,Rows.ts(to.plusSeconds(minimumSwitch)),Rows.ts(from.minusSeconds(minimumSwitch)));
         return Map.of("serverId",serverId,"from",from,"to",to,"reservationAllowed",bookable(s),"inventorySource",s.get("inventory_source"),
-            "blockedSlots",slots.stream().map(Rows::api).toList(),"minimumSwitchSeconds",minimumSwitch,"serverNow",serverNow,"reservationHorizonAt",serverNow.atZone(ReservationCompiler.ZONE).plusMonths(2).toInstant());
+            "blockedSlots",slots.stream().map(Rows::api).toList(),"minimumSwitchSeconds",minimumSwitch,"prepareLeadSeconds",prepareLead,"serverNow",serverNow,"reservationHorizonAt",serverNow.atZone(ReservationCompiler.ZONE).plusMonths(2).toInstant());
     }
     List<Map<String,Object>> conflicts(long serverId,List<Requests.Slot> slots) {
         return conflicts(serverId,slots,0);
@@ -110,7 +111,7 @@ public class RentalService {
         for(var slot:slots)db.update("INSERT INTO rental_slot(rental_id,server_id,start_at,end_at,blocked_start,blocked_end) VALUES (?,?,?,?,?,?)",
             id,request.serverId(),Rows.ts(slot.startAt()),Rows.ts(slot.endAt()),Rows.ts(slot.startAt()),Rows.ts(slot.endAt()));
         credentials.createPending(id);
-        long jobId=createJob(id,request.serverId(),0,"PREPARE",slots.getFirst().startAt().minusSeconds(minimumSwitch));
+        long jobId=createJob(id,request.serverId(),0,"PREPARE",slots.getFirst().startAt().minusSeconds(prepareLead));
         audit.event(id,jobId,actor.memberId(),requestId,null,"RESERVED","RESERVATION_CREATED");
         notify(actor.memberId(),"rental:"+id+":reserved",Map.of("rentalId",id,"status","RESERVED"));
         return new IdempotencyService.Result(201,Map.of("id",id,"status","RESERVED","version",0,"desiredRevision",0,"jobId",jobId,"slots",slots));

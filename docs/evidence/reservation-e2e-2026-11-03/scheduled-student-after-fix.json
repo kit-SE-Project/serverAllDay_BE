@@ -1,0 +1,346 @@
+{
+  "case": "scheduled-student-after-fix",
+  "kind": "scheduled",
+  "account": "student",
+  "timeline": [
+    {
+      "at": "2026-11-03T13:40:50.439Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:40:55.480Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:41:35.831Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:44:07.097Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:44:37.317Z",
+      "status": "ACTIVE",
+      "jobs": [
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:44:40.809Z",
+      "status": "RETURNING",
+      "jobs": [
+        {
+          "id": 1000790,
+          "type": "RETURN",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:40.694131Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:44:43.316Z",
+      "status": "RETURNING",
+      "jobs": [
+        {
+          "id": 1000790,
+          "type": "RETURN",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:40.694131Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:45:00.900Z",
+      "status": "RETURNED",
+      "jobs": [
+        {
+          "id": 1000790,
+          "type": "RETURN",
+          "status": "SUCCEEDED",
+          "step": "VERIFIED",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:40.694131Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000745,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:44:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000744,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T12:44:00Z",
+          "reasonCode": null
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "studentAdminAccessDenied": true,
+  "rentalId": 1000003,
+  "requestedStart": "2026-11-03T13:44:00.000Z",
+  "requestedEnd": "2026-11-03T13:54:00.000Z",
+  "submitted": {
+    "serverId": 57,
+    "purpose": "[E2E scheduled student] real UI / real clock / real Proxmox",
+    "slots": [
+      {
+        "startAt": "2026-11-03T22:44:00+09:00",
+        "endAt": "2026-11-03T22:54:00+09:00"
+      }
+    ]
+  },
+  "memberId": 10001,
+  "createdAt": "2026-11-03T13:40:50.420Z",
+  "accessBlockedBeforeStart": true,
+  "preparedBeforeStart": true,
+  "activeObservedAt": "2026-11-03T13:44:37.320Z",
+  "actualStart": "2026-11-03T13:44:00Z",
+  "vm": {
+    "vmid": 10001,
+    "ip": "10.10.0.102",
+    "state": "RUNNING",
+    "observedAt": "2026-11-03T13:44:35.149437Z",
+    "hostKeyFingerprint": "SHA256:d6nB9vcaH3iyTExotkz8fC3kErIX4rl/srgR5GZ60Dc"
+  },
+  "startDelaySeconds": 37.32,
+  "automaticStartVerified": true,
+  "sshVerified": true,
+  "returnVerified": true,
+  "returnVerification": {
+    "id": 4,
+    "rentalId": 1000003,
+    "jobId": 1000790,
+    "result": "PASS",
+    "verifiedAt": "2026-11-03T13:44:58.461859Z",
+    "attempt": 0,
+    "items": [
+      {
+        "kind": "ACCESS_BLOCKED",
+        "passed": true,
+        "evidence": {
+          "checked": true
+        },
+        "checkedAt": "2026-11-03T13:44:58.461859Z"
+      },
+      {
+        "kind": "INGRESS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "allday-r1000003-s57"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:44:58.461859Z"
+      },
+      {
+        "kind": "SNIPPETS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local:snippets/allday-r1000003-meta.yaml",
+            "local:snippets/allday-r1000003-network.yaml",
+            "local:snippets/allday-r1000003-user.yaml"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:44:58.461859Z"
+      },
+      {
+        "kind": "VM_ABSENT",
+        "passed": true,
+        "evidence": {
+          "vmid": 10001
+        },
+        "checkedAt": "2026-11-03T13:44:58.461859Z"
+      },
+      {
+        "kind": "VOLUMES_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local-lvm:vm-10001-cloudinit",
+            "local-lvm:vm-10001-disk-0"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:44:58.461859Z"
+      }
+    ]
+  },
+  "browserErrors": [],
+  "writes": [
+    {
+      "at": "2026-11-03T13:40:50.207Z",
+      "path": "/api/v1/rental-previews",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:40:50.212Z",
+      "path": "/api/v1/rentals",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:44:40.748Z",
+      "path": "/api/v1/rentals/1000003/return",
+      "method": "POST"
+    }
+  ],
+  "adminWrites": [],
+  "finishedAt": "2026-11-03T13:45:00.975Z"
+}

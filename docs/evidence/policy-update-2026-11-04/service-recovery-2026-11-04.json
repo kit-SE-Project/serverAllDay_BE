@@ -1,0 +1,53 @@
+{
+  "observedAtKst": "2026-11-04T15:01:27+09:00",
+  "initialServicesDown": [
+    "postgres",
+    "backend",
+    "manager"
+  ],
+  "logIndicators": {
+    "backend": [
+      "EXCEPTION_STACK_OVERFLOW",
+      "Attempt to allocate stack guard pages failed"
+    ],
+    "manager": "MemoryError",
+    "postgres": "CreateProcess error 1455; could not fork autovacuum worker"
+  },
+  "memoryPressureIndicated": true,
+  "underlyingMemoryIssueFixed": false,
+  "servicesRestored": {
+    "postgres": {
+      "ok": true,
+      "port": 25433
+    },
+    "backend": {
+      "ok": true,
+      "port": 18082,
+      "health": {
+        "status": "UP",
+        "database": "UP",
+        "vmIntegration": "NOT_VERIFIED"
+      }
+    },
+    "manager": {
+      "ok": true,
+      "port": 19090,
+      "health": {
+        "status": "UP",
+        "mode": "PROXMOX",
+        "backend": "CONNECTED",
+        "workerId": "manager-5b2914c546ae",
+        "operationStore": "SQLite",
+        "realHardwareVerified": false
+      }
+    },
+    "frontend": {
+      "ok": true,
+      "port": 3000
+    }
+  },
+  "backup": {
+    "path": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\backups\\20261104-150305",
+    "hashesValid": true
+  }
+}

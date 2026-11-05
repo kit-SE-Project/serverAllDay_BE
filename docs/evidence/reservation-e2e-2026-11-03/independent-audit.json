@@ -1,0 +1,174 @@
+{
+  "checkedAt": "2026-11-03T13:48:33.929069+00:00",
+  "readOnly": true,
+  "rentals": [
+    {
+      "id": 1000002,
+      "jobs": [
+        {
+          "type": "PREPARE",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "START",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "RETURN",
+          "reason": null,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "status": "RETURNED",
+      "live_ips": 0,
+      "member_id": 10002,
+      "live_slots": 0,
+      "live_vmids": 0,
+      "admin_events": [],
+      "contract_end": "2026-11-03T22:49:00+09:00",
+      "contract_start": "2026-11-03T22:39:00+09:00",
+      "live_credentials": 0
+    },
+    {
+      "id": 1000003,
+      "jobs": [
+        {
+          "type": "PREPARE",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "START",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "RETURN",
+          "reason": null,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "status": "RETURNED",
+      "live_ips": 0,
+      "member_id": 10001,
+      "live_slots": 0,
+      "live_vmids": 0,
+      "admin_events": [],
+      "contract_end": "2026-11-03T22:54:00+09:00",
+      "contract_start": "2026-11-03T22:44:00+09:00",
+      "live_credentials": 0
+    },
+    {
+      "id": 1000004,
+      "jobs": [
+        {
+          "type": "PREPARE",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "START",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "RETURN",
+          "reason": null,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "status": "RETURNED",
+      "live_ips": 0,
+      "member_id": 10002,
+      "live_slots": 0,
+      "live_vmids": 0,
+      "admin_events": [
+        {
+          "at": "2026-11-03T22:45:03.250836+09:00",
+          "step": "ADMIN_PREPARE_NOW",
+          "source": "API",
+          "actorId": 10002
+        },
+        {
+          "at": "2026-11-03T22:45:47.693281+09:00",
+          "step": "ADMIN_START_NOW",
+          "source": "API",
+          "actorId": 10002
+        }
+      ],
+      "contract_end": "2026-11-04T00:56:00+09:00",
+      "contract_start": "2026-11-03T22:45:47.702047+09:00",
+      "live_credentials": 0
+    },
+    {
+      "id": 1000005,
+      "jobs": [
+        {
+          "type": "PREPARE",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "START",
+          "reason": null,
+          "status": "SUCCEEDED"
+        },
+        {
+          "type": "RETURN",
+          "reason": null,
+          "status": "SUCCEEDED"
+        }
+      ],
+      "status": "RETURNED",
+      "live_ips": 0,
+      "member_id": 10001,
+      "live_slots": 0,
+      "live_vmids": 0,
+      "admin_events": [
+        {
+          "at": "2026-11-03T22:46:47.125309+09:00",
+          "step": "ADMIN_PREPARE_NOW",
+          "source": "API",
+          "actorId": 10002
+        },
+        {
+          "at": "2026-11-03T22:47:31.56989+09:00",
+          "step": "ADMIN_START_NOW",
+          "source": "API",
+          "actorId": 10002
+        }
+      ],
+      "contract_end": "2026-11-04T00:57:00+09:00",
+      "contract_start": "2026-11-03T22:47:31.566194+09:00",
+      "live_credentials": 0
+    }
+  ],
+  "managerInFlightOperations": 0,
+  "managerJobsFullyReported": true,
+  "studentAdminControlsDenied": [
+    {
+      "action": "prepare-now",
+      "status": 403
+    },
+    {
+      "action": "start-now",
+      "status": 403
+    }
+  ],
+  "physical": [
+    {
+      "serverId": 57,
+      "remainingVmids": [
+        100
+      ],
+      "activeTaskCount": 0,
+      "ownerRentalId": null,
+      "accessEnabled": false,
+      "needsRecovery": false,
+      "pendingCleanup": []
+    }
+  ],
+  "passed": true
+}

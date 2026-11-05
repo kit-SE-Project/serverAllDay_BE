@@ -1,0 +1,223 @@
+{
+  "": {
+    "id": 1000008,
+    "memberId": 10003,
+    "serverId": 57,
+    "status": "RETURNING",
+    "retainedReason": null,
+    "contractStart": "2026-11-04T00:50:00Z",
+    "contractEnd": "2026-11-04T01:00:00Z",
+    "purpose": "[OVERNIGHT 2026-11-04 student2] Scheduled start and automatic expiry return verification",
+    "desiredRevision": 1,
+    "reasonCode": "CONTRACT_EXPIRED",
+    "version": 5,
+    "createdAt": "2026-11-04T00:46:11.610681Z",
+    "serverSnapshot": {
+      "id": 57,
+      "origin": "RESERVATION",
+      "cpuModel": "1 vCPU (Intel i5-11500)",
+      "gpuModel": "GPU 미사용",
+      "memoryGb": 2,
+      "nodeName": "pve01",
+      "capturedAt": "2026-11-04T09:46:11.610681+09:00",
+      "categoryId": 1,
+      "displayName": "C 대여 서버",
+      "categoryName": "실제 대여 서버"
+    },
+    "slots": [
+      {
+        "id": 9,
+        "startAt": "2026-11-04T00:50:00Z",
+        "endAt": "2026-11-04T01:00:00Z",
+        "blockedStart": "2026-11-04T00:50:00Z",
+        "blockedEnd": "2026-11-04T01:00:00Z",
+        "state": "SCHEDULED"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1007007,
+        "type": "RETURN",
+        "status": "PENDING",
+        "step": "WAITING_FOR_PREREQUISITE",
+        "desiredRevision": 1,
+        "retryCount": 0,
+        "nextRunAt": "2026-11-04T01:00:47.913521Z",
+        "reasonCode": "SERVER_OPERATION_PENDING"
+      },
+      {
+        "id": 1006842,
+        "type": "START",
+        "status": "FAILED",
+        "step": "WORKER_REPORTED_FAILURE",
+        "desiredRevision": 0,
+        "retryCount": 0,
+        "nextRunAt": "2026-11-04T00:50:00Z",
+        "reasonCode": "OPERATION_OUTCOME_UNKNOWN"
+      },
+      {
+        "id": 1006841,
+        "type": "PREPARE",
+        "status": "SUCCEEDED",
+        "step": "OBSERVED",
+        "desiredRevision": 0,
+        "retryCount": 0,
+        "nextRunAt": "2026-11-03T23:50:00Z",
+        "reasonCode": null
+      }
+    ],
+    "vm": {
+      "vmid": 10001,
+      "ip": "10.10.0.102",
+      "state": "UNKNOWN",
+      "observedAt": "2026-11-04T00:49:54.457556Z",
+      "hostKeyFingerprint": "SHA256:m5oaeol0SGIH9EGWoNnyE7ye/OFsJlgOXD4RJoxFPrI"
+    }
+  },
+  "/events": [
+    {
+      "id": 80,
+      "jobId": 1007007,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "44c730c1-aa1d-4f13-96ca-841c49aeb62f",
+      "beforeStatus": "RETURNING",
+      "afterStatus": "RETURNING",
+      "step": null,
+      "reasonCode": "DISPATCH_DEFERRED",
+      "createdAt": "2026-11-04T01:00:37.913190Z"
+    },
+    {
+      "id": 79,
+      "jobId": 1007007,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "7c74a8cf-cede-405d-80ab-ca24f9bed1f9",
+      "beforeStatus": "RETURNING",
+      "afterStatus": "RETURNING",
+      "step": null,
+      "reasonCode": "DISPATCH_DEFERRED",
+      "createdAt": "2026-11-04T01:00:27.659263Z"
+    },
+    {
+      "id": 78,
+      "jobId": 1007007,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "ddf8d628-0a37-4b9b-afb8-e32b4ae1d69f",
+      "beforeStatus": "RETURNING",
+      "afterStatus": "RETURNING",
+      "step": null,
+      "reasonCode": "DISPATCH_DEFERRED",
+      "createdAt": "2026-11-04T01:00:15.890240Z"
+    },
+    {
+      "id": 77,
+      "jobId": 1007007,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "cd81acd4-1b54-4539-b0da-8c5c6b848572",
+      "beforeStatus": "RETURNING",
+      "afterStatus": "RETURNING",
+      "step": null,
+      "reasonCode": "DISPATCH_DEFERRED",
+      "createdAt": "2026-11-04T01:00:05.617213Z"
+    },
+    {
+      "id": 76,
+      "jobId": 1007007,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "442540ab-92bf-4165-8c9b-2e4a6c036a12",
+      "beforeStatus": "READY",
+      "afterStatus": "RETURNING",
+      "step": null,
+      "reasonCode": "CONTRACT_EXPIRED",
+      "createdAt": "2026-11-04T01:00:02.345396Z"
+    },
+    {
+      "id": 75,
+      "jobId": 1006842,
+      "operationId": "op-8a4c5e27-cb70-46ff-9530-3141888267a8",
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "93639d96-76ca-46e6-b149-f8b59af0d747",
+      "beforeStatus": "READY",
+      "afterStatus": "READY",
+      "step": null,
+      "reasonCode": "OPERATION_OUTCOME_UNKNOWN",
+      "createdAt": "2026-11-04T00:50:11.036479Z"
+    },
+    {
+      "id": 74,
+      "jobId": 1006841,
+      "operationId": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+      "upid": "UPID:pve01:001A8D64:0BB97185:6AEA806E:qmstart:10001:allday@pve!manager:",
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "b6a1cdb7-6f7c-4f15-ab4c-ef485e3e7645",
+      "beforeStatus": "PROVISIONING",
+      "afterStatus": "READY",
+      "step": null,
+      "reasonCode": "VM_OBSERVED",
+      "createdAt": "2026-11-04T00:46:56.897001Z"
+    },
+    {
+      "id": 73,
+      "jobId": 1006841,
+      "operationId": "op-23ba5914-9534-4332-89d3-b6450c52a89d",
+      "upid": "UPID:pve01:001A8D64:0BB97185:6AEA806E:qmstart:10001:allday@pve!manager:",
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "815f64ce-af15-4600-b3a3-0955c8ab3990",
+      "beforeStatus": "PROVISIONING",
+      "afterStatus": "PROVISIONING",
+      "step": null,
+      "reasonCode": "CREDENTIAL_APPLIED",
+      "createdAt": "2026-11-04T00:46:56.847521Z"
+    },
+    {
+      "id": 72,
+      "jobId": 1006841,
+      "operationId": null,
+      "upid": null,
+      "actorId": null,
+      "source": "WORKER",
+      "requestId": "1658f782-cddf-4feb-a5bc-d9880b127cf8",
+      "beforeStatus": "RESERVED",
+      "afterStatus": "PROVISIONING",
+      "step": null,
+      "reasonCode": "WORKER_CLAIMED_PREPARE",
+      "createdAt": "2026-11-04T00:46:13.570433Z"
+    },
+    {
+      "id": 71,
+      "jobId": 1006841,
+      "operationId": null,
+      "upid": null,
+      "actorId": 10003,
+      "source": "API",
+      "requestId": "e32061cb-92e0-44e5-aefc-e4baef6d234c",
+      "beforeStatus": null,
+      "afterStatus": "RESERVED",
+      "step": null,
+      "reasonCode": "RESERVATION_CREATED",
+      "createdAt": "2026-11-04T00:46:11.610681Z"
+    }
+  ],
+  "/connection": {
+    "reason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+    "available": false
+  }
+}

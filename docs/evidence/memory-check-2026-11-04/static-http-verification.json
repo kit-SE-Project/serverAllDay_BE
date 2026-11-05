@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-11-04T06:25:34.193782+00:00",
+  "frontendPid": 33892,
+  "mode": "STATIC",
+  "requestCount": 120,
+  "concurrency": 6,
+  "allResponses200": true,
+  "assets": [
+    "/_expo/static/css/web-f2034076d711d935993fb54929021acb.css",
+    "/_expo/static/css/web-f2034076d711d935993fb54929021acb.css",
+    "/_expo/static/js/web/index-364d4fdf64fe2dd6d9e4d8c76d5bab90.js"
+  ],
+  "totalBytesRead": 25898670,
+  "before": {
+    "ok": true,
+    "physicalTotalBytes": 8443539456,
+    "physicalAvailableBytes": 1591463936,
+    "commitTotalBytes": 11622522880,
+    "commitLimitBytes": 20919398400,
+    "commitAvailableBytes": 9296875520,
+    "frontend": {
+      "pid": 33892,
+      "privateBytes": 50380800,
+      "workingSetBytes": 31682560
+    }
+  },
+  "after": {
+    "ok": true,
+    "physicalTotalBytes": 8443539456,
+    "physicalAvailableBytes": 1574719488,
+    "commitTotalBytes": 11630686208,
+    "commitLimitBytes": 20919398400,
+    "commitAvailableBytes": 9288712192,
+    "frontend": {
+      "pid": 33892,
+      "privateBytes": 53698560,
+      "workingSetBytes": 39145472
+    }
+  },
+  "backendAndVmMutations": false
+}

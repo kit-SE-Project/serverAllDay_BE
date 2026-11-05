@@ -1,0 +1,359 @@
+{
+  "case": "immediate-root-after-fix",
+  "kind": "immediate",
+  "account": "root",
+  "timeline": [
+    {
+      "at": "2026-11-03T13:45:03.240Z",
+      "status": "RESERVED",
+      "jobs": [
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T14:46:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:45:05.758Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:45:08.279Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T15:46:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:45:48.554Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:47.702047Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:45:51.073Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:47.702047Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:46:21.269Z",
+      "status": "ACTIVE",
+      "jobs": [
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:47.702047Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:46:23.551Z",
+      "status": "RETURNING",
+      "jobs": [
+        {
+          "id": 1000808,
+          "type": "RETURN",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:46:23.413473Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:47.702047Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T13:46:43.708Z",
+      "status": "RETURNED",
+      "jobs": [
+        {
+          "id": 1000808,
+          "type": "RETURN",
+          "status": "SUCCEEDED",
+          "step": "VERIFIED",
+          "desiredRevision": 1,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:46:23.413473Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000792,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:47.702047Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000791,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T13:45:03.258168Z",
+          "reasonCode": null
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "rentalId": 1000004,
+  "requestedStart": "2026-11-03T15:46:00.000Z",
+  "requestedEnd": "2026-11-03T15:56:00.000Z",
+  "submitted": {
+    "serverId": 57,
+    "purpose": "[E2E immediate root] real UI / real clock / real Proxmox",
+    "slots": [
+      {
+        "startAt": "2026-11-04T00:46:00+09:00",
+        "endAt": "2026-11-04T00:56:00+09:00"
+      }
+    ]
+  },
+  "memberId": 10002,
+  "createdAt": "2026-11-03T13:45:02.960Z",
+  "adminImmediateButtonUsed": true,
+  "activeObservedAt": "2026-11-03T13:46:21.271Z",
+  "actualStart": "2026-11-03T13:45:47.702047Z",
+  "vm": {
+    "vmid": 10001,
+    "ip": "10.10.0.102",
+    "state": "RUNNING",
+    "observedAt": "2026-11-03T13:46:18.027949Z",
+    "hostKeyFingerprint": "SHA256:rI8wVVhqg4FwemDhipVULsccg8mIELqTCETX0LcKQtU"
+  },
+  "immediateStartVerified": true,
+  "sshVerified": true,
+  "returnVerified": true,
+  "returnVerification": {
+    "id": 5,
+    "rentalId": 1000004,
+    "jobId": 1000808,
+    "result": "PASS",
+    "verifiedAt": "2026-11-03T13:46:39.216551Z",
+    "attempt": 0,
+    "items": [
+      {
+        "kind": "ACCESS_BLOCKED",
+        "passed": true,
+        "evidence": {
+          "checked": true
+        },
+        "checkedAt": "2026-11-03T13:46:39.216551Z"
+      },
+      {
+        "kind": "INGRESS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "allday-r1000004-s57"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:46:39.216551Z"
+      },
+      {
+        "kind": "SNIPPETS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local:snippets/allday-r1000004-meta.yaml",
+            "local:snippets/allday-r1000004-network.yaml",
+            "local:snippets/allday-r1000004-user.yaml"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:46:39.216551Z"
+      },
+      {
+        "kind": "VM_ABSENT",
+        "passed": true,
+        "evidence": {
+          "vmid": 10001
+        },
+        "checkedAt": "2026-11-03T13:46:39.216551Z"
+      },
+      {
+        "kind": "VOLUMES_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local-lvm:vm-10001-cloudinit",
+            "local-lvm:vm-10001-disk-0"
+          ]
+        },
+        "checkedAt": "2026-11-03T13:46:39.216551Z"
+      }
+    ]
+  },
+  "browserErrors": [],
+  "writes": [
+    {
+      "at": "2026-11-03T13:45:02.822Z",
+      "path": "/api/v1/rental-previews",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:02.825Z",
+      "path": "/api/v1/rentals",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:03.231Z",
+      "path": "/api/v1/admin/rentals/1000004/prepare-now",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:47.688Z",
+      "path": "/api/v1/admin/rentals/1000004/start-now",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:46:23.474Z",
+      "path": "/api/v1/rentals/1000004/return",
+      "method": "POST"
+    }
+  ],
+  "adminWrites": [
+    {
+      "at": "2026-11-03T13:45:02.822Z",
+      "path": "/api/v1/rental-previews",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:02.825Z",
+      "path": "/api/v1/rentals",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:03.231Z",
+      "path": "/api/v1/admin/rentals/1000004/prepare-now",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:45:47.688Z",
+      "path": "/api/v1/admin/rentals/1000004/start-now",
+      "method": "POST"
+    },
+    {
+      "at": "2026-11-03T13:46:23.474Z",
+      "path": "/api/v1/rentals/1000004/return",
+      "method": "POST"
+    }
+  ],
+  "finishedAt": "2026-11-03T13:46:43.786Z"
+}

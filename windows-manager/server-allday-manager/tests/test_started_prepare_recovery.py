@@ -84,7 +84,7 @@ class StartedPrepareRecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(Problem,'RECOVERY_VM_OWNER_MISMATCH'):self.inspect()
 
     def test_task_in_progress_and_failed_task_are_refused(self):
-        self.tasks=[{'type':'vncshell'}]
+        self.tasks=[{'type':'vzdump'}]
         with self.assertRaisesRegex(Problem,'RECOVERY_ACTIVE_TASKS'):self.inspect()
         self.tasks=[];self.task_ok=False
         with self.assertRaisesRegex(Problem,'RECOVERY_TASKS_UNCONFIRMED'):self.inspect()

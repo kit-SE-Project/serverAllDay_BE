@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-11-03T07:23:16.873884+00:00",
+  "rentalId": 21,
+  "result": "PASS",
+  "removedLegacySnippets": 3,
+  "allCleanupChecksPassed": true,
+  "helperOwnerReleased": true,
+  "vmMutationsPerformed": false
+}

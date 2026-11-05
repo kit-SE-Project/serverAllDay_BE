@@ -1,0 +1,64 @@
+{
+  "rentalId": 1000001,
+  "viaFrontend": true,
+  "status": "RETURNED",
+  "verification": {
+    "id": 2,
+    "rentalId": 1000001,
+    "jobId": 1000687,
+    "result": "PASS",
+    "verifiedAt": "2026-11-03T08:34:25.758420Z",
+    "attempt": 0,
+    "items": [
+      {
+        "kind": "ACCESS_BLOCKED",
+        "passed": true,
+        "evidence": {
+          "checked": true
+        },
+        "checkedAt": "2026-11-03T08:34:25.758420Z"
+      },
+      {
+        "kind": "INGRESS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "allday-r1000001-s57"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:34:25.758420Z"
+      },
+      {
+        "kind": "SNIPPETS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local:snippets/allday-r1000001-meta.yaml",
+            "local:snippets/allday-r1000001-network.yaml",
+            "local:snippets/allday-r1000001-user.yaml"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:34:25.758420Z"
+      },
+      {
+        "kind": "VM_ABSENT",
+        "passed": true,
+        "evidence": {
+          "vmid": 10001
+        },
+        "checkedAt": "2026-11-03T08:34:25.758420Z"
+      },
+      {
+        "kind": "VOLUMES_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local-lvm:vm-10001-cloudinit",
+            "local-lvm:vm-10001-disk-0"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:34:25.758420Z"
+      }
+    ]
+  }
+}

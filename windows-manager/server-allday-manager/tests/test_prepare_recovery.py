@@ -107,7 +107,7 @@ class PrepareRecoveryTests(unittest.TestCase):
     def test_claimed_helper_or_live_task_is_refused(self):
         self.helper['ownerRentalId']=20
         with self.assertRaisesRegex(Problem,'RECOVERY_HELPER_OWNER_CHANGED'):self.inspect()
-        self.helper['ownerRentalId']=None;self.tasks=[{'type':'vncshell'}]
+        self.helper['ownerRentalId']=None;self.tasks=[{'type':'vzdump'}]
         with self.assertRaisesRegex(Problem,'RECOVERY_ACTIVE_TASKS'):self.inspect()
 
     def test_missing_snippet_or_uncertain_helper_evidence_is_refused(self):

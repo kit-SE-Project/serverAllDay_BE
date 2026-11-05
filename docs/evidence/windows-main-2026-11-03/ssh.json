@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-03T07:30:09.280910+00:00",
+  "rentalId": 1000000,
+  "vmid": 10001,
+  "host": "192.168.64.20",
+  "port": 2201,
+  "username": "student",
+  "hostname": "allday-r1000000",
+  "ip": "10.10.0.102",
+  "hostFingerprintMatched": true,
+  "passwordAuthenticationPassed": true,
+  "connectionSurvivedLeaseRenewal": true,
+  "passed": true
+}

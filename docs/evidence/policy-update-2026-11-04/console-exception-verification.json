@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-04T06:04:54.110566+00:00",
+  "approvedExceptionTypes": [
+    "vncshell",
+    "vncproxy",
+    "spiceproxy"
+  ],
+  "policy": "CONSOLE_ONLY_EXEMPT_V1",
+  "sourceImplemented": true,
+  "deployedToC": true,
+  "managerRestartedForThisChange": true,
+  "blockedBy": [],
+  "tests": {
+    "helper": {
+      "run": 63,
+      "passed": 60,
+      "skippedLinux": 3
+    },
+    "manager": {
+      "run": 197,
+      "passed": 194,
+      "skippedLinux": 3
+    },
+    "operator": {
+      "run": 15,
+      "passed": 15
+    },
+    "updaterTransformation": "PASS"
+  },
+  "deploymentScript": "tools/proxmox/apply-console-task-policy.py",
+  "vmMutationsPerformed": false,
+  "reservationTestCompleted": true,
+  "reservationHeartbeatDeleted": true,
+  "rootSshVerified": true,
+  "hostKeyPinned": true,
+  "rootCredentialStoredPrivately": true,
+  "rootVerifiedAt": "2026-11-04T02:30:57.495624+00:00",
+  "actualInstallationCheck": "PASS",
+  "actualLiveConsoleLifecycleTest": "NOT_RUN",
+  "operatorMonitorRestarted": true,
+  "servicesHealthy": true
+}

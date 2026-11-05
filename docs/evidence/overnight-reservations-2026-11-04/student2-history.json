@@ -1,0 +1,153 @@
+{
+  "jobs": [
+    {
+      "id": 1007008,
+      "step": "OBSERVED",
+      "type": "PREPARE",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T10:00:00+09:00"
+    },
+    {
+      "id": 1007009,
+      "step": "OBSERVED",
+      "type": "START",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T11:00:00+09:00"
+    },
+    {
+      "id": 1007720,
+      "step": "VERIFIED",
+      "type": "RETURN",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T11:04:04.71778+09:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-04T10:04:24.296965+09:00",
+      "after": "RESERVED",
+      "before": null,
+      "reason": "RESERVATION_CREATED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T10:04:26.144205+09:00",
+      "after": "PROVISIONING",
+      "before": "RESERVED",
+      "reason": "WORKER_CLAIMED_PREPARE",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T10:05:09.687477+09:00",
+      "after": "PROVISIONING",
+      "before": "PROVISIONING",
+      "reason": "CREDENTIAL_APPLIED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T10:05:09.722665+09:00",
+      "after": "READY",
+      "before": "PROVISIONING",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:00:35.40935+09:00",
+      "after": "ACTIVE",
+      "before": "READY",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:00:44.658954+09:00",
+      "after": "ACTIVE",
+      "before": "ACTIVE",
+      "reason": "CREDENTIAL_REVEALED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T11:01:45.202653+09:00",
+      "after": "ACTIVE",
+      "before": "ACTIVE",
+      "reason": "CREDENTIAL_REVEALED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T11:02:23.619883+09:00",
+      "after": "ACTIVE",
+      "before": "ACTIVE",
+      "reason": "CREDENTIAL_REVEALED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T11:03:19.21128+09:00",
+      "after": "ACTIVE",
+      "before": "ACTIVE",
+      "reason": "CREDENTIAL_REVEALED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-04T11:04:04.716591+09:00",
+      "after": "RETURNING",
+      "before": "ACTIVE",
+      "reason": "CONTRACT_EXPIRED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T11:04:21.805015+09:00",
+      "after": "RETURNED",
+      "before": "RETURNING",
+      "reason": "RETURN_VERIFICATION_PASS",
+      "source": "WORKER",
+      "actorId": null
+    }
+  ],
+  "rental": {
+    "id": 1000009,
+    "status": "RETURNED",
+    "memberId": 10003,
+    "serverId": 57,
+    "contractEnd": "2026-11-04T11:04:00+09:00",
+    "contractStart": "2026-11-04T11:00:00+09:00"
+  },
+  "managerOperations": [
+    {
+      "id": "op-5e6a118e-ea3a-4f40-83b5-30c8098eac46",
+      "command_id": "job:1007008:attempt:0:r0",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-04T01:04:26.232973+00:00",
+      "updated_at": "2026-11-04T01:05:08.206108+00:00"
+    },
+    {
+      "id": "op-c0c77fa4-e01d-44d5-80e0-49ddb46f3d68",
+      "command_id": "job:1007009:attempt:0:r0",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-04T02:00:06.246281+00:00",
+      "updated_at": "2026-11-04T02:00:33.954841+00:00"
+    },
+    {
+      "id": "op-db2019c8-4bf3-4292-8e72-bb6608d6a315",
+      "command_id": "job:1007720:attempt:0:r1",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-04T02:04:05.174730+00:00",
+      "updated_at": "2026-11-04T02:04:20.487075+00:00"
+    }
+  ],
+  "recoveryAudits": []
+}

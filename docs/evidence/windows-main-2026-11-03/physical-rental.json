@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-11-03T07:36:14.360507+00:00",
+  "profile": "WINDOWS_MAIN",
+  "rentalId": 1000000,
+  "serverId": 57,
+  "status": "ACTIVE",
+  "vm": {
+    "vmid": 10001,
+    "ip": "10.10.0.102",
+    "state": "RUNNING",
+    "observedAt": "2026-11-03T07:35:59.997013Z",
+    "hostKeyFingerprint": "SHA256:8pFp26VyF/o2IF4B7HRqseXdiQy+VPsCiPxp+u4yMRQ"
+  },
+  "timeline": [
+    {
+      "at": "2026-11-03T07:26:15.449630+00:00",
+      "status": "RESERVED",
+      "jobs": [
+        [
+          "PREPARE",
+          "PENDING",
+          null
+        ]
+      ]
+    },
+    {
+      "at": "2026-11-03T07:26:18.476947+00:00",
+      "status": "PROVISIONING",
+      "jobs": [
+        [
+          "START",
+          "PENDING",
+          null
+        ],
+        [
+          "PREPARE",
+          "RUNNING",
+          null
+        ]
+      ]
+    },
+    {
+      "at": "2026-11-03T07:27:00.817339+00:00",
+      "status": "READY",
+      "jobs": [
+        [
+          "START",
+          "PENDING",
+          null
+        ],
+        [
+          "PREPARE",
+          "SUCCEEDED",
+          null
+        ]
+      ]
+    },
+    {
+      "at": "2026-11-03T07:27:04.112651+00:00",
+      "status": "READY",
+      "jobs": [
+        [
+          "START",
+          "RUNNING",
+          null
+        ],
+        [
+          "PREPARE",
+          "SUCCEEDED",
+          null
+        ]
+      ]
+    },
+    {
+      "at": "2026-11-03T07:27:37.359748+00:00",
+      "status": "ACTIVE",
+      "jobs": [
+        [
+          "START",
+          "SUCCEEDED",
+          null
+        ],
+        [
+          "PREPARE",
+          "SUCCEEDED",
+          null
+        ]
+      ]
+    },
+    {
+      "at": "2026-11-03T07:36:14.348521+00:00",
+      "status": "ACTIVE",
+      "jobs": [
+        [
+          "START",
+          "SUCCEEDED",
+          null
+        ],
+        [
+          "PREPARE",
+          "SUCCEEDED",
+          null
+        ]
+      ]
+    }
+  ],
+  "realVmCreated": true,
+  "returnVerified": false,
+  "sshLoginVerified": true,
+  "accessRenewalVerified": true,
+  "connectionAvailable": true
+}

@@ -1,0 +1,10 @@
+{
+  "rentalId": 1000000,
+  "vmid": 10001,
+  "realApiLogin": true,
+  "physicalRentalVisible": true,
+  "sshRouteVisible": true,
+  "actualContractTimeVisible": true,
+  "passwordRevealed": false,
+  "pageErrors": []
+}

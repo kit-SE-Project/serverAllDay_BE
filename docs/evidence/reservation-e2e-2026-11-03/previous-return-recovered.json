@@ -1,0 +1,65 @@
+{
+  "rentalId": 1000000,
+  "status": "RETURNED",
+  "recoveryWasRequired": true,
+  "recoveryCause": "C root Proxmox vncshell session",
+  "verification": {
+    "id": 1,
+    "rentalId": 1000000,
+    "jobId": 1000596,
+    "result": "PASS",
+    "verifiedAt": "2026-11-03T08:23:09.397983Z",
+    "attempt": 1,
+    "items": [
+      {
+        "kind": "ACCESS_BLOCKED",
+        "passed": true,
+        "evidence": {
+          "checked": true
+        },
+        "checkedAt": "2026-11-03T08:23:09.397983Z"
+      },
+      {
+        "kind": "INGRESS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "allday-r1000000-s57"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:23:09.397983Z"
+      },
+      {
+        "kind": "SNIPPETS_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local:snippets/allday-r1000000-meta.yaml",
+            "local:snippets/allday-r1000000-network.yaml",
+            "local:snippets/allday-r1000000-user.yaml"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:23:09.397983Z"
+      },
+      {
+        "kind": "VM_ABSENT",
+        "passed": true,
+        "evidence": {
+          "vmid": 10001
+        },
+        "checkedAt": "2026-11-03T08:23:09.397983Z"
+      },
+      {
+        "kind": "VOLUMES_ABSENT",
+        "passed": true,
+        "evidence": {
+          "checkedIds": [
+            "local-lvm:vm-10001-cloudinit",
+            "local-lvm:vm-10001-disk-0"
+          ]
+        },
+        "checkedAt": "2026-11-03T08:23:09.397983Z"
+      }
+    ]
+  }
+}

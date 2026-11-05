@@ -111,10 +111,20 @@ class StartRecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(Problem,'RECOVERY_OLD_LEASE_UNCONFIRMED'):self.inspect()
 
     def test_active_or_unfinished_task_is_refused(self):
-        self.tasks=[{'type':'vncshell'}]
+        self.tasks=[{'type':'vzdump'}]
         with self.assertRaisesRegex(Problem,'RECOVERY_ACTIVE_TASKS'):self.inspect()
         self.tasks=[];self.task_ok=False
         with self.assertRaisesRegex(Problem,'RECOVERY_TASKS_UNCONFIRMED'):self.inspect()
+
+    def test_console_tasks_allow_evidence_but_old_helper_remains_strict(self):
+        from manager.pve_tasks import TASK_POLICY
+        self.tasks=[{'type':kind} for kind in ['vncshell','vncproxy','spiceproxy']]
+        self.helper.update(activeTaskCount=3,blockingTaskCount=0,observationalTaskCount=3,taskPolicy=TASK_POLICY)
+        evidence=self.inspect()
+        self.assertTrue(evidence['noBlockingTasks']);self.assertEqual(TASK_POLICY,evidence['taskPolicy'])
+        self.assertNotIn('noActiveTasks',evidence)
+        self.helper.pop('taskPolicy')
+        with self.assertRaisesRegex(Problem,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED'):self.inspect()
 
     def test_foreign_or_locked_vm_is_refused(self):
         self.vm['description']='Server Allday rental=21 server=57'
@@ -142,6 +152,76 @@ class StartRecoveryTests(unittest.TestCase):
     def test_evidence_cannot_replace_recorded_task_upid(self):
         evidence=self.inspect();evidence['taskUpids']['start']='UPID:foreign'
         with self.assertRaisesRegex(Problem,'RECOVERY_EVIDENCE_MISMATCH'):self.resolve(evidence)
+
+
+class GenerationRejectedStartRecoveryTests(StartRecoveryTests):
+    def setUp(self):
+        super().setUp()
+        self.store.finish(self.identifier,'UNKNOWN',reason='HELPER_TASK_IN_PROGRESS')
+        self.store.execute('UPDATE helper_workflows SET current_generation=base_generation WHERE operation_id=?',self.identifier)
+        request={'operation':'ADVANCE_GENERATION','generation':4,'controlRevision':8,'payload':{'rentalId':20,'expectedGeneration':3}}
+        self.store.execute("UPDATE helper_steps SET request=?,response=NULL WHERE operation_id=? AND step='claim'",canonical(request),self.identifier)
+        self.store.execute("DELETE FROM effects WHERE operation_id=? AND step='start'",self.identifier)
+        self.store.execute("UPDATE effects SET upid='UPID:pve01:fixture:qmshutdown:10000:token:' WHERE operation_id=? AND step='quiesce'",self.identifier)
+        self.store.job(759286,self.return_claim['commandId'],'DEFERRED',self.return_claim)
+        self.helper['generation']=3
+        self.task_history=[];self.vm_state='stopped'
+        self.backend.call.side_effect=self.backend_call
+
+    def backend_call(self,method,path):
+        self.assertEqual(('GET','/api/internal/jobs'),(method,path))
+        return [dict(self.return_claim,status='PENDING')]
+
+    def api_call(self,method,path):
+        self.assertEqual('GET',method)
+        if 'source=all' in path:return copy.deepcopy(self.task_history)
+        if path.endswith('/status/current'):return {'status':self.vm_state}
+        if 'qmshutdown' in path and path.endswith('/status'):
+            return {'status':'stopped','exitstatus':'OK' if self.task_ok else 'ERROR','type':'qmshutdown','id':'10000'}
+        return super().api_call(method,path)
+
+    def inspect(self):
+        return inspect_start_for_return(self.store,self.cfg,self.identifier,self.p['commandId'],759286,self.backend,api=self.api,transport=self.transport,before_generation=True)
+
+    def test_read_only_evidence_preserves_unknown_and_secrets(self):
+        evidence=self.inspect()
+        self.assertTrue(evidence['generationUnchanged'] and evidence['startNotSubmitted'] and evidence['vmStopped'])
+        self.assertNotIn('fixture-must-not-be-printed',json.dumps(evidence))
+        self.assertEqual('UNKNOWN',self.store.row('SELECT status FROM operations WHERE id=?',self.identifier)['status'])
+        self.backend.call.assert_called_once_with('GET','/api/internal/jobs')
+
+    def test_audit_marks_failure_only_and_preserves_all_records(self):
+        result=self.resolve(self.inspect());self.assertEqual('FAILED',result['status'])
+        self.assertEqual('RECOVERED_START_INCOMPLETE',self.store.row('SELECT reason FROM operations WHERE id=?',self.identifier)['reason'])
+        self.assertEqual(1,len(self.store.rows('SELECT * FROM effects WHERE operation_id=?',self.identifier)))
+        self.assertEqual('DEFERRED',self.store.row('SELECT stage FROM jobs WHERE job_id=759286')['stage'])
+        self.assertEqual(1,len(self.store.rows('SELECT * FROM recovery_audits')))
+        self.store.submit(dict(self.p,type='RETURN',jobId=759286,commandId='return-after-audit',desiredRevision=1,accessEnabled=False))
+
+    def test_running_vm_is_refused(self):
+        self.vm_state='running'
+        with self.assertRaisesRegex(Problem,'RECOVERY_STOP_UNCONFIRMED'):self.inspect()
+
+    def test_generation_advance_or_claim_receipt_is_refused(self):
+        self.helper['generation']=4
+        with self.assertRaisesRegex(Problem,'RECOVERY_HELPER_OWNER_CHANGED'):self.inspect()
+        self.helper['generation']=3
+        self.store.execute("UPDATE helper_steps SET response=? WHERE operation_id=? AND step='claim'",canonical({'generation':4}),self.identifier)
+        with self.assertRaisesRegex(Problem,'RECOVERY_HELPER_OWNER_CHANGED'):self.inspect()
+
+    def test_later_start_task_is_refused(self):
+        self.task_history=[{'type':'qmstart','starttime':9999999999}]
+        with self.assertRaisesRegex(Problem,'RECOVERY_START_PHASE_CHANGED'):self.inspect()
+
+    def test_backend_must_still_offer_the_same_return(self):
+        self.backend.call.side_effect=None;self.backend.call.return_value=[]
+        with self.assertRaisesRegex(Problem,'RECOVERY_RETURN_INTENT_CHANGED'):self.inspect()
+
+    def test_changed_claim_after_evidence_is_refused_atomically(self):
+        evidence=self.inspect()
+        self.store.execute("UPDATE helper_steps SET request=? WHERE operation_id=? AND step='claim'",canonical({'operation':'ADVANCE_GENERATION','payload':{'rentalId':21}}),self.identifier)
+        with self.assertRaisesRegex(Problem,'RECOVERY_HELPER_OWNER_CHANGED'):self.resolve(evidence)
+        self.assertEqual('UNKNOWN',self.store.row('SELECT status FROM operations WHERE id=?',self.identifier)['status'])
 
 
 if __name__=='__main__':unittest.main()

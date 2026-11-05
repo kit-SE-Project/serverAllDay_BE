@@ -1,0 +1,35 @@
+{
+  "account": "student2",
+  "requestedStart": "2026-11-04T09:50:00+09:00",
+  "requestedEnd": "2026-11-04T10:20:00+09:00",
+  "viaFrontend": true,
+  "rentalId": 1000007,
+  "createdAt": "2026-11-04T00:39:50.877Z",
+  "memberId": 10003,
+  "writes": [
+    {
+      "at": "2026-11-04T00:39:50.805Z",
+      "path": "/api/v1/rental-previews"
+    },
+    {
+      "at": "2026-11-04T00:39:50.808Z",
+      "path": "/api/v1/rentals"
+    }
+  ],
+  "status": "RESERVED",
+  "jobs": [
+    {
+      "id": 1006771,
+      "type": "PREPARE",
+      "status": "PENDING",
+      "step": "QUEUED",
+      "desiredRevision": 0,
+      "retryCount": 0,
+      "nextRunAt": "2026-11-03T23:50:00Z",
+      "reasonCode": null
+    }
+  ],
+  "registered": true,
+  "checkedAt": "2026-11-04T00:39:51.088Z",
+  "browserErrors": []
+}

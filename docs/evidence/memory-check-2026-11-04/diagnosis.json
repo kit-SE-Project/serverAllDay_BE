@@ -1,0 +1,81 @@
+{
+  "checkedAt": "2026-11-04T06:35:36.218866+00:00",
+  "resourceEvents": [
+    {
+      "atUtc": "2026-11-04T05:00:34.4367425Z",
+      "pid": 11884,
+      "bytes": 23254892544
+    },
+    {
+      "atUtc": "2026-11-04T04:55:34.4178813Z",
+      "pid": 11884,
+      "bytes": 22694281216
+    },
+    {
+      "atUtc": "2026-11-04T04:50:34.5501912Z",
+      "pid": 11884,
+      "bytes": 22101680128
+    },
+    {
+      "atUtc": "2026-11-04T04:45:34.4109408Z",
+      "pid": 11884,
+      "bytes": 21532659712
+    },
+    {
+      "atUtc": "2026-11-04T04:36:26.6364297Z",
+      "pid": 11884,
+      "bytes": 20454191104
+    },
+    {
+      "atUtc": "2026-11-04T04:31:26.6135625Z",
+      "pid": 11884,
+      "bytes": 19870408704
+    },
+    {
+      "atUtc": "2026-11-04T04:26:26.5912157Z",
+      "pid": 11884,
+      "bytes": 19313647616
+    },
+    {
+      "atUtc": "2026-11-04T04:21:26.5871014Z",
+      "pid": 11884,
+      "bytes": 18734817280
+    }
+  ],
+  "peakNodeBytes": 23254892544,
+  "incidentFrontendPid": 11884,
+  "previousRuntime": "Expo Metro development server",
+  "currentRuntime": "STATIC",
+  "frontendProcess": {
+    "pid": 38428,
+    "created": 134382475586764122,
+    "mode": "STATIC",
+    "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+    "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+  },
+  "memory": {
+    "ok": true,
+    "physicalTotalBytes": 8443539456,
+    "physicalAvailableBytes": 1719869440,
+    "commitTotalBytes": 11801022464,
+    "commitLimitBytes": 20919398400,
+    "commitAvailableBytes": 9118375936,
+    "frontend": {
+      "pid": 38428,
+      "privateBytes": 51752960,
+      "workingSetBytes": 38891520
+    }
+  },
+  "tests": {
+    "windowsControl": 26,
+    "staticServer": 3,
+    "httpRequests": 120,
+    "browserRoles": [
+      "ADMIN",
+      "STUDENT"
+    ]
+  },
+  "metroInternalLeakCauseDetermined": false,
+  "longDurationStabilityVerified": false,
+  "existingUserRentalNotChanged": 1000011
+}

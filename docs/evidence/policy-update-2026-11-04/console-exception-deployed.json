@@ -1,0 +1,26 @@
+{
+  "applied": true,
+  "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+  "backup": "/var/backups/server-allday/console-policy-20261104-060307",
+  "vmMutationsPerformed": false,
+  "generation": 25,
+  "ownerRentalId": null,
+  "accessEnabled": false,
+  "activeTaskCount": 0,
+  "blockingTaskCount": 0,
+  "observationalTaskCount": 0,
+  "checkedAt": "2026-11-04T06:03:11.931800+00:00",
+  "restrictedHelperVerified": true,
+  "helper": {
+    "ok": true,
+    "ownerRentalId": null,
+    "accessEnabled": false,
+    "activeTaskCount": 0,
+    "blockingTaskCount": 0,
+    "observationalTaskCount": 0,
+    "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+    "generation": 25,
+    "needsRecovery": false,
+    "pendingCleanup": []
+  }
+}

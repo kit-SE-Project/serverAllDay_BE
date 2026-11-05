@@ -1,0 +1,15 @@
+{
+  "account": "student2",
+  "memberId": 10003,
+  "serverId": 57,
+  "purpose": "[CONSOLE POLICY CHECK 2026-11-04] Shell open during automatic VM lifecycle",
+  "registered": true,
+  "requestedStart": "2026-11-04T06:59:00.000Z",
+  "requestedEnd": "2026-11-04T07:03:00.000Z",
+  "shellUpid": "UPID:pve01:001C9C8F:0BDB42B5:6AEAD700:vncshell::root@pam:",
+  "shellConnectedAt": "2026-11-04T06:56:00.505Z",
+  "viaFrontend": true,
+  "rentalId": 1000012,
+  "createdAt": "2026-11-04T06:56:19.545Z",
+  "ownerVerified": true
+}

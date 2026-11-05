@@ -1,0 +1,9 @@
+{
+  "profile": "WINDOWS_MAIN",
+  "restoredToSeparateDatabase": true,
+  "restoredAccounts": 2,
+  "restoredPhysicalServers": 1,
+  "schemaVersion": 14,
+  "mainDatabaseModified": false,
+  "passed": true
+}

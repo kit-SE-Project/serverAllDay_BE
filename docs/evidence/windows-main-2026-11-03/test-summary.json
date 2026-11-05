@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-03T07:42:42.860869+00:00",
+  "backend": {
+    "passed": 145,
+    "failed": 0
+  },
+  "manager": {
+    "passed": 164,
+    "skipped": 3,
+    "skipReason": "Linux-only Gateway tests on Windows",
+    "failed": 0
+  },
+  "frontend": {
+    "passed": 97,
+    "failed": 0,
+    "webBuildPassed": true
+  },
+  "mainIntegration": {
+    "passed": 22,
+    "failed": 0
+  },
+  "physical": {
+    "rentalId": 1000000,
+    "vmid": 10001,
+    "created": true,
+    "sshLoginPassed": true,
+    "accessRenewalPassed": true,
+    "status": "ACTIVE",
+    "returned": false
+  }
+}

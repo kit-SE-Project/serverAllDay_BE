@@ -230,6 +230,16 @@ class HelperProxmoxDriver(ProxmoxDriver):
         if not row:return None
         p=json.loads(row['payload'])
         if any(p[k]!=target[k] for k in ['rentalId','vmid','desiredRevision','gpuGeneration']):return None
+        report=self.store.row('SELECT stage FROM jobs WHERE operation_id=?',row['id'])
+        if report and report['stage']!='DONE':return None
+        # health() may have waited behind a long START while holding an old
+        # READY/accessAllowed=false target. Reauthorize after acquiring the node
+        # lock so an old health cycle cannot close freshly opened access.
+        identity=['serverId','rentalId','vmid','desiredRevision','gpuGeneration']
+        fresh=next((t for t in self.backend.call('GET','/api/internal/health-targets')
+                    if all(t.get(k)==target.get(k) for k in identity)),None)
+        if fresh is None:return None
+        target=fresh
         node=self.node(p['serverId']);cfg=self.owned(p,node);prefix=f'/nodes/{node["node_name"]}/qemu/{p["vmid"]}'
         state=self.api.call('GET',prefix+'/status/current')['status'];running=state=='running';healthy=self.gpu_ready(cfg,node) if running else state=='stopped'
         if running:self.api.call('POST',prefix+'/agent/ping',{})

@@ -1,0 +1,24 @@
+{
+  "conflicts": [
+    {
+      "blockedEnd": "2026-11-04T01:00:00Z",
+      "candidate": {
+        "startAt": "2026-11-04T01:06:00Z",
+        "endAt": "2026-11-04T01:10:00Z"
+      },
+      "code": "INSUFFICIENT_SWITCH_TIME",
+      "blockedStart": "2026-11-04T00:50:00Z"
+    }
+  ],
+  "slots": [
+    {
+      "startAt": "2026-11-04T01:06:00Z",
+      "endAt": "2026-11-04T01:10:00Z"
+    }
+  ],
+  "horizonPolicy": "CALENDAR_TWO_MONTHS",
+  "canReserve": false,
+  "serverAvailable": true,
+  "minimumSwitchSeconds": 3600,
+  "serverId": 57
+}

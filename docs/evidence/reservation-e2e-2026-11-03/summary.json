@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-03T13:48:27.565Z",
+  "cases": [
+    {
+      "case": "scheduled-root-after-fix",
+      "rentalId": 1000002,
+      "passed": true,
+      "automaticStartVerified": true,
+      "immediateStartVerified": false,
+      "sshVerified": true,
+      "returnVerified": true
+    },
+    {
+      "case": "scheduled-student-after-fix",
+      "rentalId": 1000003,
+      "passed": true,
+      "automaticStartVerified": true,
+      "immediateStartVerified": false,
+      "sshVerified": true,
+      "returnVerified": true
+    },
+    {
+      "case": "immediate-root-after-fix",
+      "rentalId": 1000004,
+      "passed": true,
+      "automaticStartVerified": false,
+      "immediateStartVerified": true,
+      "sshVerified": true,
+      "returnVerified": true
+    },
+    {
+      "case": "immediate-student-after-fix",
+      "rentalId": 1000005,
+      "passed": true,
+      "automaticStartVerified": false,
+      "immediateStartVerified": true,
+      "sshVerified": true,
+      "returnVerified": true
+    }
+  ],
+  "allPassed": true
+}

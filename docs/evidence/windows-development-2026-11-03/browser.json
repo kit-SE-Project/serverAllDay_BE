@@ -1,0 +1,13 @@
+{
+  "frontend": "http://127.0.0.1:3000",
+  "checks": [
+    "login screen",
+    "actual backend login",
+    "DEMO server list",
+    "refresh-token session restoration",
+    "administrator events",
+    "logout"
+  ],
+  "pageErrors": [],
+  "physicalHardwareMutations": false
+}

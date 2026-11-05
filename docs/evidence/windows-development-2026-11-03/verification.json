@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-11-03T04:27:26.189424+00:00",
+  "profile": "ISOLATED_WINDOWS_DEVELOPMENT",
+  "services": {
+    "frontend": "http://127.0.0.1:3000",
+    "backend": "http://127.0.0.1:18082",
+    "manager": "http://127.0.0.1:19090",
+    "postgres": "127.0.0.1:25433"
+  },
+  "frontendTests": {
+    "passed": 93,
+    "failed": 0
+  },
+  "backendBuild": "PASS",
+  "webBuild": "PASS",
+  "httpIntegration": {
+    "checkedAt": "2026-11-03T04:15:43.986237+00:00",
+    "profile": "ISOLATED_WINDOWS_DEVELOPMENT",
+    "checks": [
+      {
+        "name": "Only DEMO inventory is connected",
+        "passed": true
+      },
+      {
+        "name": "PostgreSQL-backed API health",
+        "passed": true
+      },
+      {
+        "name": "Login CORS preflight",
+        "passed": true
+      },
+      {
+        "name": "Student login and identity",
+        "passed": true
+      },
+      {
+        "name": "Categories available",
+        "passed": true
+      },
+      {
+        "name": "Student cannot use admin API",
+        "passed": true
+      },
+      {
+        "name": "Session refresh",
+        "passed": true
+      },
+      {
+        "name": "Reservation preview finds a free DEMO server",
+        "passed": true
+      },
+      {
+        "name": "Preview preserves requested slot",
+        "passed": true
+      },
+      {
+        "name": "Worker and Agent prepare a VM and report ACTIVE",
+        "passed": true
+      },
+      {
+        "name": "Connection information appears after preparation",
+        "passed": true
+      },
+      {
+        "name": "Applied VM credential is readable by its owner",
+        "passed": true
+      },
+      {
+        "name": "RETURNED requires all five cleanup checks",
+        "passed": true
+      },
+      {
+        "name": "Connection information is withdrawn after return",
+        "passed": true
+      },
+      {
+        "name": "Administrator login",
+        "passed": true
+      },
+      {
+        "name": "Administrator audit events",
+        "passed": true
+      }
+    ],
+    "rentalId": 7,
+    "realHardwareVerified": false
+  },
+  "browser": {
+    "frontend": "http://127.0.0.1:3000",
+    "checks": [
+      "login screen",
+      "actual backend login",
+      "DEMO server list",
+      "refresh-token session restoration",
+      "administrator events",
+      "logout"
+    ],
+    "pageErrors": [],
+    "physicalHardwareMutations": false
+  },
+  "hardwareReadOnly": {
+    "checkedAt": "2026-11-03T04:14:59.679996+00:00",
+    "readOnly": true,
+    "vmMutationsPerformed": false,
+    "checks": [
+      {
+        "name": "Proxmox API",
+        "serverId": 57,
+        "passed": true
+      },
+      {
+        "name": "Node Helper READ_STATUS",
+        "serverId": 57,
+        "passed": true,
+        "code": "OK",
+        "accessEnabled": false,
+        "needsRecovery": false
+      }
+    ]
+  },
+  "stopRestartAndIdempotentStart": "PASS",
+  "preserved": {
+    "productionConfig": true,
+    "productionOperationStore": true
+  },
+  "privateConfigurationGitIgnored": true,
+  "originalBackendDatabaseRestored": false,
+  "physicalVmLifecycleVerified": false,
+  "globalPathModified": false
+}

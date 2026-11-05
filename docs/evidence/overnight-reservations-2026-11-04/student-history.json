@@ -1,0 +1,228 @@
+{
+  "jobs": [
+    {
+      "id": 1000828,
+      "step": "OBSERVED",
+      "type": "PREPARE",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T02:00:00+09:00"
+    },
+    {
+      "id": 1000829,
+      "step": "OBSERVED",
+      "type": "START",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T03:00:00+09:00"
+    },
+    {
+      "id": 1006770,
+      "step": "VERIFIED",
+      "type": "RETURN",
+      "reason": null,
+      "status": "SUCCEEDED",
+      "nextRunAt": "2026-11-04T08:00:01.608167+09:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-03T23:42:36.401432+09:00",
+      "after": "RESERVED",
+      "before": null,
+      "reason": "RESERVATION_CREATED",
+      "source": "API",
+      "actorId": 10001
+    },
+    {
+      "at": "2026-11-04T02:00:01.760633+09:00",
+      "after": "PROVISIONING",
+      "before": "RESERVED",
+      "reason": "WORKER_CLAIMED_PREPARE",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T02:00:51.364654+09:00",
+      "after": "PROVISIONING",
+      "before": "PROVISIONING",
+      "reason": "CREDENTIAL_APPLIED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T02:00:51.398572+09:00",
+      "after": "READY",
+      "before": "PROVISIONING",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T03:00:31.458188+09:00",
+      "after": "ACTIVE",
+      "before": "READY",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T08:00:01.568482+09:00",
+      "after": "RETURNING",
+      "before": "ACTIVE",
+      "reason": "CONTRACT_EXPIRED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-04T08:00:18.50951+09:00",
+      "after": "RETURNED",
+      "before": "RETURNING",
+      "reason": "RETURN_VERIFICATION_PASS",
+      "source": "WORKER",
+      "actorId": null
+    }
+  ],
+  "rental": {
+    "id": 1000006,
+    "status": "RETURNED",
+    "member_id": 10001,
+    "reason_code": "RETURN_VERIFIED",
+    "contract_end": "2026-11-04T08:00:00+09:00",
+    "contract_start": "2026-11-04T03:00:00+09:00"
+  },
+  "returnVerifications": [
+    {
+      "id": 7,
+      "rentalId": 1000006,
+      "jobId": 1006770,
+      "result": "PASS",
+      "verifiedAt": "2026-11-03T23:00:18.022658Z",
+      "attempt": 0,
+      "items": [
+        {
+          "kind": "ACCESS_BLOCKED",
+          "passed": true,
+          "evidence": {
+            "checked": true
+          },
+          "checkedAt": "2026-11-03T23:00:18.022658Z"
+        },
+        {
+          "kind": "INGRESS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "allday-r1000006-s57"
+            ]
+          },
+          "checkedAt": "2026-11-03T23:00:18.022658Z"
+        },
+        {
+          "kind": "SNIPPETS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local:snippets/allday-r1000006-meta.yaml",
+              "local:snippets/allday-r1000006-network.yaml",
+              "local:snippets/allday-r1000006-user.yaml"
+            ]
+          },
+          "checkedAt": "2026-11-03T23:00:18.022658Z"
+        },
+        {
+          "kind": "VM_ABSENT",
+          "passed": true,
+          "evidence": {
+            "vmid": 10001
+          },
+          "checkedAt": "2026-11-03T23:00:18.022658Z"
+        },
+        {
+          "kind": "VOLUMES_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local-lvm:vm-10001-cloudinit",
+              "local-lvm:vm-10001-disk-0"
+            ]
+          },
+          "checkedAt": "2026-11-03T23:00:18.022658Z"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "op-aff03a3e-4c53-4f52-a9a3-dd6f23eefbab",
+      "type": "PREPARE",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-03T17:00:01.826919+00:00",
+      "updated_at": "2026-11-03T17:00:49.882244+00:00"
+    },
+    {
+      "id": "op-68ceb3dc-fa10-423a-b23f-299398d774cd",
+      "type": "START",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-03T18:00:01.968234+00:00",
+      "updated_at": "2026-11-03T18:00:30.096580+00:00"
+    },
+    {
+      "id": "op-02b8ab52-891c-4e6a-a8e6-2a03191737c1",
+      "type": "RETURN",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-03T23:00:02.133266+00:00",
+      "updated_at": "2026-11-03T23:00:18.022703+00:00"
+    }
+  ],
+  "helperSteps": [
+    {
+      "operation": "ADVANCE_GENERATION",
+      "count": 2,
+      "succeeded": 2
+    },
+    {
+      "operation": "APPLY_INGRESS",
+      "count": 2,
+      "succeeded": 2
+    },
+    {
+      "operation": "DISABLE_INGRESS",
+      "count": 145,
+      "succeeded": 145
+    },
+    {
+      "operation": "PUT_SNIPPET",
+      "count": 1,
+      "succeeded": 1
+    },
+    {
+      "operation": "REGISTER_RESOURCE",
+      "count": 2,
+      "succeeded": 2
+    },
+    {
+      "operation": "RELEASE_RESOURCE",
+      "count": 1,
+      "succeeded": 1
+    },
+    {
+      "operation": "REMOVE_SNIPPET",
+      "count": 1,
+      "succeeded": 1
+    },
+    {
+      "operation": "RENEW_INGRESS",
+      "count": 712,
+      "succeeded": 712
+    },
+    {
+      "operation": "VERIFY_CLEANUP",
+      "count": 1,
+      "succeeded": 1
+    }
+  ]
+}

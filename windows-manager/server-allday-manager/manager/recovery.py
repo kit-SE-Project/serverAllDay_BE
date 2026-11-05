@@ -8,6 +8,7 @@ from urllib.parse import quote
 from .common import Problem,now
 from .proxmox import PveClient
 from .helper_client import HelperTransport
+from .pve_tasks import TASK_POLICY, blocking_tasks, blocking_task_count
 
 
 def require(condition,code):
@@ -40,7 +41,7 @@ def inspect_incomplete_return(store,config,identifier,expected_command,backend,a
     else:raise Problem('RECOVERY_OLD_LEASE_STILL_VALID')
     api=api or PveClient(config['proxmox'])
     transport=transport or HelperTransport(node['helper'])
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     task=api.call('GET',f'/nodes/{name}/tasks/{quote(stop["upid"],safe="")}/status')
     require(task.get('status')=='stopped' and task.get('exitstatus')=='OK','RECOVERY_STOP_UNCONFIRMED')
     history=api.call('GET',f'/nodes/{name}/tasks?source=all&vmid={p["vmid"]}&limit=1000')
@@ -64,12 +65,12 @@ def inspect_incomplete_return(store,config,identifier,expected_command,backend,a
     require(response.get('ok') is True and response.get('mode')=='system' and all(response.get(k)==req[k] for k in ['commandId','serverId','operation']),'RECOVERY_HELPER_UNCONFIRMED')
     helper=response['result'];ingress=helper.get('ingress',{})
     require(helper.get('ownerRentalId')==p['rentalId'] and helper.get('generation')==wf['current_generation'] and helper.get('controlRevision')==wf['control_revision'],'RECOVERY_HELPER_OWNER_CHANGED')
-    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and helper.get('activeTaskCount')==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and blocking_task_count(helper)==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     require(ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
             'recoveryKind':'PRE_DELETE_INCOMPLETE',
-            'checkedAt':now(),'vmStopped':True,'ownerMatches':True,'disksMatch':True,'noActiveTasks':True,
+            'checkedAt':now(),'vmStopped':True,'ownerMatches':True,'disksMatch':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,
             'noDeleteTask':True,'accessBlocked':True,'oldLeaseInvalid':True,'volumeIds':actual,
             'helperGeneration':helper['generation'],'helperControlRevision':helper['controlRevision'],
             'backendStateSource':'Operator confirmed FAILED; old command lease independently rejected',
@@ -113,7 +114,7 @@ def inspect_uncloned_prepare(store,config,identifier,expected_command,backend,ap
     require(permissions.get('VM.Allocate')==1 and permissions.get('Pool.Audit')==1,'RECOVERY_POOL_NOT_READY')
     pool_info=api.call('GET','/pools/'+pool)
     require(pool_info.get('poolid')==pool and pool_info.get('members')==[],'RECOVERY_POOL_NOT_EMPTY')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     since=int(datetime.fromisoformat(operation['created_at']).timestamp())-120
     history=api.call('GET',f'/nodes/{name}/tasks?source=all&since={since}&limit=1000')
     require(isinstance(history,list) and len(history)<1000,'RECOVERY_TASK_HISTORY_INCOMPLETE')
@@ -135,7 +136,7 @@ def inspect_uncloned_prepare(store,config,identifier,expected_command,backend,ap
         return reply['result']
     helper=read_helper('READ_STATUS',{});ingress=helper.get('ingress',{})
     require(helper.get('ownerRentalId') is None and helper.get('generation')==wf['current_generation'] and helper.get('controlRevision')==wf['control_revision'],'RECOVERY_HELPER_OWNER_CHANGED')
-    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and helper.get('activeTaskCount')==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and blocking_task_count(helper)==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     require(ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     verification=read_helper('VERIFY_CLEANUP',{'rentalId':p['rentalId']})
     require(verification.get('rentalId')==p['rentalId'],'RECOVERY_REGISTRATION_MISMATCH')
@@ -144,10 +145,10 @@ def inspect_uncloned_prepare(store,config,identifier,expected_command,backend,ap
     require(all(checks.get(k,{}).get('status')=='PASS' for k in needed),'RECOVERY_PHYSICAL_STATE_UNCONFIRMED')
     expected_files=sorted(v.rsplit('/',1)[-1] for v in refs.values())
     require(verification.get('result')=='FAIL' and checks.get('SNIPPETS',{}).get('status')=='FAIL' and sorted(checks['SNIPPETS'].get('remaining',[]))==expected_files,'RECOVERY_SNIPPETS_UNCONFIRMED')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
             'recoveryKind':'PREPARE_BEFORE_CLONE_INCOMPLETE','checkedAt':now(),'vmAbsent':True,'volumesAbsent':True,
-            'noCloneTask':True,'noActiveTasks':True,'accessBlocked':True,'oldLeaseInvalid':True,'helperUnclaimed':True,
+            'noCloneTask':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,'accessBlocked':True,'oldLeaseInvalid':True,'helperUnclaimed':True,
             'snippetsPreserved':True,'poolReady':True,'registrationMatches':True,'pool':pool,'checkedStorages':checked,
             'snippetIds':sorted(refs.values()),'helperGeneration':helper['generation'],'helperControlRevision':helper['controlRevision'],
             'backendStateSource':'Old command lease independently rejected; backend retry must recheck rental state/version',
@@ -185,7 +186,7 @@ def inspect_started_prepare(store,config,identifier,expected_command,backend,api
     else:raise Problem('RECOVERY_OLD_LEASE_STILL_VALID')
     node=config['nodes'][str(p['serverId'])];name=node['node_name'];prefix=f'/nodes/{name}/qemu/{p["vmid"]}'
     api=api or PveClient(config['proxmox']);transport=transport or HelperTransport(node['helper'])
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     effects=store.rows('SELECT * FROM effects WHERE operation_id=?',identifier)
     require({e['step'] for e in effects}=={'clone','start'} and all(e['status']=='SUCCEEDED' for e in effects),'RECOVERY_TASKS_UNCONFIRMED')
     for e in effects:
@@ -207,42 +208,49 @@ def inspect_started_prepare(store,config,identifier,expected_command,backend,api
         return reply['result']
     helper=read_helper('READ_STATUS',{});ingress=helper.get('ingress',{})
     require(helper.get('ownerRentalId')==p['rentalId'] and helper.get('generation')==wf['current_generation'] and helper.get('controlRevision')==wf['control_revision'],'RECOVERY_HELPER_OWNER_CHANGED')
-    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and helper.get('activeTaskCount')==0 and ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and blocking_task_count(helper)==0 and ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     ver=read_helper('VERIFY_CLEANUP',{'rentalId':p['rentalId']});checks={x.get('kind'):x for x in ver.get('checks',[])}
     require(ver.get('rentalId')==p['rentalId'] and ver.get('result')=='FAIL' and checks.get('VM',{}).get('status')=='FAIL' and checks['VM'].get('remaining')==[p['vmid']],'RECOVERY_REGISTRATION_MISMATCH')
     require(all(checks.get(k,{}).get('status')=='PASS' for k in ['TASKS','INGRESS','CONNECTIONS','LOCAL_STATE']),'RECOVERY_PHYSICAL_STATE_UNCONFIRMED')
     require(checks.get('SNIPPETS',{}).get('status')=='FAIL' and sorted(checks['SNIPPETS'].get('remaining',[]))==sorted(v.rsplit('/',1)[-1] for v in refs.values()),'RECOVERY_SNIPPETS_UNCONFIRMED')
     registered=sorted(v for k,x in checks.items() if isinstance(k,str) and k.startswith('VOLUMES:') for v in x.get('remaining',[]))
     require(registered==sorted(volumes) and all(x.get('status') in {'PASS','FAIL'} for k,x in checks.items() if isinstance(k,str) and k.startswith('VOLUMES:')),'RECOVERY_MANIFEST_MISMATCH')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
             'recoveryKind':'PREPARE_STARTED_TRANSPORT_INCOMPLETE','checkedAt':now(),'vmOwned':True,'disksMatch':True,'tasksFinished':True,
-            'noActiveTasks':True,'accessBlocked':True,'oldLeaseInvalid':True,'helperOwnerMatches':True,'registrationMatches':True,'snippetsPreserved':True,
+            'noBlockingTasks':True,'taskPolicy':TASK_POLICY,'accessBlocked':True,'oldLeaseInvalid':True,'helperOwnerMatches':True,'registrationMatches':True,'snippetsPreserved':True,
             'vmState':state,'volumeIds':sorted(volumes),'snippetIds':sorted(refs.values()),'taskUpids':{e['step']:e['upid'] for e in effects},
             'helperGeneration':helper['generation'],'helperControlRevision':helper['controlRevision'],'resolution':'FAILED_INCOMPLETE_PREPARE_NOT_SUCCESS',
             'backendStateSource':'Old lease rejected; backend must recheck FAILED and authorize retry without releasing ownership'}
 
 
-def inspect_start_for_return(store,config,identifier,expected_command,return_job_id,backend,api=None,transport=None):
+def inspect_start_for_return(store,config,identifier,expected_command,return_job_id,backend,api=None,transport=None,before_generation=False):
     """Resolve a failed START only, retaining its owned VM for an already requested RETURN."""
     operation=store.row('SELECT * FROM operations WHERE id=?',identifier)
     require(operation is not None,'NOT_FOUND');p=json.loads(operation['payload'])
     require(p.get('commandId')==expected_command,'RECOVERY_COMMAND_MISMATCH')
     require(config.get('mode')=='PROXMOX' and config.get('gateway_protocol')=='NODE_HELPER_V02','RECOVERY_REAL_HELPER_REQUIRED')
-    require(p.get('type')=='START' and operation['status']=='UNKNOWN' and operation['reason']=='GUEST_IP_UNCONFIRMED','RECOVERY_NOT_SUPPORTED')
+    expected_reason='HELPER_TASK_IN_PROGRESS' if before_generation else 'GUEST_IP_UNCONFIRMED'
+    require(p.get('type')=='START' and operation['status']=='UNKNOWN' and operation['reason']==expected_reason,'RECOVERY_NOT_SUPPORTED')
     require(p['serverId'] in config.get('server_ids',[]) and type(p.get('vmid')) is int,'RECOVERY_ASSIGNMENT_MISMATCH')
     job=store.row('SELECT * FROM jobs WHERE job_id=?',p['jobId'])
     require(job is not None and job['stage']=='BLOCKED' and job['operation_id']==identifier and job['command_id']==expected_command,'RECOVERY_JOB_CHANGED')
     pending=store.row('SELECT * FROM jobs WHERE job_id=?',return_job_id)
     claim=json.loads(pending['payload']) if pending else {}
-    require(pending is not None and pending['stage']=='BLOCKED' and pending['operation_id'] is None and pending['command_id']==claim.get('commandId') and all(claim.get(k)==v for k,v in {'id':return_job_id,'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) and type(claim.get('desiredRevision')) is int and claim['desiredRevision']>p['desiredRevision'],'RECOVERY_RETURN_INTENT_CHANGED')
+    stages={'BLOCKED','DEFERRED'} if before_generation else {'BLOCKED'}
+    require(pending is not None and pending['stage'] in stages and pending['operation_id'] is None and pending['command_id']==claim.get('commandId') and all(claim.get(k)==v for k,v in {'id':return_job_id,'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) and type(claim.get('desiredRevision')) is int and claim['desiredRevision']>p['desiredRevision'],'RECOVERY_RETURN_INTENT_CHANGED')
+    if before_generation:
+        authoritative=next((j for j in backend.call('GET','/api/internal/jobs') if j.get('id')==return_job_id),None)
+        require(authoritative is not None and all(authoritative.get(k)==claim.get(k) for k in ['id','commandId','type','rentalId','serverId','desiredRevision']) and authoritative.get('status')=='PENDING','RECOVERY_RETURN_INTENT_CHANGED')
     wf=store.row('SELECT * FROM helper_workflows WHERE operation_id=?',identifier)
-    require(wf is not None and wf['server_id']==p['serverId'] and wf['rental_id']==p['rentalId'] and wf['current_generation']==wf['base_generation']+1,'RECOVERY_HELPER_WORKFLOW_MISSING')
+    require(wf is not None and wf['server_id']==p['serverId'] and wf['rental_id']==p['rentalId'] and wf['current_generation']==wf['base_generation']+(0 if before_generation else 1),'RECOVERY_HELPER_WORKFLOW_MISSING')
     for step,kind in [('initial-close','DISABLE_INGRESS'),('claim','ADVANCE_GENERATION')]:
         row=store.row('SELECT request,response FROM helper_steps WHERE operation_id=? AND step=?',identifier,step)
         request=json.loads(row['request']) if row else {};receipt=json.loads(row['response']) if row and row['response'] else {}
         require(request.get('operation')==kind,'RECOVERY_HELPER_RECEIPT_MISMATCH')
         if step=='initial-close':require(receipt.get('enabled') is False and receipt.get('oldConnectionsCleared') is True,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+        elif before_generation:
+            require(request.get('payload')=={'rentalId':p['rentalId'],'expectedGeneration':wf['base_generation']} and request.get('generation')==wf['base_generation']+1 and request.get('controlRevision')==wf['control_revision'] and row['response'] is None,'RECOVERY_HELPER_OWNER_CHANGED')
         else:require(request.get('payload')=={'rentalId':p['rentalId'],'expectedGeneration':wf['base_generation']} and receipt.get('generation')==wf['current_generation'] and receipt.get('ownerRentalId')==p['rentalId'] and receipt.get('stopVerified') is True,'RECOVERY_HELPER_OWNER_CHANGED')
     for row in store.rows('SELECT request FROM helper_steps WHERE operation_id=?',identifier):
         require(json.loads(row['request']).get('operation') in {'DISABLE_INGRESS','ADVANCE_GENERATION'},'RECOVERY_START_PHASE_CHANGED')
@@ -252,16 +260,22 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
         else:raise Problem('RECOVERY_OLD_LEASE_STILL_VALID')
     node=config['nodes'][str(p['serverId'])];name=node['node_name'];prefix=f'/nodes/{name}/qemu/{p["vmid"]}'
     api=api or PveClient(config['proxmox']);transport=transport or HelperTransport(node['helper'])
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     effects=store.rows('SELECT * FROM effects WHERE operation_id=?',identifier)
-    require({e['step'] for e in effects}=={'quiesce','start'} and all(e['status']=='SUCCEEDED' for e in effects),'RECOVERY_TASKS_UNCONFIRMED')
+    require({e['step'] for e in effects}==({'quiesce'} if before_generation else {'quiesce','start'}) and all(e['status']=='SUCCEEDED' for e in effects),'RECOVERY_TASKS_UNCONFIRMED')
     for effect in effects:
-        kind='qmstop' if effect['step']=='quiesce' else 'qmstart'
+        kind=('qmshutdown' if before_generation or ':qmshutdown:' in effect['upid'] else 'qmstop') if effect['step']=='quiesce' else 'qmstart'
         require(f':{kind}:{p["vmid"]}:' in effect['upid'],'RECOVERY_TASKS_UNCONFIRMED')
         task=api.call('GET',f'/nodes/{name}/tasks/{quote(effect["upid"],safe="")}/status')
         require(task.get('status')=='stopped' and task.get('exitstatus')=='OK' and task.get('type')==kind and str(task.get('id'))==str(p['vmid']),'RECOVERY_TASKS_UNCONFIRMED')
     vm=api.call('GET',prefix+'/config');state=api.call('GET',prefix+'/status/current').get('status')
     require(vm.get('description')==f'Server Allday rental={p["rentalId"]} server={p["serverId"]}' and not vm.get('lock') and not vm.get('template') and state in {'running','stopped'},'RECOVERY_VM_OWNER_MISMATCH')
+    if before_generation:
+        require(state=='stopped','RECOVERY_STOP_UNCONFIRMED')
+        history=api.call('GET',f'/nodes/{name}/tasks?source=all&vmid={p["vmid"]}&limit=1000')
+        require(isinstance(history,list) and len(history)<1000,'RECOVERY_TASK_HISTORY_INCOMPLETE')
+        since=datetime.fromisoformat(operation['created_at']).timestamp()
+        require(not any(t.get('type') in {'qmstart','qmresume','qmreset','qmdestroy'} and t.get('starttime',0)>=since for t in history),'RECOVERY_START_PHASE_CHANGED')
     volumes=sorted(v.split(',')[0] for k,v in vm.items() if re.fullmatch(r'(?:scsi|sata|virtio|ide|unused)\d+',k) and isinstance(v,str) and ':' in v.split(',')[0])
     require(bool(volumes) and all(f'vm-{p["vmid"]}-' in v for v in volumes),'RECOVERY_VOLUME_OWNER_MISMATCH')
     manifests=[]
@@ -278,7 +292,7 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
         return reply['result']
     helper=read_helper('READ_STATUS',{});ingress=helper.get('ingress',{})
     require(helper.get('ownerRentalId')==p['rentalId'] and helper.get('generation')==wf['current_generation'] and helper.get('controlRevision')==wf['control_revision'],'RECOVERY_HELPER_OWNER_CHANGED')
-    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and helper.get('activeTaskCount')==0 and ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and blocking_task_count(helper)==0 and ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     verification=read_helper('VERIFY_CLEANUP',{'rentalId':p['rentalId']});checks={x.get('kind'):x for x in verification.get('checks',[])}
     require(verification.get('rentalId')==p['rentalId'] and verification.get('result')=='FAIL','RECOVERY_REGISTRATION_MISMATCH')
     require(all(checks.get(k,{}).get('status')=='PASS' for k in ['TASKS','INGRESS','CONNECTIONS','LOCAL_STATE']),'RECOVERY_PHYSICAL_STATE_UNCONFIRMED')
@@ -289,9 +303,11 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
     for sid in sorted({v.split(':')[0] for v in volumes}):
         content=api.call('GET',f'/nodes/{name}/storage/{quote(sid,safe="")}/content')
         require(sorted(v.get('volid') for v in content if f'vm-{p["vmid"]}-' in v.get('volid',''))==sorted(v for v in volumes if v.startswith(sid+':')),'RECOVERY_MANIFEST_MISMATCH')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
-            'recoveryKind':'START_IP_FAILED_RETURN_PENDING','checkedAt':now(),'vmOwned':True,'disksMatch':True,'tasksFinished':True,'noActiveTasks':True,
+            'recoveryKind':'START_GENERATION_REJECTED_RETURN_PENDING' if before_generation else 'START_IP_FAILED_RETURN_PENDING',
+            'generationUnchanged':before_generation,'startNotSubmitted':before_generation,'vmStopped':state=='stopped',
+            'checkedAt':now(),'vmOwned':True,'disksMatch':True,'tasksFinished':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,
             'accessBlocked':True,'oldLeaseInvalid':True,'returnLeaseInvalid':True,'helperOwnerMatches':True,'registrationMatches':True,'returnIntentMatches':True,
             'returnJobId':return_job_id,'returnCommandId':claim['commandId'],'vmState':state,'volumeIds':volumes,'snippetIds':snippet_ids,
             'taskUpids':{e['step']:e['upid'] for e in effects},'helperGeneration':helper['generation'],'helperControlRevision':helper['controlRevision'],
@@ -327,7 +343,7 @@ def inspect_deleted_return(store,config,identifier,expected_command,backend,api=
     else:raise Problem('RECOVERY_OLD_LEASE_STILL_VALID')
     node=config['nodes'][str(p['serverId'])];name=node['node_name']
     api=api or PveClient(config['proxmox']);transport=transport or HelperTransport(node['helper'])
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     task=api.call('GET',f'/nodes/{name}/tasks/{quote(deleted["upid"],safe="")}/status')
     require(task.get('status')=='stopped' and task.get('exitstatus')=='OK' and task.get('type')=='qmdestroy' and str(task.get('id'))==str(p['vmid']),'RECOVERY_DELETE_UNCONFIRMED')
     require(not any(int(v['vmid'])==p['vmid'] for v in api.call('GET',f'/nodes/{name}/qemu')),'RECOVERY_VM_STILL_PRESENT')
@@ -364,13 +380,13 @@ def inspect_deleted_return(store,config,identifier,expected_command,backend,api=
     require(response.get('ok') is True and response.get('mode')=='system' and all(response.get(k)==req[k] for k in ['commandId','serverId','operation']),'RECOVERY_HELPER_UNCONFIRMED')
     helper=response['result'];ingress=helper.get('ingress',{})
     require(helper.get('ownerRentalId')==p['rentalId'] and helper.get('generation')==wf['current_generation'] and helper.get('controlRevision')==wf['control_revision'],'RECOVERY_HELPER_OWNER_CHANGED')
-    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and helper.get('activeTaskCount')==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+    require(helper.get('accessEnabled') is False and helper.get('needsRecovery') is False and helper.get('pendingCleanup')==[] and blocking_task_count(helper)==0,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
     require(ingress.get('target') is None and ingress.get('mappingCount')==0 and ingress.get('leaseValid') is False,'RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
-    require(not api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000'),'RECOVERY_ACTIVE_TASKS')
+    require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
             'recoveryKind':'DELETE_CONFIRMED_CLEANUP_INCOMPLETE','checkedAt':now(),
             'vmAbsent':True,'volumesAbsent':True,'deleteSucceeded':True,'deleteUpid':deleted['upid'],
-            'ownerMatches':True,'noActiveTasks':True,'accessBlocked':True,'oldLeaseInvalid':True,
+            'ownerMatches':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,'accessBlocked':True,'oldLeaseInvalid':True,
             'helperCleanupIncomplete':True,'volumeIds':volumes,'helperGeneration':helper['generation'],
             'helperControlRevision':helper['controlRevision'],
             'backendStateSource':'Old command lease independently rejected; backend retry must recheck FAILED and version',

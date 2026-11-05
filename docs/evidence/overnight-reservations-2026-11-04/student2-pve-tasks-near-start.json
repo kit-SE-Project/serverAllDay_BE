@@ -1,0 +1,29 @@
+[
+  {
+    "type": "vncshell",
+    "id": "",
+    "status": "OK",
+    "starttime": 1793753349,
+    "endtime": 1793753420,
+    "user": "root@pam",
+    "upid": "UPID:pve01:001A92C8:0BB9AC96:6AEA8105:vncshell::root@pam:"
+  },
+  {
+    "type": "qmshutdown",
+    "id": "10001",
+    "status": "OK",
+    "starttime": 1793753402,
+    "endtime": 1793753406,
+    "user": "allday@pve",
+    "upid": "UPID:pve01:001A9464:0BB9C15F:6AEA813A:qmshutdown:10001:allday@pve!manager:"
+  },
+  {
+    "type": "vncproxy",
+    "id": "10001",
+    "status": "OK",
+    "starttime": 1793753314,
+    "endtime": 1793753340,
+    "user": "root@pam",
+    "upid": "UPID:pve01:001A91E6:0BB99F1A:6AEA80E2:vncproxy:10001:root@pam:"
+  }
+]

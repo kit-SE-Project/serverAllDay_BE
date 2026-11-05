@@ -1,0 +1,39 @@
+{
+  "profile": "WINDOWS_MAIN",
+  "database": "capdi_main",
+  "primaryDatabaseRunning": true,
+  "services": {
+    "postgres": {
+      "port": 25433,
+      "listening": true
+    },
+    "backend": {
+      "port": 18082,
+      "listening": true,
+      "owned": true,
+      "health": {
+        "status": "UP",
+        "database": "UP",
+        "vmIntegration": "NOT_VERIFIED"
+      }
+    },
+    "manager": {
+      "port": 19090,
+      "listening": true,
+      "owned": true,
+      "health": {
+        "status": "UP",
+        "mode": "PROXMOX",
+        "backend": "CONNECTED",
+        "workerId": "manager-5b2914c546ae",
+        "operationStore": "SQLite",
+        "realHardwareVerified": false
+      }
+    },
+    "frontend": {
+      "port": 3000,
+      "listening": true,
+      "owned": true
+    }
+  }
+}

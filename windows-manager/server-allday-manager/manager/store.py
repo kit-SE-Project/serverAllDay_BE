@@ -57,21 +57,24 @@ CREATE TABLE IF NOT EXISTS demo_resources(id TEXT PRIMARY KEY,vmid INTEGER NOT N
         if not isinstance(evidence,dict):raise Problem('RECOVERY_EVIDENCE_INCOMPLETE')
         kind=evidence.get('recoveryKind','PRE_DELETE_INCOMPLETE')
         if kind=='PRE_DELETE_INCOMPLETE':
-            required={'vmStopped','ownerMatches','disksMatch','noActiveTasks','noDeleteTask','accessBlocked','oldLeaseInvalid'}
+            required={'vmStopped','ownerMatches','disksMatch','noBlockingTasks','noDeleteTask','accessBlocked','oldLeaseInvalid'}
             expected_reason='PVE_HTTP_ERROR'
             expected_type='RETURN';resolved_reason='RECOVERED_RETURN_INCOMPLETE'
         elif kind=='DELETE_CONFIRMED_CLEANUP_INCOMPLETE':
-            required={'vmAbsent','volumesAbsent','deleteSucceeded','ownerMatches','noActiveTasks','accessBlocked','oldLeaseInvalid','helperCleanupIncomplete'}
+            required={'vmAbsent','volumesAbsent','deleteSucceeded','ownerMatches','noBlockingTasks','accessBlocked','oldLeaseInvalid','helperCleanupIncomplete'}
             expected_reason='HELPER_TASK_IN_PROGRESS'
             expected_type='RETURN';resolved_reason='RECOVERED_RETURN_INCOMPLETE'
         elif kind=='PREPARE_BEFORE_CLONE_INCOMPLETE':
-            required={'vmAbsent','volumesAbsent','noCloneTask','noActiveTasks','accessBlocked','oldLeaseInvalid','helperUnclaimed','snippetsPreserved','poolReady','registrationMatches'}
+            required={'vmAbsent','volumesAbsent','noCloneTask','noBlockingTasks','accessBlocked','oldLeaseInvalid','helperUnclaimed','snippetsPreserved','poolReady','registrationMatches'}
             expected_reason='PVE_HTTP_ERROR';expected_type='PREPARE';resolved_reason='RECOVERED_PREPARE_INCOMPLETE'
         elif kind=='START_IP_FAILED_RETURN_PENDING':
-            required={'vmOwned','disksMatch','tasksFinished','noActiveTasks','accessBlocked','oldLeaseInvalid','returnLeaseInvalid','helperOwnerMatches','registrationMatches','returnIntentMatches'}
+            required={'vmOwned','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','returnLeaseInvalid','helperOwnerMatches','registrationMatches','returnIntentMatches'}
             expected_reason='GUEST_IP_UNCONFIRMED';expected_type='START';resolved_reason='RECOVERED_START_INCOMPLETE'
+        elif kind=='START_GENERATION_REJECTED_RETURN_PENDING':
+            required={'vmOwned','vmStopped','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','returnLeaseInvalid','helperOwnerMatches','registrationMatches','returnIntentMatches','generationUnchanged','startNotSubmitted'}
+            expected_reason='HELPER_TASK_IN_PROGRESS';expected_type='START';resolved_reason='RECOVERED_START_INCOMPLETE'
         elif kind=='PREPARE_STARTED_TRANSPORT_INCOMPLETE':
-            required={'vmOwned','disksMatch','tasksFinished','noActiveTasks','accessBlocked','oldLeaseInvalid','helperOwnerMatches','registrationMatches','snippetsPreserved'}
+            required={'vmOwned','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','helperOwnerMatches','registrationMatches','snippetsPreserved'}
             expected_reason='TRANSPORT_UNCERTAIN';expected_type='PREPARE';resolved_reason='RECOVERED_PREPARE_INCOMPLETE'
         else:raise Problem('RECOVERY_NOT_SUPPORTED')
         if not isinstance(evidence,dict) or any(evidence.get(k) is not True for k in required):raise Problem('RECOVERY_EVIDENCE_INCOMPLETE')
@@ -98,13 +101,20 @@ CREATE TABLE IF NOT EXISTS demo_resources(id TEXT PRIMARY KEY,vmid INTEGER NOT N
                 effects=db.execute('SELECT * FROM effects WHERE operation_id=?',(identifier,)).fetchall()
                 if {e['step'] for e in effects}!={'clone','start'} or any(e['status']!='SUCCEEDED' for e in effects):raise Problem('RECOVERY_TASKS_UNCONFIRMED')
                 if {e['step']:e['upid'] for e in effects}!=evidence.get('taskUpids'):raise Problem('RECOVERY_EVIDENCE_MISMATCH')
-            if kind=='START_IP_FAILED_RETURN_PENDING':
+            if kind in {'START_IP_FAILED_RETURN_PENDING','START_GENERATION_REJECTED_RETURN_PENDING'}:
+                before_generation=kind=='START_GENERATION_REJECTED_RETURN_PENDING'
                 effects=db.execute('SELECT * FROM effects WHERE operation_id=?',(identifier,)).fetchall()
-                if {e['step'] for e in effects}!={'quiesce','start'} or any(e['status']!='SUCCEEDED' for e in effects):raise Problem('RECOVERY_TASKS_UNCONFIRMED')
+                if {e['step'] for e in effects}!=({'quiesce'} if before_generation else {'quiesce','start'}) or any(e['status']!='SUCCEEDED' for e in effects):raise Problem('RECOVERY_TASKS_UNCONFIRMED')
                 if {e['step']:e['upid'] for e in effects}!=evidence.get('taskUpids'):raise Problem('RECOVERY_EVIDENCE_MISMATCH')
+                if before_generation:
+                    wf=db.execute('SELECT * FROM helper_workflows WHERE operation_id=?',(identifier,)).fetchone()
+                    claim_step=db.execute("SELECT request,response FROM helper_steps WHERE operation_id=? AND step='claim'",(identifier,)).fetchone()
+                    if not wf or wf['current_generation']!=wf['base_generation'] or not claim_step or claim_step['response'] is not None:raise Problem('RECOVERY_HELPER_OWNER_CHANGED')
+                    request=json.loads(claim_step['request'])
+                    if wf['server_id']!=p['serverId'] or wf['rental_id']!=p['rentalId'] or evidence.get('helperGeneration')!=wf['base_generation'] or evidence.get('helperControlRevision')!=wf['control_revision'] or request.get('operation')!='ADVANCE_GENERATION' or request.get('generation')!=wf['base_generation']+1 or request.get('controlRevision')!=wf['control_revision'] or request.get('payload')!={'rentalId':p['rentalId'],'expectedGeneration':wf['base_generation']}:raise Problem('RECOVERY_HELPER_OWNER_CHANGED')
                 pending=db.execute('SELECT * FROM jobs WHERE job_id=?',(evidence.get('returnJobId'),)).fetchone()
                 claim=json.loads(pending['payload']) if pending else {}
-                if not pending or pending['stage']!='BLOCKED' or pending['operation_id'] is not None or pending['command_id']!=evidence.get('returnCommandId') or any(claim.get(k)!=v for k,v in {'id':evidence.get('returnJobId'),'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) or claim.get('desiredRevision',-1)<=p['desiredRevision']:raise Problem('RECOVERY_RETURN_INTENT_CHANGED')
+                if not pending or pending['stage'] not in ({'BLOCKED','DEFERRED'} if before_generation else {'BLOCKED'}) or pending['operation_id'] is not None or pending['command_id']!=evidence.get('returnCommandId') or any(claim.get(k)!=v for k,v in {'id':evidence.get('returnJobId'),'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) or claim.get('desiredRevision',-1)<=p['desiredRevision']:raise Problem('RECOVERY_RETURN_INTENT_CHANGED')
             job=db.execute('SELECT * FROM jobs WHERE job_id=?',(p['jobId'],)).fetchone()
             if not job or job['stage']!='BLOCKED' or job['operation_id']!=identifier or job['command_id']!=p['commandId']:raise Problem('RECOVERY_JOB_CHANGED')
             audit='recovery-'+str(uuid.uuid4());timestamp=now()

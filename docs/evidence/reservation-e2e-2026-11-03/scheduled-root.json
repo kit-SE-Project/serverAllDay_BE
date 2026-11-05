@@ -1,0 +1,157 @@
+{
+  "case": "scheduled-root",
+  "kind": "scheduled",
+  "account": "root",
+  "timeline": [
+    {
+      "at": "2026-11-03T08:26:44.146Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000597,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T07:30:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T08:26:46.696Z",
+      "status": "PROVISIONING",
+      "jobs": [
+        {
+          "id": 1000598,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T08:30:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000597,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T07:30:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T08:27:26.984Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000598,
+          "type": "START",
+          "status": "PENDING",
+          "step": "QUEUED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T08:30:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000597,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T07:30:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T08:30:03.207Z",
+      "status": "READY",
+      "jobs": [
+        {
+          "id": 1000598,
+          "type": "START",
+          "status": "RUNNING",
+          "step": "DISPATCHING",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T08:30:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000597,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T07:30:00Z",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-03T08:30:35.883Z",
+      "status": "ACTIVE",
+      "jobs": [
+        {
+          "id": 1000598,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T08:30:00Z",
+          "reasonCode": null
+        },
+        {
+          "id": 1000597,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "step": "OBSERVED",
+          "desiredRevision": 0,
+          "retryCount": 0,
+          "nextRunAt": "2026-11-03T07:30:00Z",
+          "reasonCode": null
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "rentalId": 1000001,
+  "requestedStart": "2026-11-03T08:30:00.000Z",
+  "requestedEnd": "2026-11-03T08:40:00.000Z",
+  "submitted": {
+    "serverId": 57,
+    "purpose": "[E2E scheduled root] real UI / real clock / real Proxmox",
+    "slots": [
+      {
+        "startAt": "2026-11-03T17:30:00+09:00",
+        "endAt": "2026-11-03T17:40:00+09:00"
+      }
+    ]
+  },
+  "memberId": 10002,
+  "createdAt": "2026-11-03T08:26:44.120Z",
+  "accessBlockedBeforeStart": true,
+  "preparedBeforeStart": true,
+  "activeObservedAt": "2026-11-03T08:30:35.884Z",
+  "actualStart": "2026-11-03T08:30:00Z",
+  "vm": {
+    "vmid": 10001,
+    "ip": "10.10.0.102",
+    "state": "RUNNING",
+    "observedAt": "2026-11-03T08:30:29.310039Z",
+    "hostKeyFingerprint": "SHA256:ha3B9UsVOA85VlaV0miWxVieVdjiCfh29xpU4iECWd0"
+  },
+  "startDelaySeconds": 35.885,
+  "automaticStartVerified": true,
+  "error": "Actual SSH verification failed: Traceback (most recent call last):\r\n  File \"C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\tools\\windows\\check_rental_ssh.py\", line 48, in <module>\r\n    a=p.parse_args();run(a.rental_id,a.account_key)\r\n                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\tools\\windows\\check_rental_ssh.py\", line 20, in run\r\n    transport=paramiko.Transport(socket.create_connection((connection['host'],connection['port']),timeout=10))\r\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Program Files\\Python313\\Lib\\socket.py\", line 868, in create_connection\r\n    raise exceptions[0]\r\n  File \"C:\\Program Files\\Python313\\Lib\\socket.py\", line 853, in create_connection\r\n    sock.connect(sa)\r\n    ~~~~~~~~~~~~^^^^\r\nTimeoutError: timed out\r\n"
+}

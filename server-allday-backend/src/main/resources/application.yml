@@ -28,6 +28,8 @@ spring:
       fail-on-unknown-properties: true
       accept-float-as-int: false
 allday:
+  primary-enabled: ${PRIMARY_ENABLED:false}
+  primary-database: ${PRIMARY_DATABASE:capdi_main}
   real-test-enabled: ${REAL_TEST_ENABLED:false}
   reservation-open-server-ids: ${RESERVATION_OPEN_SERVER_IDS:}
   demo-auth-enabled: ${DEMO_AUTH_ENABLED:false}
@@ -46,6 +48,7 @@ allday:
   worker-token: ${WORKER_TOKEN:}
   credential-key: ${CREDENTIAL_KEY:}
   minimum-switch-seconds: ${MINIMUM_SWITCH_SECONDS:3600}
+  prepare-lead-seconds: ${PREPARE_LEAD_SECONDS:3600}
   observation-max-age-seconds: ${OBSERVATION_MAX_AGE_SECONDS:120}
   real-rental-member-ids: ${REAL_RENTAL_MEMBER_IDS:}
   immediate-reservation-until: ${IMMEDIATE_RESERVATION_UNTIL:}

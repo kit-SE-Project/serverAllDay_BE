@@ -1,0 +1,23 @@
+{
+  "rentalId": 1000011,
+  "checkedAt": "2026-11-04T06:33:44.201923+00:00",
+  "hostKeyMatchedBackendAndGuestAgent": true,
+  "onlyEndpointKnownHostUpdated": true,
+  "knownHostsBackup": "C:\\Users\\user\\.ssh\\known_hosts.before-vm-1000011-20261104-153215.bak",
+  "windowsCmdShortCommandLoginPassed": true,
+  "username": "student",
+  "hostname": "allday-r1000011",
+  "jupyterTunnelSshAndLocalListenerPassed": true,
+  "jupyterGuestPort8888Listening": false,
+  "jupyterGuestUnitLoaded": false,
+  "hostVerificationDisabled": false,
+  "passwordChanged": false,
+  "previousFailedPasswordObservedAtKst": [
+    "15:26:22",
+    "15:26:33",
+    "15:27:08"
+  ],
+  "frontendTestsPassed": 117,
+  "frontendServedBundleVerified": true,
+  "frontendSourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+}

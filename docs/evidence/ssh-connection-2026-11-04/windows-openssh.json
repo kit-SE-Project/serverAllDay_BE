@@ -1,0 +1,11 @@
+{
+  "rentalId": 1000010,
+  "client": "Windows OpenSSH ssh.exe",
+  "exitCode": 0,
+  "guestOutput": "student\nallday-r1000010",
+  "diagnostic": [
+    "debug1: read_passphrase: requested to askpass",
+    "Authenticated to 192.168.64.20 ([192.168.64.20]:2201) using \"password\"."
+  ],
+  "credentialPrinted": false
+}

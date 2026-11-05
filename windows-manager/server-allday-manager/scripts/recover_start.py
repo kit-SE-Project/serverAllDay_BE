@@ -25,6 +25,7 @@ def main():
     parser.add_argument('--operation',required=True)
     parser.add_argument('--expected-command',required=True)
     parser.add_argument('--return-job',type=int,required=True)
+    parser.add_argument('--before-generation',action='store_true',help='Require a task-rejected generation claim, unchanged Helper generation, stopped VM and no submitted START')
     parser.add_argument('--execute',action='store_true')
     parser.add_argument('--confirm')
     parser.add_argument('--reason',default='')
@@ -37,7 +38,7 @@ def main():
             if json.loads(previous['payload']).get('commandId')!=args.expected_command or not audit or json.loads(audit['evidence']).get('returnJobId')!=args.return_job:raise Problem('RECOVERY_OPERATION_CHANGED')
             print(json.dumps({'readOnly':True,'alreadyResolved':True,'operationId':args.operation,'status':'FAILED','auditId':audit['id']}));return
         backend=HttpClient(cfg['backend_url'],cfg['worker_token'],ca=cfg.get('backend_ca_file'))
-        evidence=inspect_start_for_return(view,cfg,args.operation,args.expected_command,args.return_job,backend)
+        evidence=inspect_start_for_return(view,cfg,args.operation,args.expected_command,args.return_job,backend,before_generation=args.before_generation)
         print(json.dumps({'readOnly':True,'preflight':'PASS','evidence':evidence},indent=2))
         if not args.execute:
             print('CHECK ONLY: no operation, VM, ownership or backend state changed.');return
