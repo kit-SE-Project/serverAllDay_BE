@@ -143,7 +143,7 @@ def start(demo=False):
         try:
             with urllib.request.urlopen(f'http://127.0.0.1:{port}/health',timeout=1) as response:
                 if response.status==200:
-                    if demo and env.get('DEMO_SEED_ENABLED')=='true' and int(sql("SELECT count(*) FROM accounts a JOIN board_users b USING(account_id) JOIN external_subject_binding e USING(member_id) WHERE e.issuer='server-allday-demo'",database='capdi_demo'))<5:
+                    if demo and env.get('DEMO_SEED_ENABLED')=='true' and int(sql("SELECT count(*) FROM accounts a JOIN board_users b USING(account_id) JOIN external_subject_binding e USING(member_id) WHERE e.issuer='server-allday-demo'",database='capdi_demo'))<7:
                         time.sleep(.25);continue
                     # Flyway history is read-only to runtime identities.
                     sql('REVOKE INSERT,UPDATE,DELETE ON flyway_schema_history FROM capdi_app,capdi_worker;',database='capdi_demo' if demo else 'capdi_dev')

@@ -50,6 +50,8 @@ allday:
   minimum-switch-seconds: ${MINIMUM_SWITCH_SECONDS:3600}
   prepare-lead-seconds: ${PREPARE_LEAD_SECONDS:3600}
   observation-max-age-seconds: ${OBSERVATION_MAX_AGE_SECONDS:120}
+  seboard-identity-url: ${SEBOARD_IDENTITY_URL:}
+  seboard-rental-authority: ${SEBOARD_RENTAL_AUTHORITY:ROLE_KUMOH}
   real-rental-member-ids: ${REAL_RENTAL_MEMBER_IDS:}
   immediate-reservation-until: ${IMMEDIATE_RESERVATION_UNTIL:}
   immediate-reservation-no-expiry: ${IMMEDIATE_RESERVATION_NO_EXPIRY:false}

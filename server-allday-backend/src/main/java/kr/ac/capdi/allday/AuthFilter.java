@@ -21,11 +21,13 @@ public class AuthFilter extends OncePerRequestFilter {
     private final String one,two,admin,worker;
     private final ObjectMapper json;
     private final boolean demo;private final DemoAuthService demoAuth;
+    private final SeBoardAuthentication seboard;
     public AuthFilter(@Value("${allday.dev-auth-enabled}") boolean enabled,
         @Value("${allday.student-one-token}") String one,@Value("${allday.student-two-token}") String two,
         @Value("${allday.admin-token}") String admin,@Value("${allday.worker-token}") String worker,ObjectMapper json,
-        @Value("${allday.demo-auth-enabled}") boolean demo,DemoAuthService demoAuth) {
-        this.demo=demo;this.demoAuth=demoAuth;
+        @Value("${allday.demo-auth-enabled}") boolean demo,DemoAuthService demoAuth,SeBoardAuthentication seboard) {
+        this.demo=demo;this.demoAuth=demoAuth;this.seboard=seboard;
+        if(seboard.enabled()&&(demo||enabled))throw new IllegalStateException("SEBoard 인증은 데모 또는 개발 인증과 함께 켤 수 없습니다.");
         if(demo&&enabled)throw new IllegalStateException("데모 JWT 인증과 개발 고정 토큰 인증은 함께 켤 수 없습니다.");
         this.enabled=enabled;this.one=one;this.two=two;this.admin=admin;this.worker=worker;this.json=json;
         if(enabled && (one.length()<24 || two.length()<24 || admin.length()<24 ||
@@ -44,8 +46,8 @@ public class AuthFilter extends OncePerRequestFilter {
         Actor actor=null;
         boolean internal=req.getRequestURI().startsWith("/api/internal/");
         if(internal && matches(token,worker)) actor=new Actor(0,"WORKER");
-        else if(!internal&&demo) {
-            try{actor=demoAuth.authenticate(token);}
+        else if(!internal&&(demo||seboard.enabled())) {
+            try{actor=seboard.enabled()?seboard.authenticate(token):demoAuth.authenticate(token);}
             catch(ApiProblem e){reject(res,e.status,e.code,e.getMessage(),requestId);return;}
             catch(org.springframework.dao.DataAccessException e){reject(res,503,"AUTH_STORE_UNAVAILABLE","인증 저장소를 사용할 수 없습니다.",requestId);return;}
         }
@@ -55,7 +57,7 @@ public class AuthFilter extends OncePerRequestFilter {
             else if(matches(token,admin)) actor=new Actor(9001,"ADMIN");
         }
         if(actor==null) {
-            int status=(!internal&&!enabled&&!demo)?503:401;
+            int status=(!internal&&!enabled&&!demo&&!seboard.enabled())?503:401;
             res.setStatus(status);res.setContentType("application/json;charset=UTF-8");
             json.writeValue(res.getOutputStream(),ApiErrors.body(status,status==503?"AUTH_NOT_CONFIGURED":"UNAUTHENTICATED",
                 status==503?"학과 인증 연결 전에는 개발 인증 설정이 필요합니다.":"유효한 인증 토큰이 필요합니다.",requestId));return;

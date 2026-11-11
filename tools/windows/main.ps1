@@ -1,4 +1,4 @@
-param([ValidateSet('setup','start','status','stop','backup')][string]$Command = 'status')
+param([ValidateSet('setup','start','start-backend','start-manager','start-frontend','status','stop','backup')][string]$Command = 'status')
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $projectPython = Join-Path $projectRoot '.local/windows-dev/python/Scripts/python.exe'

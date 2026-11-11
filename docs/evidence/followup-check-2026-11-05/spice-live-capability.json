@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-05T07:17:15.663565+00:00",
+  "rentalId": 1000016,
+  "vmid": 10001,
+  "display": "std (default)",
+  "qmpQuerySpice": {
+    "enabled": false,
+    "mouse-mode": "client",
+    "migrated": false
+  },
+  "changesPerformed": false
+}

@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-05T07:19:06.621304+00:00",
+  "rentalId": 1000016,
+  "initialContinuousConsoleCriterion": "NOT_MET",
+  "cause": "START helper_driver.py quiesce gracefully shuts down VM before ADVANCE_GENERATION, then restarts VM; initial VNC disconnected at 16:18:08 KST",
+  "action": "Reconnect the same automatically started VM using view-only noVNC. Preserve initial session and observer errors. No VM or DB controls performed.",
+  "activeSessionWrapperPid": 34684
+}

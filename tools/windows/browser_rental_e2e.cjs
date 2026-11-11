@@ -136,7 +136,7 @@ async function testCase(browser,kind,key){
       await admin.page.getByRole('button',{name:'완료',exact:true}).click();proof.immediateStartVerified=true;
       if(admin===session)await session.page.getByText('내 대여 현황',{exact:true}).first().click();
     }
-    await session.page.getByText('ssh -p 2201 student@192.168.64.20',{exact:true}).waitFor({timeout:30000});
+    await session.page.getByText(`ssh -o HostKeyAlias=allday-r${proof.rentalId} -p 2201 student@192.168.64.20`,{exact:true}).waitFor({timeout:30000});
     await session.page.screenshot({path:path.join(OUT,name+'-active.png'),fullPage:true});
     const ssh=spawnSync(path.join(ROOT,'.local/windows-dev/python/Scripts/python.exe'),['-B',path.join(ROOT,'tools/windows/check_rental_ssh.py'),'--rental-id',String(proof.rentalId),'--account-key',key],{cwd:ROOT,encoding:'utf8',timeout:45000,windowsHide:true});
     requireValue(ssh.status===0,'Actual SSH verification failed: '+ssh.stderr);proof.sshVerified=true;

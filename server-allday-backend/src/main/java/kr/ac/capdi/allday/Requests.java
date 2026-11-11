@@ -18,9 +18,13 @@ public final class Requests {
     public record PrepareNow(@NotNull @PositiveOrZero Long expectedVersion,@Positive long serverId,
         @Positive long memberId,@NotBlank @Size(max=500) String reason) {}
     public record CategoryInput(@NotBlank @Size(max=100) String name,@Size(max=2000) String description) {}
+    public record CategoryEdit(@NotBlank @Size(max=100) String name,@Size(max=2000) String description,
+        @NotNull @PositiveOrZero Long expectedVersion) {}
+    public record CategoryDelete(@NotNull @PositiveOrZero Long expectedVersion) {}
     public record ServerInput(@Positive long categoryId,@NotBlank @Size(max=100) String displayName,
         @NotBlank @Pattern(regexp="[A-Za-z0-9_-]{1,100}") String nodeName,
-        @NotBlank @Size(max=200) String cpuModel,@Positive int memoryGb,@NotBlank @Size(max=200) String gpuModel) {}
+        @NotBlank @Size(max=200) String cpuModel,@Positive int memoryGb,@NotBlank @Size(max=200) String gpuModel,
+        Boolean gpuEnabled) {}
     public record ServerStatus(@NotNull @PositiveOrZero Long expectedVersion,
         @NotBlank @Pattern(regexp="AVAILABLE|MAINTENANCE|QUARANTINED|UNKNOWN") String status,
         @NotBlank @Size(max=500) String reason) {}

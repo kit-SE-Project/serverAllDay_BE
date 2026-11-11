@@ -29,12 +29,12 @@ class ImmediateReservationIntegrationTest extends RealTestIntegrationTest {
         assertThat(db.queryForObject("SELECT count(*) FROM job WHERE rental_id=? AND type='PREPARE' AND next_run_at<=now()",Integer.class,id)).isEqualTo(1);
         assertThat(db.queryForObject("SELECT count(*) FROM vm_instance",Integer.class)).isZero();
     }
-    @Test void shiftedReservationStillRejectsTimeConflicts() {
+    @Test void shiftedReservationStillEnforcesMemberLimit() {
         allow();var token=studentToken();
         var first=http.exchange("/api/v1/rentals",HttpMethod.POST,new HttpEntity<>(body(1),headers(token,"first")),Map.class);
         assertThat(first.getStatusCode().value()).isEqualTo(201);
         var second=http.exchange("/api/v1/rentals",HttpMethod.POST,new HttpEntity<>(body(3),headers(token,"second")),Map.class);
-        assertThat(second.getStatusCode().value()).isEqualTo(409);assertThat(second.getBody().get("code")).isEqualTo("SLOT_CONFLICT");
+        assertThat(second.getStatusCode().value()).isEqualTo(409);assertThat(second.getBody().get("code")).isEqualTo("MEMBER_RENTAL_LIMIT");
         assertThat(db.queryForObject("SELECT count(*) FROM job WHERE type='PREPARE'",Integer.class)).isEqualTo(1);
     }
 }

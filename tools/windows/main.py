@@ -328,13 +328,18 @@ def setup():
     print('MAIN database and physical inventory ready; account passwords are in private operator-accounts.json.')
 
 
-def start():
-    setup();env=environment()
-    minimal=dict(os.environ,PATH=env['PATH'],PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8')
-    launch('manager',[PYTHON,'-m','manager.server','--config',CONFIG],MANAGER,minimal)
-    ready('manager',lambda:request('http://127.0.0.1:19090/health').get('mode')=='PROXMOX')
-    from frontend_runtime import start_frontend
-    start_frontend(sys.modules[__name__])
+def start(component='all'):
+    require(component in ('all','backend','manager','frontend'),'Unknown MAIN service')
+    # DB and API are dependencies of both the worker and the web app.
+    setup()
+    if component in ('all','manager'):
+        env=environment()
+        minimal=dict(os.environ,PATH=env['PATH'],PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8')
+        launch('manager',[PYTHON,'-m','manager.server','--config',CONFIG],MANAGER,minimal)
+        ready('manager',lambda:request('http://127.0.0.1:19090/health').get('mode')=='PROXMOX')
+    if component in ('all','frontend'):
+        from frontend_runtime import start_frontend
+        start_frontend(sys.modules[__name__])
     status()
 
 
@@ -399,11 +404,13 @@ def lock():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',choices=['setup','start','status','stop','backup'])
+    parser.add_argument('command',choices=['setup','start','start-backend','start-manager','start-frontend','status','stop','backup'])
     args=parser.parse_args();require(os.name=='nt','Windows only');private_directory()
     if args.command=='status':status()
     else:
-        with lock():{'setup':setup,'start':start,'stop':stop,'backup':backup}[args.command]()
+        with lock():
+            if args.command.startswith('start-'):start(args.command.removeprefix('start-'))
+            else:{'setup':setup,'start':start,'stop':stop,'backup':backup}[args.command]()
 
 
 if __name__=='__main__':main()

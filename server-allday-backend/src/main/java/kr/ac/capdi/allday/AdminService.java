@@ -10,13 +10,62 @@ import org.springframework.transaction.annotation.Transactional;
 public class AdminService {
     private final JdbcTemplate db;private final RentalService rentals;private final AuditService audit;private final Clock clock;private final CredentialService credentials;private final JsonCodec json;
     public AdminService(JdbcTemplate db,RentalService rentals,AuditService audit,Clock clock,CredentialService credentials,JsonCodec json) {this.db=db;this.rentals=rentals;this.audit=audit;this.clock=clock;this.credentials=credentials;this.json=json;}
-    @Transactional public Object category(Actor actor,Requests.CategoryInput request) {
-        actor.requireAdmin();return Rows.api(db.queryForMap("INSERT INTO category(name,description) VALUES (?,?) RETURNING id,name,description,version",request.name().trim(),request.description()));
+    public Object categories(Actor actor) {
+        actor.requireAdmin();
+        return db.queryForList("SELECT id,name,description,version FROM category WHERE deleted_at IS NULL ORDER BY id")
+            .stream().map(Rows::api).toList();
     }
+
+    @Transactional public Object category(Actor actor,Requests.CategoryInput request) {
+        actor.requireAdmin();
+        try {
+            return Rows.api(db.queryForMap("INSERT INTO category(name,description) VALUES (?,?) RETURNING id,name,description,version",
+                request.name().strip(),categoryDescription(request.description())));
+        } catch(org.springframework.dao.DuplicateKeyException e) {
+            throw ApiProblem.conflict("CATEGORY_NAME_EXISTS","이미 사용 중인 카테고리 이름입니다.");
+        }
+    }
+
+    @Transactional public Object editCategory(Actor actor,long id,Requests.CategoryEdit request) {
+        actor.requireAdmin();
+        lockCategory(id,request.expectedVersion());
+        try {
+            return Rows.api(db.queryForMap("UPDATE category SET name=?,description=?,version=version+1 WHERE id=? RETURNING id,name,description,version",
+                request.name().strip(),categoryDescription(request.description()),id));
+        } catch(org.springframework.dao.DuplicateKeyException e) {
+            throw ApiProblem.conflict("CATEGORY_NAME_EXISTS","이미 사용 중인 카테고리 이름입니다.");
+        }
+    }
+
+    @Transactional public void deleteCategory(Actor actor,long id,Requests.CategoryDelete request) {
+        actor.requireAdmin();
+        lockCategory(id,request.expectedVersion());
+        if(db.queryForObject("SELECT EXISTS(SELECT 1 FROM server_node WHERE category_id=? AND deleted_at IS NULL)",Boolean.class,id))
+            throw ApiProblem.conflict("CATEGORY_IN_USE","연결된 서버를 다른 카테고리로 옮긴 뒤 삭제하세요.");
+        db.update("UPDATE category SET deleted_at=?,version=version+1 WHERE id=?",Rows.ts(clock.instant()),id);
+    }
+
+    private void lockCategory(long id,long expectedVersion) {
+        var row=Rows.one(db,"SELECT version FROM category WHERE id=? AND deleted_at IS NULL FOR UPDATE",id);
+        if(Rows.number(row,"version")!=expectedVersion)
+            throw ApiProblem.conflict("VERSION_CONFLICT","카테고리가 변경되었습니다. 다시 조회하세요.");
+    }
+
+    private void requireActiveCategory(long id) {
+        if(db.queryForList("SELECT id FROM category WHERE id=? AND deleted_at IS NULL FOR SHARE",id).isEmpty())
+            throw new ApiProblem(422,"INVALID_CATEGORY","유효한 카테고리를 선택하세요.");
+    }
+
+    private String categoryDescription(String description) {
+        return description==null||description.isBlank()?null:description.strip();
+    }
+
     @Transactional public Object server(Actor actor,Requests.ServerInput request) {
-        actor.requireAdmin();if(!db.queryForObject("SELECT EXISTS(SELECT 1 FROM category WHERE id=?)",Boolean.class,request.categoryId()))throw new ApiProblem(422,"INVALID_CATEGORY","유효한 카테고리를 선택하세요.");
-        var row=db.queryForMap("INSERT INTO server_node(category_id,display_name,node_name,cpu_model,memory_gb,gpu_model) VALUES (?,?,?,?,?,?) RETURNING id,status,version",
-            request.categoryId(),request.displayName(),request.nodeName(),request.cpuModel(),request.memoryGb(),request.gpuModel());
+        actor.requireAdmin();
+        requireActiveCategory(request.categoryId());
+        var row=db.queryForMap("INSERT INTO server_node(category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,gpu_enabled) VALUES (?,?,?,?,?,?,?) RETURNING id,status,version,gpu_enabled",
+            request.categoryId(),request.displayName(),request.nodeName(),request.cpuModel(),request.memoryGb(),
+            request.gpuModel(),!Boolean.FALSE.equals(request.gpuEnabled()));
         db.update("INSERT INTO gpu_lease(server_id) VALUES (?)",row.get("id"));return Rows.api(row);
     }
     @Transactional public Object status(Actor actor,long id,Requests.ServerStatus request) {
@@ -35,7 +84,7 @@ public class AdminService {
     @Transactional public Object edit(Actor actor,long id,Requests.ServerEdit input,String requestId) {
         actor.requireAdmin();var row=rentals.activeServer(id,true);
         if(Rows.number(row,"version")!=input.expectedVersion())throw ApiProblem.conflict("VERSION_CONFLICT","서버 정보가 변경되었습니다. 다시 조회하세요.");
-        if(!db.queryForObject("SELECT EXISTS(SELECT 1 FROM category WHERE id=?)",Boolean.class,input.categoryId()))throw new ApiProblem(422,"INVALID_CATEGORY","유효한 카테고리를 선택하세요.");
+        requireActiveCategory(input.categoryId());
         boolean specificationChanged=Rows.number(row,"category_id")!=input.categoryId()||!row.get("cpu_model").equals(input.cpuModel().trim())||Rows.number(row,"memory_gb")!=input.memoryGb()||!row.get("gpu_model").equals(input.gpuModel().trim());
         if(specificationChanged&&inUse(id))throw ApiProblem.conflict("SERVER_IN_USE","진행 대여 중에는 표시명만 수정할 수 있습니다.");
         var before=rentals.serverView(row);

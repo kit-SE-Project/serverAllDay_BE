@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-11-05T07:23:13.833159+00:00",
+  "rentalId": 1000016,
+  "automaticLifecycle": "PASS",
+  "twoSshChecks": "PASS",
+  "physicalCleanupFiveItems": "PASS",
+  "liveAllocations": 0,
+  "continuousVncSessionAcrossVmRestart": "NOT_MET",
+  "originalObserverPassed": false,
+  "observerErrorsPreserved": 4,
+  "reconnectedVnc": "CONNECTED_UNTIL_AUTOMATIC_RETURN",
+  "operations": [
+    {
+      "id": "op-8b8121f2-7104-4bbb-b796-4e8c328ca725",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "jobId": 1009580,
+      "type": "PREPARE"
+    },
+    {
+      "id": "op-43a1293c-f920-4c99-9115-3ef2ce7bbd07",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "jobId": 1009581,
+      "type": "START"
+    },
+    {
+      "id": "op-0e11e492-d68a-4a73-90c4-c9dc2ea48989",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "jobId": 1009667,
+      "type": "RETURN"
+    }
+  ],
+  "recoveryAudits": [],
+  "events": [
+    {
+      "at": "2026-11-05T16:14:49.625473+09:00",
+      "after": "RESERVED",
+      "reason": "RESERVATION_CREATED",
+      "source": "API",
+      "actorId": 10003
+    },
+    {
+      "at": "2026-11-05T16:15:00.510823+09:00",
+      "after": "PROVISIONING",
+      "reason": "WORKER_CLAIMED_PREPARE",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-05T16:15:45.394445+09:00",
+      "after": "PROVISIONING",
+      "reason": "CREDENTIAL_APPLIED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-05T16:15:45.440096+09:00",
+      "after": "READY",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-05T16:18:30.62453+09:00",
+      "after": "ACTIVE",
+      "reason": "VM_OBSERVED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-05T16:22:01.846396+09:00",
+      "after": "RETURNING",
+      "reason": "CONTRACT_EXPIRED",
+      "source": "WORKER",
+      "actorId": null
+    },
+    {
+      "at": "2026-11-05T16:22:22.49425+09:00",
+      "after": "RETURNED",
+      "reason": "RETURN_VERIFICATION_PASS",
+      "source": "WORKER",
+      "actorId": null
+    }
+  ],
+  "finalServices": {
+    "postgres": {
+      "ok": true,
+      "port": 25433
+    },
+    "backend": {
+      "ok": true,
+      "port": 18082,
+      "health": {
+        "status": "UP",
+        "database": "UP",
+        "vmIntegration": "NOT_VERIFIED"
+      }
+    },
+    "manager": {
+      "ok": true,
+      "port": 19090,
+      "health": {
+        "status": "UP",
+        "mode": "PROXMOX",
+        "backend": "CONNECTED",
+        "workerId": "manager-5b2914c546ae",
+        "operationStore": "SQLite",
+        "realHardwareVerified": false
+      }
+    },
+    "frontend": {
+      "ok": true,
+      "port": 3000
+    }
+  },
+  "finalHelper": {
+    "ok": true,
+    "ownerRentalId": null,
+    "accessEnabled": false,
+    "activeTaskCount": 0,
+    "blockingTaskCount": 0,
+    "observationalTaskCount": 0,
+    "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+    "generation": 37,
+    "needsRecovery": false,
+    "pendingCleanup": []
+  },
+  "finalPve": {
+    "ok": true,
+    "node": "pve01",
+    "uptime": 2077219,
+    "vms": [
+      {
+        "vmid": 100,
+        "name": "VM 100",
+        "status": "stopped",
+        "template": 1
+      }
+    ],
+    "tasks": []
+  },
+  "currentIssues": []
+}

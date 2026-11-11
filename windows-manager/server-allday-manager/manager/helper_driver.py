@@ -96,7 +96,7 @@ class HelperProxmoxDriver(ProxmoxDriver):
             if not template or not template.get('approvedAt') or template.get('deprecatedAt'):raise Problem('APPROVED_TEMPLATE_REQUIRED')
             template_cfg=self.config_vm(name,template['templateVmid'])
             if not template_cfg or template_cfg.get('template')!=1:raise Problem('PVE_TEMPLATE_UNCONFIRMED')
-            if not node.get('gpu_enabled',True) and self.pci_devices(template_cfg):raise Problem('PVE_GPU_DISABLED_BUT_ATTACHED')
+            self.validate_pci_config(template_cfg,node)
         elif cfg is None:raise Problem('PVE_VM_ABSENT')
         if kind in ['PREPARE','START','STOP']:
             if cfg and self.api.call('GET',prefix+'/status/current')['status']!='stopped':
@@ -131,8 +131,8 @@ class HelperProxmoxDriver(ProxmoxDriver):
             if not cfg.get('net0'):raise Problem('VM_NETWORK_INTERFACE_REQUIRED')
             settings={'onboot':0,'agent':'enabled=1','ciuser':'student','ipconfig0':f'ip={ip}/{network.prefixlen},gw={gateway}','net0':','.join([v for v in cfg['net0'].split(',') if not v.startswith('bridge=')]+['bridge='+node['vm_bridge']])}
             if refs:settings['cicustom']=','.join(k+'='+refs[k] for k in ['user','network','meta'])
+            self.validate_pci_config(cfg,node)
             if node.get('gpu_enabled',True):settings['hostpci0']='mapping='+node['gpu_mapping']+',pcie=1'
-            elif self.pci_devices(cfg):raise Problem('PVE_GPU_DISABLED_BUT_ATTACHED')
             guard();self.api.call('PUT',prefix+'/config',settings)
             # Helper generation is deliberately separate from backend gpuGeneration.
             wf=self.helper.workflow(operation);guard();self.helper.call(operation,'claim','ADVANCE_GENERATION',{'rentalId':p['rentalId'],'expectedGeneration':wf['base_generation']},advance=True)

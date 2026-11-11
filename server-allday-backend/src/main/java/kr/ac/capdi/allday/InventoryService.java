@@ -14,14 +14,22 @@ public class InventoryService {
         if(Rows.number(node,"version")!=expected)throw ApiProblem.conflict("VERSION_CONFLICT","서버 설정이 변경되었습니다.");
     }
     void noActiveRentals(long id) {
-        if(db.queryForObject("SELECT EXISTS(SELECT 1 FROM vmid_allocation WHERE server_id=? AND kind='RENTAL' AND released_at IS NULL)",Boolean.class,id))
-            throw ApiProblem.conflict("INVENTORY_IN_USE","대여 자원을 반납한 뒤 인벤토리를 변경하세요.");
+        boolean inUse=db.queryForObject("""
+            SELECT EXISTS(SELECT 1 FROM vmid_allocation WHERE server_id=? AND kind='RENTAL' AND released_at IS NULL)
+                OR EXISTS(SELECT 1 FROM ip_lease WHERE server_id=? AND released_at IS NULL)
+                OR EXISTS(SELECT 1 FROM gpu_lease WHERE server_id=? AND state<>'FREE')
+                OR EXISTS(SELECT 1 FROM job WHERE server_id=? AND status='RUNNING')
+            """,Boolean.class,id,id,id,id);
+        if(inUse) throw ApiProblem.conflict("INVENTORY_IN_USE","작업을 마치고 대여 자원을 반납한 뒤 인벤토리를 변경하세요.");
     }
     @Transactional public Object configure(long id,Actor actor,Requests.Inventory input) {
         actor.requireAdmin();var node=rentals.activeServer(id,true);version(node,input.expectedVersion());noActiveRentals(id);
-        boolean gpuEnabled=!Boolean.FALSE.equals(input.gpuEnabled());
-        if(gpuEnabled&&(input.gpuMappingRef()==null||!input.gpuMappingRef().matches("[A-Za-z0-9_-]{1,64}")))throw ApiProblem.invalid("GPU 사용 시 실제 GPU mapping 이름이 필요합니다.");
-        if(!gpuEnabled&&input.gpuMappingRef()!=null)throw ApiProblem.invalid("GPU 미사용 시 gpuMappingRef는 JSON null이어야 합니다.");
+        boolean gpuEnabled=input.gpuEnabled()!=null?input.gpuEnabled():Boolean.TRUE.equals(node.get("gpu_enabled"));
+        String mapping=input.gpuMappingRef();
+        if(input.gpuEnabled()==null&&mapping==null) mapping=(String)node.get("gpu_mapping_ref");
+        if(gpuEnabled&&(mapping==null||!mapping.matches("[A-Za-z0-9_-]{1,64}")))
+            throw ApiProblem.invalid("GPU 사용 시 실제 GPU mapping 이름이 필요합니다.");
+        if(!gpuEnabled&&mapping!=null)throw ApiProblem.invalid("GPU 미사용 시 gpuMappingRef는 JSON null이어야 합니다.");
         if(input.vmidEnd()<input.vmidStart()||(long)input.vmidEnd()-input.vmidStart()>100000)throw ApiProblem.invalid("VMID pool은 정방향 최대 100001개입니다.");
         boolean valid;
         try {valid=db.queryForObject("SELECT family(?::cidr)=4 AND masklen(?::cidr)<=30 AND family(?::inet)=4 AND family(?::inet)=4 AND masklen(?::inet)=32 AND masklen(?::inet)=32 AND ?::inet<<=?::cidr AND ?::inet<<=?::cidr AND ?::inet>host(network(?::cidr))::inet AND ?::inet<host(broadcast(?::cidr))::inet AND ?::inet>=?::inet AND ?::inet-?::inet<=4095",Boolean.class,
@@ -30,8 +38,8 @@ public class InventoryService {
         if(!valid)throw ApiProblem.invalid("IP pool은 대역의 호스트 주소 중 최대 4096개여야 합니다.");
         if(db.queryForObject("SELECT EXISTS(SELECT 1 FROM server_node WHERE id<>? AND vm_subnet && ?::cidr)",Boolean.class,id,input.vmSubnet()))throw ApiProblem.conflict("SUBNET_OVERLAP","노드별 사설 대역을 겹치지 않게 등록하세요.");
         db.update("UPDATE server_node SET vm_subnet=?::cidr,ip_pool_start=?::inet,ip_pool_end=?::inet,vmid_start=?,vmid_end=?,gpu_enabled=?,gpu_mapping_ref=?,public_ssh_host=?,public_ssh_port=?,inventory_source='MANUAL',observed_at=NULL,observed_status='UNKNOWN',version=version+1,status_reason=?,changed_by=?,changed_at=? WHERE id=?",
-            input.vmSubnet(),input.ipPoolStart(),input.ipPoolEnd(),input.vmidStart(),input.vmidEnd(),gpuEnabled,input.gpuMappingRef(),input.publicSshHost(),input.publicSshPort(),input.reason(),actor.memberId(),Rows.ts(clock.instant()),id);
-        return Map.of("id",id,"version",Rows.number(node,"version")+1,"inventorySource","MANUAL","observedStatus","UNKNOWN");
+            input.vmSubnet(),input.ipPoolStart(),input.ipPoolEnd(),input.vmidStart(),input.vmidEnd(),gpuEnabled,mapping,input.publicSshHost(),input.publicSshPort(),input.reason(),actor.memberId(),Rows.ts(clock.instant()),id);
+        return Rows.api(Rows.one(db,"SELECT id,version,inventory_source,observed_status,gpu_enabled,gpu_mapping_ref FROM server_node WHERE id=?",id));
     }
     @Transactional public Object template(long id,Actor actor,Requests.Template input) {
         actor.requireAdmin();var node=rentals.activeServer(id,true);version(node,input.expectedVersion());noActiveRentals(id);
@@ -56,5 +64,5 @@ public class InventoryService {
     public Object inventory(Actor actor) {
         actor.requireAdmin();return db.queryForList("SELECT id,category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,status,observed_status,observed_at,inventory_source,version,host(vm_subnet::inet) AS subnet_address,masklen(vm_subnet) AS subnet_prefix,host(ip_pool_start) AS ip_pool_start,host(ip_pool_end) AS ip_pool_end,vmid_start,vmid_end,gpu_enabled,gpu_mapping_ref,active_template_version_id,public_ssh_host,public_ssh_port,status_reason,changed_by,changed_at FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();
     }
-    public Object workerInventory(){return db.queryForList("SELECT id,node_name,inventory_source,status,observed_status,gpu_enabled,active_template_version_id FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();}
+    public Object workerInventory(){return db.queryForList("SELECT id,node_name,inventory_source,status,observed_status,gpu_enabled,gpu_mapping_ref,active_template_version_id FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();}
 }

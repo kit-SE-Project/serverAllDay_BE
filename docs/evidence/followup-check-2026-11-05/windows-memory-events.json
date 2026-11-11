@@ -1,0 +1,23 @@
+{
+  "NvidiaProcesses": [
+    {
+      "Id": 1896,
+      "PrivateBytes": 2596065280
+    },
+    {
+      "Id": 11032,
+      "PrivateBytes": 84107264
+    }
+  ],
+  "MemoryEvents": [],
+  "NvidiaDrivers": [
+    {
+      "Name": "Intel(R) UHD Graphics 630",
+      "DriverVersion": "27.20.100.8190",
+      "DriverDate": "2020-05-05T09:00:00+09:00"
+    }
+  ],
+  "ChangesPerformed": false,
+  "CheckedAt": "2026-11-05T16:24:26.9628274+09:00",
+  "ResourceEventQueryOk": true
+}

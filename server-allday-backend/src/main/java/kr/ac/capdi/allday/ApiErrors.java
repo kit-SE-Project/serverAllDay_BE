@@ -14,6 +14,7 @@ import org.springframework.web.bind.MissingRequestHeaderException;
 
 @RestControllerAdvice
 public class ApiErrors {
+    static final String MEMBER_RENTAL_LIMIT_MESSAGE="기존 예약을 취소하거나 대여를 반납한 뒤 새로 예약하세요.";
     private static final org.slf4j.Logger log=org.slf4j.LoggerFactory.getLogger(ApiErrors.class);
     static Map<String,Object> body(int status,String code,String message,String requestId) {
         return Map.of("status",status,"code",code,"message",message,"requestId",requestId==null?"unavailable":requestId);
@@ -43,6 +44,7 @@ public class ApiErrors {
         }
         int status;String code,message;
         if("23P01".equals(state)) {status=409;code="SLOT_CONFLICT";message="다른 예약과 시간이 겹칩니다.";}
+        else if("P1010".equals(state)) {status=409;code="MEMBER_RENTAL_LIMIT";message=MEMBER_RENTAL_LIMIT_MESSAGE;}
         else if("23505".equals(state)) {status=409;code="DUPLICATE_RESOURCE";message="이미 등록되었거나 처리 중인 항목입니다.";}
         else if(unavailable) {
             status=503;code="DATABASE_UNAVAILABLE";message="저장소를 사용할 수 없습니다. 잠시 후 다시 시도하세요.";

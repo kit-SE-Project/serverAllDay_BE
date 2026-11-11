@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-11-05T07:16:41.563975+00:00",
+  "scope": "Isolated client-side sockets; production endpoint/config/processes unchanged. Not a physical host power or network outage test.",
+  "cases": [
+    {
+      "case": "PVE isolated connection refused",
+      "code": "PVE_TRANSPORT_UNCERTAIN",
+      "passed": true
+    },
+    {
+      "case": "Helper isolated connection refused",
+      "code": "HELPER_TRANSPORT_UNCERTAIN",
+      "passed": true
+    },
+    {
+      "case": "PVE isolated unresponsive TLS socket",
+      "code": "PVE_TRANSPORT_UNCERTAIN",
+      "passed": true
+    }
+  ],
+  "realPveReadAfter": true,
+  "realHelperReadAfter": true,
+  "vmControlCommandsPerformed": false,
+  "productionConfigChanged": false,
+  "recoveryUnitTests": {
+    "pattern": "test_*recovery.py",
+    "tests": 74,
+    "passed": 74,
+    "seconds": 11.172
+  },
+  "additionalUnitTests": {
+    "returnConvergence": {
+      "tests": 6,
+      "passed": 6,
+      "seconds": 1.079
+    },
+    "pveTransport": {
+      "tests": 6,
+      "passed": 6,
+      "seconds": 0.004
+    },
+    "operatorMonitor": {
+      "tests": 15,
+      "passed": 15,
+      "seconds": 0.024
+    }
+  },
+  "unitTestTotal": 101
+}

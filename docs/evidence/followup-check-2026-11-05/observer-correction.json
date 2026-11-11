@@ -1,0 +1,1 @@
+{"at": "2026-11-05T07:15:28.831430+00:00", "reason": "Corrected detail.vm.vmid before READY; read-only observer restarted. Existing timeline preserved.", "vmControlCommandsPerformed": false}

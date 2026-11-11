@@ -40,7 +40,7 @@ public class RentalService {
     }
     Map<String,Object> serverView(Map<String,Object> row) {
         var selected=new LinkedHashMap<String,Object>();
-        for(String key:List.of("id","category_id","display_name","node_name","cpu_model","memory_gb","gpu_model","status","observed_status","observed_at","inventory_source","version"))selected.put(key,row.get(key));
+        for(String key:List.of("id","category_id","display_name","node_name","cpu_model","memory_gb","gpu_model","gpu_enabled","status","observed_status","observed_at","inventory_source","version"))selected.put(key,row.get(key));
         var out=Rows.api(selected);out.put("reservationAllowed",bookable(row));return out;
     }
     Map<String,Object> rentalView(Map<String,Object> row) {
@@ -57,11 +57,11 @@ public class RentalService {
         return "AVAILABLE".equals(server.get("observed_status"))&&observed!=null&&!observed.isBefore(clock.instant().minusSeconds(maximumAge))&&!observed.isAfter(clock.instant().plusSeconds(5));
     }
     public List<Map<String,Object>> categories() {
-        if(mode.enabled)return db.queryForList("SELECT c.id,c.name,c.description,c.version FROM category c WHERE EXISTS(SELECT 1 FROM server_node s WHERE s.category_id=c.id AND s.deleted_at IS NULL AND s.inventory_source<>'DEMO') ORDER BY c.id").stream().map(Rows::api).toList();
-        return db.queryForList("SELECT id,name,description,version FROM category ORDER BY id").stream().map(Rows::api).toList();
+        if(mode.enabled)return db.queryForList("SELECT c.id,c.name,c.description,c.version FROM category c WHERE c.deleted_at IS NULL AND EXISTS(SELECT 1 FROM server_node s WHERE s.category_id=c.id AND s.deleted_at IS NULL AND s.inventory_source<>'DEMO') ORDER BY c.id").stream().map(Rows::api).toList();
+        return db.queryForList("SELECT id,name,description,version FROM category WHERE deleted_at IS NULL ORDER BY id").stream().map(Rows::api).toList();
     }
     public List<Map<String,Object>> servers(Long categoryId) {
-        String select="SELECT id,category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,status,observed_status,observed_at,inventory_source,version FROM server_node";
+        String select="SELECT id,category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,gpu_enabled,status,observed_status,observed_at,inventory_source,version FROM server_node";
         String visibility=mode.enabled?" AND inventory_source<>'DEMO'":"";
         var rows=categoryId==null?db.queryForList(select+" WHERE deleted_at IS NULL"+visibility+" ORDER BY id"):db.queryForList(select+" WHERE deleted_at IS NULL"+visibility+" AND category_id=? ORDER BY id",categoryId);
         return rows.stream().map(row->{var api=Rows.api(row);api.put("reservationAllowed",bookable(row));return api;}).toList();
@@ -94,15 +94,25 @@ public class RentalService {
         return result;
     }
     public Map<String,Object> preview(Actor actor,Requests.Reservation request) {
-        var slots=immediate.slots(actor,request.serverId(),compiler.compile(request));var s=activeServer(request.serverId(),false);realRentals.require(actor,s);var conflicts=conflicts(request.serverId(),slots);
+        var slots=immediate.slots(actor,request.serverId(),compiler.compile(request));
+        var s=activeServer(request.serverId(),false);
+        realRentals.require(actor,s);
+        var conflicts=new ArrayList<>(conflicts(request.serverId(),slots));
+        if(hasOpenRental(actor.memberId())) conflicts.add(0,Map.of("code","MEMBER_RENTAL_LIMIT"));
         return Map.of("serverId",request.serverId(),"slots",slots,"canReserve",bookable(s)&&conflicts.isEmpty(),"conflicts",conflicts,
             "serverAvailable",bookable(s),"horizonPolicy","CALENDAR_TWO_MONTHS","minimumSwitchSeconds",minimumSwitch);
     }
+    private boolean hasOpenRental(long memberId) {
+        return db.queryForObject("SELECT EXISTS(SELECT 1 FROM rental WHERE member_id=? AND status NOT IN ('RETURNED','CANCELLED'))",
+            Boolean.class,memberId);
+    }
+
     @Transactional
     public IdempotencyService.Result create(Actor actor,Requests.Reservation request,String requestId) {
         actor.requireRentalEligibility();
         var s=activeServer(request.serverId(),true);var slots=immediate.slots(actor,request.serverId(),compiler.compile(request));
         realRentals.require(actor,s);
+        if(hasOpenRental(actor.memberId())) throw ApiProblem.conflict("MEMBER_RENTAL_LIMIT",ApiErrors.MEMBER_RENTAL_LIMIT_MESSAGE);
         if(!bookable(s))throw new ApiProblem(503,"SERVER_UNAVAILABLE","서버 상태가 예약 가능하지 않거나 최신 관측을 확인할 수 없습니다.");
         var conflicts=conflicts(request.serverId(),slots);
         if(!conflicts.isEmpty())throw ApiProblem.conflict(conflicts.getFirst().get("code").toString(),"다른 예약과 겹치거나 VM 전환 준비 시간이 부족합니다.");
@@ -268,9 +278,12 @@ public class RentalService {
         int port=node.get("public_ssh_port")==null?sshPort:((Number)node.get("public_ssh_port")).intValue();
         if(host.isBlank()||!host.matches("[A-Za-z0-9.-]+")||port<1||port>65535||v.get("host_key_fingerprint")==null)
             return Map.of("available",false,"reason","CONNECTION_ROUTE_NOT_CONFIGURED");
+        // A retained VM keeps its identity between slots. A new rental must not
+        // inherit the previous VM's known_hosts entry at the shared ingress port.
+        String sshTarget="-o HostKeyAlias=allday-r"+id+" -p "+port+" student@"+host;
         return Map.of("available",true,"host",host,"port",port,"username","student","hostKeyFingerprint",v.get("host_key_fingerprint"),
-            "sshCommand","ssh -p "+port+" student@"+host,
-            "jupyterTunnelCommand","ssh -N -L 8888:127.0.0.1:8888 -p "+port+" student@"+host,
+            "sshCommand","ssh "+sshTarget,
+            "jupyterTunnelCommand","ssh -N -L 8888:127.0.0.1:8888 "+sshTarget,
             "jupyterUrl","http://127.0.0.1:8888");
     }
     public List<Map<String,Object>> events(long id,Actor actor) {

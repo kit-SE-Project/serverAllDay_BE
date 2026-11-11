@@ -8,7 +8,19 @@ import org.springframework.stereotype.Service;
 @Service
 public class RealRentalPolicy {
     private final Set<Long> memberIds;
-    public RealRentalPolicy(@Value("${allday.real-rental-member-ids:}") String configured) {
+    private final boolean seboard;
+
+    public RealRentalPolicy(String configured) {
+        this(configured,false);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RealRentalPolicy(@Value("${allday.real-rental-member-ids:}") String configured,SeBoardAuthentication authentication) {
+        this(configured,authentication.enabled());
+    }
+
+    private RealRentalPolicy(String configured,boolean seboard) {
+        this.seboard=seboard;
         var ids=new HashSet<Long>();
         if(!configured.isBlank()) for(String item:configured.split(",",-1)) {
             try {
@@ -21,7 +33,7 @@ public class RealRentalPolicy {
     }
     public void require(Actor actor,Map<String,Object> server) {
         actor.requireRentalEligibility();
-        if(!"DEMO".equals(server.get("inventory_source"))&&!memberIds.contains(actor.memberId()))
+        if(!"DEMO".equals(server.get("inventory_source"))&&!(seboard&&memberIds.isEmpty())&&!memberIds.contains(actor.memberId()))
             throw new ApiProblem(403,"REAL_RENTAL_NOT_APPROVED","실장비 시험에 승인된 회원만 해당 서버를 예약할 수 있습니다.");
     }
 }

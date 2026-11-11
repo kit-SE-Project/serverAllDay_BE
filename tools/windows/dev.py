@@ -266,7 +266,7 @@ def start():
     launch('backend',[TOOLS/'jdk/bin/java.exe','-jar',jar],BACKEND,env)
     await_ready('backend',lambda:request(f'http://127.0.0.1:{PORTS["backend"]}/health').get('database')=='UP')
     deadline=time.monotonic()+30
-    while sql('SELECT count(*) FROM accounts;',database=DATABASE) != '5':
+    while int(sql('SELECT count(*) FROM accounts;',database=DATABASE)) < 7:
         require(time.monotonic()<deadline,'Demo account initialization did not finish')
         time.sleep(.5)
     manager_env=dict(os.environ,PATH=env['PATH'],PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8')

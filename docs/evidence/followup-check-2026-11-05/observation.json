@@ -1,0 +1,1873 @@
+{
+  "rentalId": 1000016,
+  "startedAt": "2026-11-05T07:15:01.370672+00:00",
+  "timeline": [
+    {
+      "at": "2026-11-05T07:15:03.791403+00:00",
+      "status": "PROVISIONING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": null,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 35,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:15:17.120017+00:00",
+      "status": "PROVISIONING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": null,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 1,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 35,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:15:31.572777+00:00",
+      "status": "PROVISIONING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:15:42.951169+00:00",
+      "status": "PROVISIONING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "RUNNING",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:15:54.310030+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:16:05.727329+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:16:17.599410+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:16:28.976273+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:16:40.319204+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:16:51.749276+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:17:04.239975+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:17:15.750843+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:17:27.165847+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:17:38.537005+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:17:49.898280+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:01.325965+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 36,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "PENDING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:13.773573+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "RUNNING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:25.146084+00:00",
+      "status": "READY",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "RUNNING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:36.507369+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:47.900070+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:18:59.310077+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:19:10.623553+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:19:22.895189+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:19:35.851144+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:19:47.432589+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:19:58.956524+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:20:10.301775+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:20:21.684682+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:20:33.039661+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:20:45.818172+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:20:57.223376+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:21:09.400797+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:21:20.794856+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:21:32.229973+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:21:43.663904+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:21:55.118083+00:00",
+      "status": "ACTIVE",
+      "connectionAvailable": true,
+      "connectionReason": null,
+      "vncHeld": true,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": true,
+        "activeTaskCount": 1,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 1,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:22:06.509150+00:00",
+      "status": "RETURNING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": 1000016,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009667,
+          "type": "RETURN",
+          "status": "RUNNING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:22:18.445474+00:00",
+      "status": "RETURNING",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": null,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009667,
+          "type": "RETURN",
+          "status": "RUNNING",
+          "reasonCode": null
+        },
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    },
+    {
+      "at": "2026-11-05T07:22:29.856410+00:00",
+      "status": "RETURNED",
+      "connectionAvailable": false,
+      "connectionReason": "OUTSIDE_ACTIVE_SLOT_OR_VM_NOT_READY",
+      "vncHeld": false,
+      "helper": {
+        "ok": true,
+        "ownerRentalId": null,
+        "accessEnabled": false,
+        "activeTaskCount": 0,
+        "blockingTaskCount": 0,
+        "observationalTaskCount": 0,
+        "taskPolicy": "CONSOLE_ONLY_EXEMPT_V1",
+        "generation": 37,
+        "needsRecovery": false,
+        "pendingCleanup": []
+      },
+      "jobs": [
+        {
+          "id": 1009667,
+          "type": "RETURN",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009581,
+          "type": "START",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        },
+        {
+          "id": 1009580,
+          "type": "PREPARE",
+          "status": "SUCCEEDED",
+          "reasonCode": null
+        }
+      ]
+    }
+  ],
+  "sshChecks": [
+    {
+      "phase": "initial",
+      "rentalId": 1000016,
+      "vmid": 10001,
+      "ip": "10.10.0.102",
+      "accountKey": "student2",
+      "hostKeyVerified": true,
+      "passwordLoginVerified": true,
+      "hostnameVerified": true,
+      "passed": true,
+      "checkedAt": "2026-11-05T07:19:24.431668+00:00"
+    },
+    {
+      "phase": "after-60s",
+      "rentalId": 1000016,
+      "vmid": 10001,
+      "ip": "10.10.0.102",
+      "accountKey": "student2",
+      "hostKeyVerified": true,
+      "passwordLoginVerified": true,
+      "hostnameVerified": true,
+      "passed": true,
+      "checkedAt": "2026-11-05T07:20:34.370947+00:00"
+    }
+  ],
+  "errors": [
+    {
+      "at": "2026-11-05T07:18:36.507420+00:00",
+      "kind": "RuntimeError",
+      "message": "Actual guest VNC was not observed active and view-only"
+    },
+    {
+      "at": "2026-11-05T07:18:47.900111+00:00",
+      "kind": "RuntimeError",
+      "message": "Actual guest VNC was not observed active and view-only"
+    },
+    {
+      "at": "2026-11-05T07:18:59.310177+00:00",
+      "kind": "RuntimeError",
+      "message": "Actual guest VNC was not observed active and view-only"
+    },
+    {
+      "at": "2026-11-05T07:19:10.623587+00:00",
+      "kind": "RuntimeError",
+      "message": "Actual guest VNC was not observed active and view-only"
+    }
+  ],
+  "passed": false,
+  "lastCheckedAt": "2026-11-05T07:22:29.856410+00:00",
+  "display": {
+    "vmid": 10001,
+    "vga": "std (default)",
+    "spiceConfigured": false,
+    "at": "2026-11-05T07:15:54.304324+00:00"
+  },
+  "readyBeforeStart": true,
+  "vncConnectedBeforeStart": true,
+  "activeObservedAt": "2026-11-05T07:19:22.895189+00:00",
+  "returnVerifications": [
+    {
+      "id": 17,
+      "rentalId": 1000016,
+      "jobId": 1009667,
+      "result": "PASS",
+      "verifiedAt": "2026-11-05T07:22:19.817818Z",
+      "attempt": 0,
+      "items": [
+        {
+          "kind": "ACCESS_BLOCKED",
+          "passed": true,
+          "evidence": {
+            "checked": true
+          },
+          "checkedAt": "2026-11-05T07:22:19.817818Z"
+        },
+        {
+          "kind": "INGRESS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "allday-r1000016-s57"
+            ]
+          },
+          "checkedAt": "2026-11-05T07:22:19.817818Z"
+        },
+        {
+          "kind": "SNIPPETS_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local:snippets/allday-r1000016-meta.yaml",
+              "local:snippets/allday-r1000016-network.yaml",
+              "local:snippets/allday-r1000016-user.yaml"
+            ]
+          },
+          "checkedAt": "2026-11-05T07:22:19.817818Z"
+        },
+        {
+          "kind": "VM_ABSENT",
+          "passed": true,
+          "evidence": {
+            "vmid": 10001
+          },
+          "checkedAt": "2026-11-05T07:22:19.817818Z"
+        },
+        {
+          "kind": "VOLUMES_ABSENT",
+          "passed": true,
+          "evidence": {
+            "checkedIds": [
+              "local-lvm:vm-10001-cloudinit",
+              "local-lvm:vm-10001-disk-0"
+            ]
+          },
+          "checkedAt": "2026-11-05T07:22:19.817818Z"
+        }
+      ]
+    }
+  ],
+  "databaseAudit": {
+    "events": [
+      {
+        "at": "2026-11-05T16:14:49.625473+09:00",
+        "after": "RESERVED",
+        "reason": "RESERVATION_CREATED",
+        "source": "API",
+        "actorId": 10003
+      },
+      {
+        "at": "2026-11-05T16:15:00.510823+09:00",
+        "after": "PROVISIONING",
+        "reason": "WORKER_CLAIMED_PREPARE",
+        "source": "WORKER",
+        "actorId": null
+      },
+      {
+        "at": "2026-11-05T16:15:45.394445+09:00",
+        "after": "PROVISIONING",
+        "reason": "CREDENTIAL_APPLIED",
+        "source": "WORKER",
+        "actorId": null
+      },
+      {
+        "at": "2026-11-05T16:15:45.440096+09:00",
+        "after": "READY",
+        "reason": "VM_OBSERVED",
+        "source": "WORKER",
+        "actorId": null
+      },
+      {
+        "at": "2026-11-05T16:18:30.62453+09:00",
+        "after": "ACTIVE",
+        "reason": "VM_OBSERVED",
+        "source": "WORKER",
+        "actorId": null
+      },
+      {
+        "at": "2026-11-05T16:22:01.846396+09:00",
+        "after": "RETURNING",
+        "reason": "CONTRACT_EXPIRED",
+        "source": "WORKER",
+        "actorId": null
+      },
+      {
+        "at": "2026-11-05T16:22:22.49425+09:00",
+        "after": "RETURNED",
+        "reason": "RETURN_VERIFICATION_PASS",
+        "source": "WORKER",
+        "actorId": null
+      }
+    ],
+    "liveIps": 0,
+    "liveVmids": 0,
+    "liveCredentials": 0
+  },
+  "monitorStatus": "COMPLETED",
+  "finishedAt": "2026-11-05T07:22:29.936826+00:00",
+  "vmControlCommandsPerformed": false,
+  "consoleAtReturn": {
+    "pid": 34684,
+    "rentalId": 1000016,
+    "vmid": 10001,
+    "openedAt": "2026-11-05T07:19:06.992Z",
+    "connected": false,
+    "viewOnly": false,
+    "guestInputSent": false,
+    "samples": [
+      {
+        "at": "2026-11-05T07:19:07.582Z",
+        "connected": false,
+        "viewOnly": false,
+        "canvasCount": 0
+      },
+      {
+        "at": "2026-11-05T07:19:10.663Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:13.737Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:16.755Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:19.760Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:22.779Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:25.795Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:28.817Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:31.828Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:34.840Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:37.849Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:40.859Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:43.879Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:46.900Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:49.912Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:52.933Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:55.944Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:19:58.959Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:01.967Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:04.979Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:07.991Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:11.008Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:14.022Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:17.042Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:20.060Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:23.070Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:26.092Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:29.105Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:32.125Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:35.143Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:38.153Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:41.167Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:44.187Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:47.197Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:50.210Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:53.222Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:56.237Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:20:59.245Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:02.268Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:05.278Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:08.292Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:11.315Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:14.326Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:17.344Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:20.363Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:23.383Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:26.396Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:29.414Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:32.425Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:35.448Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:38.464Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:41.484Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:44.495Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:47.504Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:50.516Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:53.529Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:56.540Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:21:59.553Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:22:02.570Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:22:05.588Z",
+        "connected": true,
+        "viewOnly": true,
+        "canvasCount": 1
+      },
+      {
+        "at": "2026-11-05T07:22:08.601Z",
+        "connected": false,
+        "viewOnly": false,
+        "canvasCount": 0
+      }
+    ],
+    "lastCheckedAt": "2026-11-05T07:22:08.719Z",
+    "tlsVerified": true,
+    "upid": "UPID:pve01:0021B5CC:0C613633:6AEC2DEA:vncproxy:10001:root@pam:",
+    "connectedAt": "2026-11-05T07:19:10.663Z",
+    "disconnectedAt": "2026-11-05T07:22:08.601Z",
+    "closedAt": "2026-11-05T07:22:08.719Z"
+  }
+}

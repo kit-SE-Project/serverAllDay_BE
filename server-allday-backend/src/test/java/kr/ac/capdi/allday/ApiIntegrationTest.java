@@ -285,9 +285,54 @@ class ApiIntegrationTest {
             for(String table:List.of("rental","rental_slot","job","idempotency_record"))assertThat(owner.queryForObject("SELECT count(*) FROM "+table,Integer.class)).isZero();
         }finally {owner.execute("DROP TRIGGER test_storage_failure ON rental_slot");owner.execute("DROP FUNCTION reject_test_slot()");}
     }
-    @Test void sameUserDifferentContractStillNeedsSwitchPreparation() {
+    @Test void anotherMemberStillNeedsSwitchPreparation() {
         reserve();var input=new HashMap<>(reservation(server));input.put("slots",List.of(Map.of("startAt","2026-10-08T06:30:00Z","endAt","2026-10-08T07:00:00Z")));
-        assertThat(post("/api/v1/rentals",student,input,"switch").getBody().get("code")).isEqualTo("INSUFFICIENT_SWITCH_TIME");
+        assertThat(post("/api/v1/rentals",other,input,"switch").getBody().get("code")).isEqualTo("INSUFFICIENT_SWITCH_TIME");
+    }
+    @Test void oneOpenRentalIsEnforcedAcrossServersAndReleasesOnCancellation() throws Exception {
+        var later=Map.of("serverId",otherServer,"purpose","다른 서버","slots",
+            List.of(Map.of("startAt","2026-10-09T00:00:00Z","endAt","2026-10-09T06:00:00Z")));
+        try(var executor=Executors.newFixedThreadPool(2)) {
+            var gate=new CountDownLatch(1);
+            var first=executor.submit(()->{gate.await();return post("/api/v1/rentals",student,reservation(server),"first");});
+            var second=executor.submit(()->{gate.await();return post("/api/v1/rentals",student,later,"second");});
+            gate.countDown();
+            assertThat(List.of(first.get().getStatusCode().value(),second.get().getStatusCode().value())).containsExactlyInAnyOrder(201,409);
+            var denied=first.get().getStatusCode().value()==409?first.get():second.get();
+            assertThat(denied.getBody().get("code")).isEqualTo("MEMBER_RENTAL_LIMIT");
+        }
+        long id=owner.queryForObject("SELECT id FROM rental",Long.class);
+        assertThat(post("/api/v1/rental-previews",student,later,null).getBody().get("canReserve")).isEqualTo(false);
+        assertThatThrownBy(()->owner.update("""
+            INSERT INTO rental(member_id,server_id,contract_start,contract_end,purpose)
+            SELECT member_id,server_id,contract_start,contract_end,'second direct booking' FROM rental WHERE id=?
+            """,id)).rootCause().hasMessageContaining("Member already has an open rental");
+        assertThat(post("/api/v1/rentals/"+id+"/cancel",student,change(id),"cancel-to-book").getStatusCode().value()).isLessThan(300);
+        assertThat(post("/api/v1/rentals",student,later,"after-cancel").getStatusCode().value()).isEqualTo(201);
+    }
+
+    @Test void categoryCrudRequiresAdminAndHonorsVersionsAndReferences() {
+        String route="/api/v1/admin/categories";
+        var create=Map.of("name","신규 분류","description","설명");
+        assertThat(post(route,student,create,"student-create").getStatusCode().value()).isEqualTo(403);
+        var created=post(route,admin,create,"new-category-test");
+        assertThat(created.getStatusCode().value()).isEqualTo(201);
+        long id=((Number)created.getBody().get("id")).longValue();
+        String item=route+"/"+id;
+        assertThat(post(route,admin,create,"duplicate-category").getBody().get("code")).isEqualTo("CATEGORY_NAME_EXISTS");
+        var change=Map.of("name","변경 분류","description"," ","expectedVersion",0);
+        var updated=request(HttpMethod.PATCH,item,admin,change,"edit-category-test");
+        assertThat(updated.getStatusCode().value()).isEqualTo(200);
+        assertThat(updated.getBody()).containsEntry("name","변경 분류").containsEntry("version",1).containsEntry("description",null);
+        assertThat(request(HttpMethod.PATCH,item,admin,change,"edit-category-test").getBody()).isEqualTo(updated.getBody());
+        assertThat(request(HttpMethod.DELETE,item,admin,Map.of("expectedVersion",0),"stale-delete").getBody().get("code")).isEqualTo("VERSION_CONFLICT");
+        assertThat(request(HttpMethod.DELETE,item,student,Map.of("expectedVersion",1),"student-delete").getStatusCode().value()).isEqualTo(403);
+        long activeCategory=owner.queryForObject("SELECT category_id FROM server_node WHERE id=?",Long.class,server);
+        assertThat(request(HttpMethod.DELETE,route+"/"+activeCategory,admin,Map.of("expectedVersion",0),"in-use-category").getBody().get("code")).isEqualTo("CATEGORY_IN_USE");
+        assertThat(request(HttpMethod.DELETE,item,admin,Map.of("expectedVersion",1),"delete-category-test").getStatusCode().value()).isEqualTo(204);
+        assertThat(request(HttpMethod.DELETE,item,admin,Map.of("expectedVersion",1),"delete-category-test").getStatusCode().value()).isEqualTo(204);
+        assertThat(request(HttpMethod.PATCH,item,admin,change,"deleted-edit").getStatusCode().value()).isEqualTo(404);
+        assertThat(owner.queryForObject("SELECT deleted_at IS NOT NULL FROM category WHERE id=?",Boolean.class,id)).isTrue();
     }
     @Test void unknownPasswordApplicationBlocksOldPasswordDisclosure() {
         long id=reserve();resources(id);
@@ -302,7 +347,7 @@ class ApiIntegrationTest {
         reserve();var afternoon=new HashMap<>(reservation(server));afternoon.put("slots",List.of(Map.of("startAt","2026-10-08T07:00:00Z","endAt","2026-10-08T14:00:00Z")));
         assertThat(post("/api/v1/rentals",other,afternoon,"afternoon").getStatusCode().value()).isEqualTo(201);
         var nextMorning=new HashMap<>(reservation(server));nextMorning.put("slots",List.of(Map.of("startAt","2026-10-08T23:00:00Z","endAt","2026-10-09T06:00:00Z")));
-        assertThat(post("/api/v1/rentals",student,nextMorning,"next-morning").getStatusCode().value()).isEqualTo(201);
+        assertThat(post("/api/v1/rentals",admin,nextMorning,"next-morning").getStatusCode().value()).isEqualTo(201);
     }
     @Test void runtimeRoleCannotAlterSchemaOrMigrationHistory() {
         var runtime=new JdbcTemplate(new DriverManagerDataSource(System.getenv("DB_URL"),System.getenv("DB_USER"),System.getenv("DB_PASSWORD")));
@@ -483,6 +528,69 @@ class ApiIntegrationTest {
         assertThat(owner.queryForObject("SELECT count(*) FROM vmid_allocation WHERE rental_id=? AND released_at IS NULL",Integer.class,id)).isEqualTo(1);
         assertThat(owner.queryForObject("SELECT count(*) FROM ip_lease WHERE rental_id=? AND released_at IS NULL",Integer.class,id)).isEqualTo(1);
         assertThat(owner.queryForObject("SELECT state FROM vm_instance WHERE rental_id=?",String.class,id)).isEqualTo("STOPPED");
+    }
+    @Test void rentalSshAliasSurvivesRetainedSlotsWithAnotherUsersVmInBetween() {
+        configure(server,1000);
+        var input=new HashMap<String,Object>(reservation(server));
+        input.put("slots",List.of(Map.of("startAt","2026-10-08T07:00:00Z","endAt","2026-10-08T14:00:00Z"),
+            Map.of("startAt","2026-10-09T07:00:00Z","endAt","2026-10-09T14:00:00Z")));
+        var reservedA=post("/api/v1/rentals",student,input,"alias-afternoons");
+        assertThat(reservedA.getStatusCode().value()).isEqualTo(201);
+        long rentalA=((Number)reservedA.getBody().get("id")).longValue();
+        input.put("slots",List.of(Map.of("startAt","2026-10-09T00:00:00Z","endAt","2026-10-09T06:00:00Z")));
+        var reservedB=post("/api/v1/rentals",other,input,"alias-other-morning");
+        assertThat(reservedB.getStatusCode().value()).isEqualTo(201);
+        long rentalB=((Number)reservedB.getBody().get("id")).longValue();
+        var resourcesA=prepare(rentalA);
+        post("/api/internal/lifecycle/tick",worker,null,null);
+
+        time(Instant.parse("2026-10-08T07:00:00Z"));refresh(server);
+        long firstStart=owner.queryForObject("SELECT id FROM job WHERE rental_id=? AND type='START' ORDER BY next_run_at LIMIT 1",Long.class,rentalA);
+        var firstClaim=claim(firstStart);resourcesA=allocation(firstStart,firstClaim);
+        assertThat(post("/api/internal/jobs/"+firstStart+"/observation",worker,observation(firstClaim,resourcesA,"RUNNING",true,null),null).getStatusCode().value()).isEqualTo(200);
+        var first=get("/api/v1/rentals/"+rentalA+"/connection",student).getBody();
+        String aliasA="HostKeyAlias=allday-r"+rentalA;
+        assertThat(first).containsEntry("sshCommand","ssh -o "+aliasA+" -p 2201 student@192.0.2.10");
+        assertThat(first.get("jupyterTunnelCommand").toString()).contains("-o "+aliasA+" -p 2201");
+
+        time(Instant.parse("2026-10-08T14:00:00Z"));
+        long stop=job(rentalA,"STOP");var stopClaim=claim(stop);
+        assertThat(post("/api/internal/jobs/"+stop+"/observation",worker,observation(stopClaim,resourcesA,"STOPPED",false,true),null).getBody().get("status")).isEqualTo("RETAINED");
+        assertThat(get("/api/v1/rentals/"+rentalA+"/connection",student).getBody().get("available")).isEqualTo(false);
+        refresh(server);var resourcesB=prepare(rentalB);
+        assertThat(((Map)resourcesB.get("allocation")).get("vmid")).isNotEqualTo(((Map)resourcesA.get("allocation")).get("vmid"));
+        assertThat(((Map)resourcesB.get("ip")).get("address")).isNotEqualTo(((Map)resourcesA.get("ip")).get("address"));
+
+        time(Instant.parse("2026-10-09T00:00:00Z"));refresh(server);
+        long startB=job(rentalB,"START");var claimB=claim(startB);resourcesB=allocation(startB,claimB);
+        var reportB=observation(claimB,resourcesB,"RUNNING",true,null);reportB.put("hostKeyFingerprint","SHA256:other-vm");
+        assertThat(post("/api/internal/jobs/"+startB+"/observation",worker,reportB,null).getStatusCode().value()).isEqualTo(200);
+        var connectionB=get("/api/v1/rentals/"+rentalB+"/connection",other).getBody();
+        assertThat(connectionB.get("host")).isEqualTo(first.get("host"));assertThat(connectionB.get("port")).isEqualTo(first.get("port"));
+        assertThat(connectionB.get("sshCommand").toString()).contains("HostKeyAlias=allday-r"+rentalB+" ").isNotEqualTo(first.get("sshCommand"));
+        assertThat(get("/api/v1/rentals/"+rentalA+"/connection",student).getBody().get("available")).isEqualTo(false);
+
+        time(Instant.parse("2026-10-09T06:00:00Z"));post("/api/internal/lifecycle/tick",worker,null,null);
+        long returnB=job(rentalB,"RETURN");var returnClaim=claim(returnB);
+        var items=new ArrayList<Map<String,Object>>();
+        for(String kind:List.of("ACCESS_BLOCKED","VM_ABSENT","VOLUMES_ABSENT","SNIPPETS_ABSENT","INGRESS_ABSENT")) {
+            Object evidence=kind.equals("VM_ABSENT")?Map.of("vmid",((Map)resourcesB.get("allocation")).get("vmid")):
+                kind.equals("ACCESS_BLOCKED")?Map.of("checked",true):Map.of("checkedIds",List.of());
+            items.add(Map.of("kind",kind,"passed",true,"evidence",evidence));
+        }
+        var verification=Map.of("workerId","test-worker","desiredRevision",returnClaim.get("desiredRevision"),"commandId",returnClaim.get("commandId"),
+            "operationId","return-other-vm","observedAt",now().toString(),"items",items);
+        var returned=post("/api/internal/jobs/"+returnB+"/return-verification",worker,verification,null);
+        assertThat(returned.getStatusCode().value()).isEqualTo(200);assertThat(returned.getBody().get("rentalStatus")).isEqualTo("RETURNED");
+
+        time(Instant.parse("2026-10-09T07:00:00Z"));refresh(server);
+        long secondStart=job(rentalA,"START");var secondClaim=claim(secondStart);var resumed=allocation(secondStart,secondClaim);
+        assertThat(resumed.get("allocation")).isEqualTo(resourcesA.get("allocation"));assertThat(resumed.get("ip")).isEqualTo(resourcesA.get("ip"));
+        assertThat(post("/api/internal/jobs/"+secondStart+"/observation",worker,observation(secondClaim,resumed,"RUNNING",true,null),null).getBody().get("status")).isEqualTo("ACTIVE");
+        var second=get("/api/v1/rentals/"+rentalA+"/connection",student).getBody();
+        for(String field:List.of("sshCommand","jupyterTunnelCommand","hostKeyFingerprint"))assertThat(second.get(field)).isEqualTo(first.get(field));
+        assertThat(second.get("sshCommand").toString()).doesNotContain("StrictHostKeyChecking=no","UserKnownHostsFile");
+        assertThat(get("/api/v1/rentals/"+rentalB+"/connection",other).getBody().get("available")).isEqualTo(false);
     }
     @Test void unknownWorkerFailureHoldsResourcesAndPreventsGpuTheft() {
         configure(server,1000);long id=reserve(),j=job(id,"PREPARE");var c=claim(j);allocation(j,c);
@@ -840,6 +948,10 @@ class ApiIntegrationTest {
                 var deleting=pool.submit(()->{gate.await();return deleteServer(node,admin,0,"race-delete-"+node).getStatusCode().value();});
                 var booking=pool.submit(()->{gate.await();return post("/api/v1/rentals",student,reservation(node),"race-book-"+node).getStatusCode().value();});gate.countDown();
                 int d=deleting.get(),b=booking.get();assertThat((d==204&&b==404)||(d==409&&b==201)).isTrue();
+                if(b==201) {
+                    long id=owner.queryForObject("SELECT id FROM rental WHERE server_id=?",Long.class,node);
+                    assertThat(post("/api/v1/rentals/"+id+"/cancel",student,change(id),"race-cancel-"+node).getStatusCode().value()).isLessThan(300);
+                }
             }
             assertThat(owner.queryForObject("SELECT count(*) FROM server_node s JOIN rental r ON r.server_id=s.id WHERE s.id=? AND s.deleted_at IS NOT NULL AND r.status NOT IN ('RETURNED','CANCELLED')",Integer.class,node)).isZero();
         }
@@ -849,9 +961,9 @@ class ApiIntegrationTest {
         assertThat(Instant.parse(result.getBody().get("serverNow").toString())).isEqualTo(NOW);
         assertThat(Instant.parse(result.getBody().get("reservationHorizonAt").toString())).isEqualTo(NOW.atZone(ReservationCompiler.ZONE).plusMonths(2).toInstant());
         var body=new HashMap<>(reservation(server));body.put("slots",List.of(Map.of("startAt","2026-10-08T07:00:00Z","endAt","2026-10-08T08:00:00Z")));
-        assertThat(post("/api/v1/rental-previews",student,body,null).getBody().get("canReserve")).isEqualTo(true);
+        assertThat(post("/api/v1/rental-previews",other,body,null).getBody().get("canReserve")).isEqualTo(true);
         body.put("slots",List.of(Map.of("startAt","2026-10-08T06:59:59.999999999Z","endAt","2026-10-08T08:00:00Z")));
-        assertThat(post("/api/v1/rental-previews",student,body,null).getBody().get("canReserve")).isEqualTo(false);
+        assertThat(post("/api/v1/rental-previews",other,body,null).getBody().get("canReserve")).isEqualTo(false);
     }
     @Test void continuousLongRentalStaysActiveAndConnectableAtKoreanMidnight() {
         configure(server,1000);

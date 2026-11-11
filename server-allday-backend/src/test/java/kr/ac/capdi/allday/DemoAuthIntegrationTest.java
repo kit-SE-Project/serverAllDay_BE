@@ -113,6 +113,9 @@ class DemoAuthIntegrationTest {
         var input=Map.of("serverId",node(1),"purpose","발표 예약","slots",List.of(Map.of("startAt",NOW.plusSeconds(60).toString(),"endAt",NOW.plusSeconds(3600).toString())));
         assertThat(request(HttpMethod.POST,"/api/v1/rentals",access(guest),input).getStatusCode().value()).isEqualTo(403);
         assertThat(request(HttpMethod.POST,"/api/v1/rental-previews",access(guest),input).getStatusCode().value()).isEqualTo(403);
+        long active=rental("이용 중");
+        long version=db.queryForObject("SELECT version FROM rental WHERE id=?",Long.class,active);
+        assertThat(request(HttpMethod.POST,"/api/v1/rentals/"+active+"/cancel",access(student),Map.of("expectedVersion",version)).getStatusCode().value()).isLessThan(300);
         long id=((Number)request(HttpMethod.POST,"/api/v1/rentals",access(student),input).getBody().get("id")).longValue();
         assertThat(get("/api/v1/rentals/"+id,access(other)).getStatusCode().value()).isEqualTo(403);
         assertThat(get("/api/internal/jobs",access(student)).getStatusCode().value()).isEqualTo(401);
@@ -152,10 +155,10 @@ class DemoAuthIntegrationTest {
     }
     @Test void seedIsIdempotentAndDoesNotResetPasswordsOrReservations(){long before=db.queryForObject("SELECT count(*) FROM rental",Long.class);db.update("UPDATE accounts SET name='변경 보존' WHERE login_id='junseok@demo.local'");seed.run(null);assertThat(db.queryForObject("SELECT count(*) FROM rental",Long.class)).isEqualTo(before);assertThat(db.queryForObject("SELECT name FROM accounts WHERE login_id='junseok@demo.local'",String.class)).isEqualTo("변경 보존");}
     @Test void betweenSlotsRetainsSameVmAndCredentialWhileGpuIsReleased(){
-        ((MutableClock)clock).at=NOW.plusSeconds(10);drain();long id=rental("슬롯 사이 VM 보존");var t=tokens("junseok@demo.local");long vmid=db.queryForObject("SELECT vmid FROM vm_instance WHERE rental_id=?",Long.class,id);String secret=get("/api/v1/rentals/"+id+"/credential",access(t)).getBody().get("password").toString();
+        ((MutableClock)clock).at=NOW.plusSeconds(10);drain();long id=rental("슬롯 사이 VM 보존");var t=tokens("retained@demo.local");long vmid=db.queryForObject("SELECT vmid FROM vm_instance WHERE rental_id=?",Long.class,id);String secret=get("/api/v1/rentals/"+id+"/credential",access(t)).getBody().get("password").toString();
         ((MutableClock)clock).at=NOW.plusSeconds(45);drain();assertThat(get("/api/v1/rentals/"+id,access(t)).getBody().get("status")).isEqualTo("RETAINED");assertThat(db.queryForObject("SELECT state FROM gpu_lease WHERE server_id=?",String.class,node(8))).isEqualTo("FREE");
         assertThat(get("/api/v1/rentals/"+id+"/connection",access(t)).getBody().get("available")).isEqualTo(false);
-        ((MutableClock)clock).at=NOW.plusSeconds(3605);drain();t=tokens("junseok@demo.local");assertThat(db.queryForObject("SELECT vmid FROM vm_instance WHERE rental_id=?",Long.class,id)).isEqualTo(vmid);assertThat(get("/api/v1/rentals/"+id+"/credential",access(t)).getBody().get("password")).isEqualTo(secret);assertThat(get("/api/v1/rentals/"+id,access(t)).getBody().get("status")).isEqualTo("ACTIVE");
+        ((MutableClock)clock).at=NOW.plusSeconds(3605);drain();t=tokens("retained@demo.local");assertThat(db.queryForObject("SELECT vmid FROM vm_instance WHERE rental_id=?",Long.class,id)).isEqualTo(vmid);assertThat(get("/api/v1/rentals/"+id+"/credential",access(t)).getBody().get("password")).isEqualTo(secret);assertThat(get("/api/v1/rentals/"+id,access(t)).getBody().get("status")).isEqualTo("ACTIVE");
     }
     @Test void loginCorsAllowsOnlyConfiguredFrontend(){
         var headers=new HttpHeaders();headers.setOrigin("http://localhost:3000");headers.setAccessControlRequestMethod(HttpMethod.POST);headers.setAccessControlRequestHeaders(List.of("content-type"));

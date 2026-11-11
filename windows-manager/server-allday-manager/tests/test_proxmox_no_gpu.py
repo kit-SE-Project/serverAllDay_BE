@@ -63,6 +63,28 @@ class NoGpuProxmoxTests(unittest.TestCase):
         self.node['gpu_mapping']='null'
         with self.assertRaises(Problem):self.driver.node(57)
 
+    def test_inventory_observation_distinguishes_cpu_and_two_gpu_nodes(self):
+        self.driver.api.call.side_effect=None
+        self.driver.api.call.return_value={'uptime': 30}
+        cpu=self.context['server']
+        self.assertEqual('AVAILABLE',self.driver.server_status(cpu))
+        for server_id in (58,59):
+            node_name=f'pve-{server_id}'
+            mapping=f'gpu-{server_id}'
+            self.driver.nodes[str(server_id)]={'node_name':node_name,'gpu_enabled':True,'gpu_mapping':mapping}
+            server={'id':server_id,'nodeName':node_name,'inventorySource':'MANUAL','gpuEnabled':True,'gpuMappingRef':mapping}
+            self.assertEqual('AVAILABLE',self.driver.server_status(server))
+            self.driver.api.call.assert_called_with('GET',f'/nodes/{node_name}/status')
+            self.assertEqual('UNKNOWN',self.driver.server_status({**server,'gpuMappingRef':'wrong-mapping'}))
+
+    def test_gpu_start_rejects_extra_passthrough_devices_before_mutation(self):
+        self.node.update(gpu_enabled=True,gpu_mapping='gpu0')
+        self.context['server'].update(gpuEnabled=True,gpuMappingRef='gpu0')
+        self.cfg.update(hostpci0='mapping=gpu0,pcie=1',hostpci1='mapping=foreign,pcie=1')
+        with self.assertRaisesRegex(Problem,'PVE_GPU_MAPPING_MISMATCH'):
+            self.execute()
+        self.driver.task.assert_not_called()
+
     def test_legacy_gpu_mode_still_requires_matching_mapping(self):
         self.node.pop('gpu_enabled');self.node['gpu_mapping']='gpu0'
         self.assertFalse(self.driver.gpu_ready({},self.node))

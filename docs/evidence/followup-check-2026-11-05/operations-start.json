@@ -1,0 +1,48 @@
+{
+  "operations": [
+    {
+      "id": "op-8b8121f2-7104-4bbb-b796-4e8c328ca725",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-05T07:15:00.573909+00:00",
+      "updated_at": "2026-11-05T07:15:43.560731+00:00",
+      "jobId": 1009580,
+      "type": "PREPARE"
+    },
+    {
+      "id": "op-43a1293c-f920-4c99-9115-3ef2ce7bbd07",
+      "status": "SUCCEEDED",
+      "reason": null,
+      "created_at": "2026-11-05T07:18:00.565857+00:00",
+      "updated_at": "2026-11-05T07:18:29.207792+00:00",
+      "jobId": 1009581,
+      "type": "START"
+    }
+  ],
+  "effects": [
+    {
+      "operation_id": "op-43a1293c-f920-4c99-9115-3ef2ce7bbd07",
+      "step": "quiesce",
+      "upid": "UPID:pve01:0021B324:0C611D64:6AEC2DAB:qmshutdown:10001:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    },
+    {
+      "operation_id": "op-43a1293c-f920-4c99-9115-3ef2ce7bbd07",
+      "step": "start",
+      "upid": "UPID:pve01:0021B36F:0C611FA4:6AEC2DB0:qmstart:10001:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    },
+    {
+      "operation_id": "op-8b8121f2-7104-4bbb-b796-4e8c328ca725",
+      "step": "clone",
+      "upid": "UPID:pve01:0021ABB4:0C60D840:6AEC2CFA:qmclone:100:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    },
+    {
+      "operation_id": "op-8b8121f2-7104-4bbb-b796-4e8c328ca725",
+      "step": "start",
+      "upid": "UPID:pve01:0021AC84:0C60E057:6AEC2D0E:qmstart:10001:allday@pve!manager:",
+      "status": "SUCCEEDED"
+    }
+  ]
+}

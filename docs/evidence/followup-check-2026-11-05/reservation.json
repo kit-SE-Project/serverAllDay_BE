@@ -1,0 +1,14 @@
+{
+  "account": "student2",
+  "memberId": 10003,
+  "serverId": 57,
+  "purpose": "[FOLLOWUP CHECK 2026-11-05] Guest VNC and automatic lifecycle",
+  "registered": true,
+  "requestedStart": "2026-11-05T07:18:00.000Z",
+  "requestedEnd": "2026-11-05T07:22:00.000Z",
+  "consoleType": "vncproxy",
+  "viaFrontend": true,
+  "rentalId": 1000016,
+  "createdAt": "2026-11-05T07:14:49.645Z",
+  "ownerVerified": true
+}

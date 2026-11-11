@@ -1,0 +1,383 @@
+{
+  "pid": 34684,
+  "rentalId": 1000016,
+  "vmid": 10001,
+  "openedAt": "2026-11-05T07:19:06.992Z",
+  "connected": false,
+  "viewOnly": false,
+  "guestInputSent": false,
+  "samples": [
+    {
+      "at": "2026-11-05T07:19:07.582Z",
+      "connected": false,
+      "viewOnly": false,
+      "canvasCount": 0
+    },
+    {
+      "at": "2026-11-05T07:19:10.663Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:13.737Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:16.755Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:19.760Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:22.779Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:25.795Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:28.817Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:31.828Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:34.840Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:37.849Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:40.859Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:43.879Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:46.900Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:49.912Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:52.933Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:55.944Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:19:58.959Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:01.967Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:04.979Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:07.991Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:11.008Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:14.022Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:17.042Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:20.060Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:23.070Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:26.092Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:29.105Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:32.125Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:35.143Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:38.153Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:41.167Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:44.187Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:47.197Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:50.210Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:53.222Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:56.237Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:20:59.245Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:02.268Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:05.278Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:08.292Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:11.315Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:14.326Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:17.344Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:20.363Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:23.383Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:26.396Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:29.414Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:32.425Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:35.448Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:38.464Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:41.484Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:44.495Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:47.504Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:50.516Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:53.529Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:56.540Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:21:59.553Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:22:02.570Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:22:05.588Z",
+      "connected": true,
+      "viewOnly": true,
+      "canvasCount": 1
+    },
+    {
+      "at": "2026-11-05T07:22:08.601Z",
+      "connected": false,
+      "viewOnly": false,
+      "canvasCount": 0
+    }
+  ],
+  "lastCheckedAt": "2026-11-05T07:22:08.719Z",
+  "tlsVerified": true,
+  "upid": "UPID:pve01:0021B5CC:0C613633:6AEC2DEA:vncproxy:10001:root@pam:",
+  "connectedAt": "2026-11-05T07:19:10.663Z",
+  "disconnectedAt": "2026-11-05T07:22:08.601Z",
+  "closedAt": "2026-11-05T07:22:08.719Z"
+}

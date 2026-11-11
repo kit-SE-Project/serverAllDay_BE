@@ -1,0 +1,3166 @@
+{
+  "startedAt": "2026-11-05T07:12:40.115258+00:00",
+  "plannedMinutes": 30,
+  "samples": [
+    {
+      "at": "2026-11-05T07:12:40.115313+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1496883200,
+        "commitTotalBytes": 12008259584,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8911138816,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53329920,
+          "workingSetBytes": 38141952
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:12:55.144041+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1502773248,
+        "commitTotalBytes": 12006461440,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8912936960,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53329920,
+          "workingSetBytes": 38289408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:13:10.175202+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1492623360,
+        "commitTotalBytes": 12001816576,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8917581824,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53583872,
+          "workingSetBytes": 38354944
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:13:25.208160+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1520181248,
+        "commitTotalBytes": 11979468800,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8939929600,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53583872,
+          "workingSetBytes": 38375424
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:13:40.237747+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1529528320,
+        "commitTotalBytes": 11980398592,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8938999808,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53583872,
+          "workingSetBytes": 38391808
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:13:55.269700+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1524183040,
+        "commitTotalBytes": 11977027584,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8942370816,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 53583872,
+          "workingSetBytes": 38400000
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:14:10.301777+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1508564992,
+        "commitTotalBytes": 11994497024,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8924901376,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 52613120,
+          "workingSetBytes": 38252544
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:14:25.332681+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1510580224,
+        "commitTotalBytes": 11986780160,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8932618240,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 52613120,
+          "workingSetBytes": 38256640
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:14:40.367753+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1523286016,
+        "commitTotalBytes": 11978412032,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8940986368,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 52613120,
+          "workingSetBytes": 38264832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:14:55.395179+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1552846848,
+        "commitTotalBytes": 11995217920,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8924180480,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41807872
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:15:10.427089+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1520922624,
+        "commitTotalBytes": 12028289024,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8891109376,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41807872
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:15:25.458623+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1485991936,
+        "commitTotalBytes": 12055113728,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8864284672,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41807872
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:15:40.492361+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1457340416,
+        "commitTotalBytes": 12082012160,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8837386240,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41807872
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:15:55.519344+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1060458496,
+        "commitTotalBytes": 12498018304,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8421380096,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41807872
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:16:10.547175+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1176129536,
+        "commitTotalBytes": 12494225408,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8425172992,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:16:25.576036+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1210564608,
+        "commitTotalBytes": 12434952192,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8484446208,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:16:40.612033+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1085575168,
+        "commitTotalBytes": 12539015168,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8380383232,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:16:55.637553+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1107349504,
+        "commitTotalBytes": 12517150720,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8402247680,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:17:10.665850+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1207623680,
+        "commitTotalBytes": 12430315520,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8489082880,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:17:25.676767+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1211117568,
+        "commitTotalBytes": 12425789440,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8493608960,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:17:40.697152+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1200480256,
+        "commitTotalBytes": 12442910720,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8476487680,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41848832
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:17:55.737460+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1203544064,
+        "commitTotalBytes": 12432842752,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8486555648,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41865216
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:18:10.765801+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1587421184,
+        "commitTotalBytes": 12039290880,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8880107520,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55767040,
+          "workingSetBytes": 41660416
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:18:25.785579+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1573568512,
+        "commitTotalBytes": 12042657792,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8876740608,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55767040,
+          "workingSetBytes": 41660416
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:18:40.805898+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1577086976,
+        "commitTotalBytes": 12043513856,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8875884544,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55767040,
+          "workingSetBytes": 41660416
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:18:55.832969+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1577803776,
+        "commitTotalBytes": 12036878336,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8882520064,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55767040,
+          "workingSetBytes": 41660416
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:19:10.865981+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1155948544,
+        "commitTotalBytes": 12501180416,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8418217984,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55787520,
+          "workingSetBytes": 41672704
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:19:25.886097+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1183617024,
+        "commitTotalBytes": 12447207424,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8472190976,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 55787520,
+          "workingSetBytes": 41672704
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:19:40.907884+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1134977024,
+        "commitTotalBytes": 12445667328,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8473731072,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:19:55.939786+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1126719488,
+        "commitTotalBytes": 12450463744,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8468934656,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:20:10.963783+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1131216896,
+        "commitTotalBytes": 12454424576,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8464973824,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:20:25.995567+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1137348608,
+        "commitTotalBytes": 12439789568,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8479608832,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:20:41.038908+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1139601408,
+        "commitTotalBytes": 12439339008,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8480059392,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:20:56.062951+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1144221696,
+        "commitTotalBytes": 12432375808,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8487022592,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:21:11.085286+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1145200640,
+        "commitTotalBytes": 12425220096,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8494178304,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:21:26.106540+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1150443520,
+        "commitTotalBytes": 12418752512,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8500645888,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:21:41.136605+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1211240448,
+        "commitTotalBytes": 12408160256,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8511238144,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:21:56.182179+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1210155008,
+        "commitTotalBytes": 12406984704,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8512413696,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:22:11.221996+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1577152512,
+        "commitTotalBytes": 12022222848,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8897175552,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:22:26.254853+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1563230208,
+        "commitTotalBytes": 12039069696,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8880328704,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:22:41.287064+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1590226944,
+        "commitTotalBytes": 12002926592,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8916471808,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:22:56.321448+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1590472704,
+        "commitTotalBytes": 12001112064,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8918286336,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:23:11.332189+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1579081728,
+        "commitTotalBytes": 12002906112,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8916492288,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:23:26.370032+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1512984576,
+        "commitTotalBytes": 12039172096,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8880226304,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:23:41.395177+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1519783936,
+        "commitTotalBytes": 12036968448,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8882429952,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:23:56.416216+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1526898688,
+        "commitTotalBytes": 12031590400,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8887808000,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:24:11.441855+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1519034368,
+        "commitTotalBytes": 12037586944,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8881811456,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:24:26.472781+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1447755776,
+        "commitTotalBytes": 12084224000,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8835174400,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:24:41.482774+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1513836544,
+        "commitTotalBytes": 12038729728,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8880668672,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:24:56.522086+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1517404160,
+        "commitTotalBytes": 12030619648,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8888778752,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:25:11.550163+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1514033152,
+        "commitTotalBytes": 12034822144,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8884576256,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:25:26.585567+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1519026176,
+        "commitTotalBytes": 12009885696,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8909512704,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:25:41.614810+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1519161344,
+        "commitTotalBytes": 12014206976,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8905191424,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:25:56.646144+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1524150272,
+        "commitTotalBytes": 12007804928,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8911593472,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56053760,
+          "workingSetBytes": 41775104
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:26:11.674304+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1518448640,
+        "commitTotalBytes": 12011950080,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8907448320,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56573952,
+          "workingSetBytes": 41865216
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:26:26.708894+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1491431424,
+        "commitTotalBytes": 12077555712,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8841842688,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41869312
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:26:41.739105+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1566384128,
+        "commitTotalBytes": 12017102848,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8902295552,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:26:56.768539+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1574473728,
+        "commitTotalBytes": 12016955392,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8902443008,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:27:11.806775+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1560109056,
+        "commitTotalBytes": 12030472192,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8888926208,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:27:26.833035+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1569603584,
+        "commitTotalBytes": 12014145536,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8905252864,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:27:41.863295+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1574039552,
+        "commitTotalBytes": 12013780992,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8905617408,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:27:56.902141+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1575534592,
+        "commitTotalBytes": 12015144960,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8904253440,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:28:11.927779+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1570205696,
+        "commitTotalBytes": 12012724224,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8906674176,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:28:26.959350+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1571930112,
+        "commitTotalBytes": 12008894464,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8910503936,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56946688,
+          "workingSetBytes": 41873408
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:28:41.988700+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1559416832,
+        "commitTotalBytes": 12019888128,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8899510272,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:28:57.020506+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1565011968,
+        "commitTotalBytes": 12012294144,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8907104256,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:29:12.052245+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1559818240,
+        "commitTotalBytes": 12016095232,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8903303168,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:29:27.082841+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1563078656,
+        "commitTotalBytes": 12011626496,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8907771904,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:29:42.113857+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1578246144,
+        "commitTotalBytes": 12008828928,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8910569472,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:29:57.146652+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1574281216,
+        "commitTotalBytes": 12007657472,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8911740928,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:30:12.175651+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1564319744,
+        "commitTotalBytes": 12009889792,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8909508608,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:30:27.207974+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1557106688,
+        "commitTotalBytes": 12015132672,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8904265728,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:30:42.239776+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1560215552,
+        "commitTotalBytes": 12011024384,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8908374016,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:30:57.271706+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1569894400,
+        "commitTotalBytes": 12010803200,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8908595200,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:31:12.299852+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1558507520,
+        "commitTotalBytes": 12019326976,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8900071424,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:31:27.333700+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1552273408,
+        "commitTotalBytes": 12018126848,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8901271552,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:31:42.367148+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1574359040,
+        "commitTotalBytes": 12010438656,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8908959744,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:31:57.395717+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1560346624,
+        "commitTotalBytes": 12011270144,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8908128256,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:32:12.433102+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1562972160,
+        "commitTotalBytes": 12009136128,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8910262272,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:32:27.457405+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1555906560,
+        "commitTotalBytes": 12010422272,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8908976128,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:32:42.488275+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1571786752,
+        "commitTotalBytes": 12004999168,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8914399232,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:32:57.520305+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1566507008,
+        "commitTotalBytes": 12003811328,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8915587072,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:33:12.552546+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1561411584,
+        "commitTotalBytes": 12013133824,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8906264576,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:33:27.582572+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1507360768,
+        "commitTotalBytes": 12060049408,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8859348992,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:33:42.613812+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1503367168,
+        "commitTotalBytes": 12064411648,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8854986752,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:33:57.646029+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1494286336,
+        "commitTotalBytes": 12071800832,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8847597568,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:34:12.677415+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1522835456,
+        "commitTotalBytes": 12040343552,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8879054848,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:34:27.714688+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1506402304,
+        "commitTotalBytes": 12055998464,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8863399936,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:34:42.738591+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1509273600,
+        "commitTotalBytes": 12056293376,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8863105024,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:34:57.771328+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1520979968,
+        "commitTotalBytes": 12034162688,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8885235712,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:35:12.802701+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1521766400,
+        "commitTotalBytes": 12035362816,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8884035584,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:35:27.832013+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1523916800,
+        "commitTotalBytes": 12035502080,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8883896320,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:35:42.863271+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1529376768,
+        "commitTotalBytes": 12036968448,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8882429952,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:35:57.903186+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1530978304,
+        "commitTotalBytes": 12030152704,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8889245696,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:36:12.927594+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1537163264,
+        "commitTotalBytes": 12029034496,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8890363904,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:36:27.956553+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1531883520,
+        "commitTotalBytes": 12026437632,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8892960768,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:36:42.989657+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1538854912,
+        "commitTotalBytes": 12024492032,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8894906368,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:36:58.021540+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1536147456,
+        "commitTotalBytes": 12023377920,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8896020480,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:37:13.052284+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1505701888,
+        "commitTotalBytes": 12049231872,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8870166528,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:37:28.084598+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1509498880,
+        "commitTotalBytes": 12048347136,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8871051264,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:37:43.102191+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1506234368,
+        "commitTotalBytes": 12056485888,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8862912512,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:37:58.137792+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1500979200,
+        "commitTotalBytes": 12052803584,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8866594816,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:38:13.161935+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1503203328,
+        "commitTotalBytes": 12053204992,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8866193408,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:38:28.190381+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1504854016,
+        "commitTotalBytes": 12049907712,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8869490688,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:38:43.224706+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1520898048,
+        "commitTotalBytes": 12047400960,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8871997440,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:38:58.255250+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1517002752,
+        "commitTotalBytes": 12046348288,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8873050112,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:39:13.286764+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1538314240,
+        "commitTotalBytes": 12020772864,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8898625536,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:39:28.320607+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1426845696,
+        "commitTotalBytes": 12122984448,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8796413952,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:39:43.330442+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1476145152,
+        "commitTotalBytes": 12046245888,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8873152512,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:39:58.365887+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1475678208,
+        "commitTotalBytes": 12037599232,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8881799168,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:40:13.395979+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1472303104,
+        "commitTotalBytes": 12046241792,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8873156608,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:40:28.434841+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1468616704,
+        "commitTotalBytes": 12045287424,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8874110976,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:40:43.458380+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1479700480,
+        "commitTotalBytes": 12038950912,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8880447488,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:40:58.493626+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1479053312,
+        "commitTotalBytes": 12037398528,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8881999872,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:41:13.521198+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1476460544,
+        "commitTotalBytes": 12037160960,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8882237440,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:41:28.556253+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1512091648,
+        "commitTotalBytes": 12041166848,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8878231552,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:41:43.583125+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1562234880,
+        "commitTotalBytes": 12030324736,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8889073664,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 56954880,
+          "workingSetBytes": 41881600
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:41:58.615113+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1565908992,
+        "commitTotalBytes": 12029607936,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8889790464,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 57176064,
+          "workingSetBytes": 41963520
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:42:13.647442+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1558118400,
+        "commitTotalBytes": 12029046784,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8890351616,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 57176064,
+          "workingSetBytes": 41963520
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:42:28.681647+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1565855744,
+        "commitTotalBytes": 12018966528,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8900431872,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 57176064,
+          "workingSetBytes": 41963520
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    },
+    {
+      "at": "2026-11-05T07:42:40.115651+00:00",
+      "process": {
+        "pid": 7288,
+        "created": 134383306630033586,
+        "mode": "STATIC",
+        "buildRoot": "C:\\Users\\user\\Documents\\GitHub\\serverAllDay_BE\\.local\\windows-main\\frontend-builds\\6f6e9c7646316463-62ad1182",
+        "sourceHash": "6f6e9c76463164635fd700c4644c727fee6f556fd295d84ea274eea8a45a2833"
+      },
+      "memory": {
+        "ok": true,
+        "physicalTotalBytes": 8443539456,
+        "physicalAvailableBytes": 1558044672,
+        "commitTotalBytes": 12017111040,
+        "commitLimitBytes": 20919398400,
+        "commitAvailableBytes": 8902287360,
+        "frontend": {
+          "pid": 7288,
+          "privateBytes": 57176064,
+          "workingSetBytes": 41963520
+        }
+      },
+      "issues": [],
+      "http": 200,
+      "mode": "static"
+    }
+  ],
+  "errors": [],
+  "lastCheckedAt": "2026-11-05T07:42:40.115651+00:00",
+  "finishedAt": "2026-11-05T07:42:40.139292+00:00",
+  "summary": {
+    "processIdentities": 1,
+    "samples": 121,
+    "minPrivateBytes": 52613120,
+    "maxPrivateBytes": 57176064,
+    "firstPrivateBytes": 53329920,
+    "lastPrivateBytes": 57176064,
+    "allHttp200": true,
+    "warningSamples": 0,
+    "readErrors": 0
+  }
+}

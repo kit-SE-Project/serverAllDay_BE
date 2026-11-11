@@ -30,18 +30,18 @@ class ZeroSwitchIntegrationTest {
         owner.execute("TRUNCATE category,external_subject_binding RESTART IDENTITY CASCADE");seed.run(null);
         server=owner.queryForObject("SELECT id FROM server_node WHERE node_name='demo-node-1'",Long.class);
     }
-    ResponseEntity<Map> reserve(Instant start,Instant end){
-        var headers=new HttpHeaders();headers.setBearerAuth(System.getenv("DEV_STUDENT_ONE_TOKEN"));headers.setContentType(MediaType.APPLICATION_JSON);headers.set("Idempotency-Key",UUID.randomUUID().toString());
+    ResponseEntity<Map> reserve(String tokenName,Instant start,Instant end){
+        var headers=new HttpHeaders();headers.setBearerAuth(System.getenv(tokenName));headers.setContentType(MediaType.APPLICATION_JSON);headers.set("Idempotency-Key",UUID.randomUUID().toString());
         return http.exchange("/api/v1/rentals",HttpMethod.POST,new HttpEntity<>(Map.of("serverId",server,"purpose","전환 0초 시험","slots",List.of(Map.of("startAt",start,"endAt",end))),headers),Map.class);
     }
     @Test void adjacentBookingsAllowedButOverlapStillRejected(){
-        assertThat(reserve(NOW.plusSeconds(600),NOW.plusSeconds(1200)).getStatusCode().value()).isEqualTo(201);
-        assertThat(reserve(NOW.plusSeconds(1200),NOW.plusSeconds(1800)).getStatusCode().value()).isEqualTo(201);
-        var overlap=reserve(NOW.plusSeconds(1100),NOW.plusSeconds(1300));
+        assertThat(reserve("DEV_STUDENT_ONE_TOKEN",NOW.plusSeconds(600),NOW.plusSeconds(1200)).getStatusCode().value()).isEqualTo(201);
+        assertThat(reserve("DEV_STUDENT_TWO_TOKEN",NOW.plusSeconds(1200),NOW.plusSeconds(1800)).getStatusCode().value()).isEqualTo(201);
+        var overlap=reserve("DEV_ADMIN_TOKEN",NOW.plusSeconds(1100),NOW.plusSeconds(1300));
         assertThat(overlap.getStatusCode().value()).isEqualTo(409);assertThat(overlap.getBody().get("code")).isEqualTo("SLOT_CONFLICT");
     }
     @Test void preparationStillRunsAheadWithZeroSwitchGap(){
-        var result=reserve(NOW.plusSeconds(600),NOW.plusSeconds(1200));assertThat(result.getStatusCode().value()).isEqualTo(201);
+        var result=reserve("DEV_STUDENT_ONE_TOKEN",NOW.plusSeconds(600),NOW.plusSeconds(1200));assertThat(result.getStatusCode().value()).isEqualTo(201);
         long id=((Number)result.getBody().get("id")).longValue();
         assertThat(owner.queryForObject("SELECT next_run_at FROM job WHERE rental_id=? AND type='PREPARE'",java.sql.Timestamp.class,id).toInstant()).isEqualTo(NOW.plusSeconds(420));
     }

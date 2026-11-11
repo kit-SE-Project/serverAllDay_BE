@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-11-06T09:20:19.038685+00:00",
+  "backendIntegrationTests": {
+    "tests": 87,
+    "failures": 0,
+    "errors": 0,
+    "database": "capdi_test",
+    "interleavedAfternoonMorningAfternoonPassed": true,
+    "retainedVmIdAndIpPreserved": true,
+    "rentalAliasStableAcrossSlots": true,
+    "differentRentalsUseDifferentAliases": true,
+    "outsideSlotConnectionHidden": true
+  },
+  "frontendTests": {
+    "tests": 118,
+    "failures": 0
+  },
+  "windowsOpenSsh": {
+    "isolatedLocalSshServers": true,
+    "results": [
+      {
+        "alias": "allday-r101",
+        "expected": "VM-A",
+        "passed": true,
+        "exitCode": 0
+      },
+      {
+        "alias": "allday-r102",
+        "expected": "VM-B",
+        "passed": true,
+        "exitCode": 0
+      },
+      {
+        "alias": "allday-r101",
+        "expected": "VM-A",
+        "passed": true,
+        "exitCode": 0
+      },
+      {
+        "alias": "allday-r101",
+        "expected": "reject changed key within same rental",
+        "passed": true,
+        "exitCode": 255
+      }
+    ],
+    "staleSharedEndpointRecordPreserved": true,
+    "changedKeyWithinSameRentalRejected": true
+  },
+  "deployment": {
+    "backendDatabase": "UP",
+    "managerBackend": "CONNECTED",
+    "frontendHttp": 200,
+    "frontendBuildCurrent": true,
+    "packagedBackendContainsAlias": true,
+    "backendJarSha256": "e7b6bf6e66664bfd1275781607203874f3a6986d7257ed8aef5f746cb498dc1e"
+  },
+  "operationalVmCreationOrDeletionPerformed": false,
+  "hostKeyVerificationDisabledInGeneratedCommands": false,
+  "databaseSchemaChanged": false
+}

@@ -66,7 +66,15 @@ class ProxmoxDriver:
     def gpu_ready(self,cfg,node):
         devices=self.pci_devices(cfg)
         if not node.get('gpu_enabled',True):return not devices
-        return 'mapping='+node['gpu_mapping'] in str(cfg.get('hostpci0','')).split(',')
+        return devices == ['hostpci0'] and 'mapping='+node['gpu_mapping'] in str(cfg['hostpci0']).split(',')
+
+    def validate_pci_config(self,cfg,node):
+        if not self.pci_devices(cfg) or self.gpu_ready(cfg,node):
+            return
+        if not node.get('gpu_enabled',True):
+            raise Problem('PVE_GPU_DISABLED_BUT_ATTACHED')
+        raise Problem('PVE_GPU_MAPPING_MISMATCH')
+
     def config_vm(self,node,vmid):
         # Proxmox often uses 500 for an absent config; prove absence through inventory.
         listing=self.api.call('GET',f'/nodes/{node}/qemu')
@@ -140,7 +148,7 @@ class ProxmoxDriver:
             if not template or not template['approvedAt'] or template['deprecatedAt']:raise Problem('APPROVED_TEMPLATE_REQUIRED')
             template_cfg=self.config_vm(name,template['templateVmid'])
             if not template_cfg or template_cfg.get('template')!=1:raise Problem('PVE_TEMPLATE_UNCONFIRMED')
-            if not node.get('gpu_enabled',True) and self.pci_devices(template_cfg):raise Problem('PVE_GPU_DISABLED_BUT_ATTACHED')
+            self.validate_pci_config(template_cfg,node)
             upid=self.task(operation,'clone',name,'POST',f'/nodes/{name}/qemu/{template["templateVmid"]}/clone',self.clone_parameters(p,node),guard)
             cfg=self.owned(p,node)
         if cfg is None:raise Problem('PVE_VM_ABSENT')
@@ -156,8 +164,8 @@ class ProxmoxDriver:
             guard();network=ipaddress.ip_network(context['server']['vmSubnet']);ip=ipaddress.ip_address(p['ip']);gateway=ipaddress.ip_address(node['gateway'])
             if ip not in network or gateway not in network:raise Problem('VM_NETWORK_MISMATCH')
             settings={'ipconfig0':f'ip={ip}/{network.prefixlen},gw={gateway}','ciuser':'student','agent':'enabled=1'}
+            self.validate_pci_config(cfg,node)
             if node.get('gpu_enabled',True):settings['hostpci0']='mapping='+node['gpu_mapping']+',pcie=1'
-            elif self.pci_devices(cfg):raise Problem('PVE_GPU_DISABLED_BUT_ATTACHED')
             if node.get('vm_bridge'):
                 if not cfg.get('net0'):raise Problem('VM_NETWORK_INTERFACE_REQUIRED')
                 settings['net0']=','.join([part for part in cfg['net0'].split(',') if not part.startswith('bridge=')]+['bridge='+node['vm_bridge']])
@@ -181,8 +189,12 @@ class ProxmoxDriver:
         result['manifest']=self.manifest(cfg,p);result['observation']={'vmid':vmid,'ip':p['ip'],'vmState':'RUNNING' if ready else 'UNKNOWN','healthPassed':ready,'accessEnabled':access,'hostKeyFingerprint':key,'gpuDetached':None}
         return result
     def server_status(self,server):
-        try:status=self.api.call('GET',f'/nodes/{self.node(server["id"])["node_name"]}/status');return 'AVAILABLE' if status else 'UNKNOWN'
-        except Problem:return 'UNKNOWN'
+        try:
+            self.check_source({'server':server})
+            status=self.api.call('GET',f'/nodes/{server["nodeName"]}/status')
+            return 'AVAILABLE' if status else 'UNKNOWN'
+        except Problem:
+            return 'UNKNOWN'
     def block_access(self,p):
         result=self.gateway.call('close',p,self.node(p['serverId']))
         if result.get('accessBlocked') is not True:raise Problem('ACCESS_BLOCK_UNCONFIRMED')

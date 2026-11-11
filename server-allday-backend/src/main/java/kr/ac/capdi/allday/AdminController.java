@@ -9,6 +9,33 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
     private final AdminService service;private final IdempotencyService idem;
     public AdminController(AdminService service,IdempotencyService idem) {this.service=service;this.idem=idem;}
+    @GetMapping("/categories")
+    public Object categories(HttpServletRequest request) {
+        return service.categories(Actor.from(request));
+    }
+
+    @PatchMapping("/categories/{id}")
+    public ResponseEntity<?> editCategory(@PathVariable long id,@Valid @RequestBody Requests.CategoryEdit input,
+            @RequestHeader("Idempotency-Key") String key,HttpServletRequest request) {
+        Actor actor=Actor.from(request);
+        actor.requireAdmin();
+        var result=idem.run(actor,"PATCH /api/v1/admin/categories/"+id,key,input,
+            ()->new IdempotencyService.Result(200,service.editCategory(actor,id,input)));
+        return ResponseEntity.status(result.status()).body(result.body());
+    }
+
+    @DeleteMapping("/categories/{id}")
+    public ResponseEntity<?> deleteCategory(@PathVariable long id,@Valid @RequestBody Requests.CategoryDelete input,
+            @RequestHeader("Idempotency-Key") String key,HttpServletRequest request) {
+        Actor actor=Actor.from(request);
+        actor.requireAdmin();
+        var result=idem.run(actor,"DELETE /api/v1/admin/categories/"+id,key,input,()->{
+            service.deleteCategory(actor,id,input);
+            return new IdempotencyService.Result(204,null);
+        });
+        return ResponseEntity.status(result.status()).build();
+    }
+
     @PostMapping("/categories") public ResponseEntity<?> category(@Valid @RequestBody Requests.CategoryInput input,@RequestHeader("Idempotency-Key") String key,HttpServletRequest r) {
         Actor actor=Actor.from(r);actor.requireAdmin();var result=idem.run(actor,"POST /api/v1/admin/categories",key,input,()->new IdempotencyService.Result(201,service.category(actor,input)));return ResponseEntity.status(result.status()).body(result.body());
     }
