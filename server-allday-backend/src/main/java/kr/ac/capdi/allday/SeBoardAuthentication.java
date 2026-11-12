@@ -2,6 +2,9 @@ package kr.ac.capdi.allday;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import com.github.benmanes.caffeine.cache.Ticker;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -18,6 +21,7 @@ import java.util.Base64;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -27,6 +31,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 @Service
 public class SeBoardAuthentication {
     static final Duration FLOW_TTL = Duration.ofMinutes(5);
+    private static final Duration MAX_SESSION_LIFETIME = Duration.ofHours(8);
+    private static final Duration IDENTITY_CACHE_TTL = Duration.ofSeconds(30);
     private static final String ISSUER = "seboard";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final URI backend;
@@ -37,6 +43,7 @@ public class SeBoardAuthentication {
     private final ObjectMapper json;
     private final JdbcTemplate db;
     private final Clock clock;
+    private final Cache<String, Identity> identities;
     private final HttpClient http = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(2)).followRedirects(HttpClient.Redirect.NEVER).build();
 
@@ -45,7 +52,7 @@ public class SeBoardAuthentication {
             @Value("${allday.seboard-sso.public-origin:}") String publicUrl,
             @Value("${allday.seboard-sso.client-secret:}") String secret,
             @Value("${allday.seboard-rental-authority:ROLE_KUMOH}") String rentalAuthority,
-            ObjectMapper json, JdbcTemplate db, Clock clock) {
+            ObjectMapper json, JdbcTemplate db, Clock clock, ObjectProvider<Ticker> cacheTicker) {
         if (backendUrl.isBlank() && portalUrl.isBlank() && publicUrl.isBlank() && secret.isEmpty()) {
             backend = portal = publicOrigin = null;
         } else {
@@ -62,6 +69,8 @@ public class SeBoardAuthentication {
         this.json = json;
         this.db = db;
         this.clock = clock;
+        identities = Caffeine.newBuilder().maximumSize(10_000).expireAfterWrite(IDENTITY_CACHE_TTL)
+            .ticker(cacheTicker.getIfAvailable(Ticker::systemTicker)).build();
     }
 
     record Login(URI location, String browserNonce) {}
@@ -120,9 +129,10 @@ public class SeBoardAuthentication {
 
         Instant now = clock.instant();
         Instant expires = Instant.ofEpochMilli(exp.asLong());
+        Instant sessionLimit = now.plus(MAX_SESSION_LIFETIME);
+        if (expires.isAfter(sessionLimit)) expires = sessionLimit;
         Duration lifetime = Duration.between(now, expires);
         if (lifetime.toSeconds() < 1) throw unauthorized();
-        if (lifetime.compareTo(Duration.ofMinutes(30)) > 0) throw unavailable();
         bind(identity.actor().memberId(), identity.actor().rentalEligible());
         String session = random();
         db.update("DELETE FROM allday_sso_session WHERE expires_at<=?", Rows.ts(now));
@@ -140,7 +150,8 @@ public class SeBoardAuthentication {
         if (sessions.isEmpty()) throw unauthorized();
         var session = sessions.getFirst();
         try {
-            var identity = readIdentity(call("identity", Map.of("grant", session.get("board_grant"))));
+            var identity = identities.get(tokenHash, key ->
+                readIdentity(call("identity", Map.of("grant", session.get("board_grant")))));
             if (identity.actor().memberId() != Rows.number(session, "member_id")) throw unauthorized();
             return identity;
         } catch (ApiProblem e) {
@@ -150,7 +161,10 @@ public class SeBoardAuthentication {
     }
 
     void close(String token) {
-        if (valid(token)) db.update("DELETE FROM allday_sso_session WHERE token_hash=?", hash(token));
+        if (!valid(token)) return;
+        String tokenHash = hash(token);
+        db.update("DELETE FROM allday_sso_session WHERE token_hash=?", tokenHash);
+        identities.invalidate(tokenHash);
     }
 
     void requireEnabled() {

@@ -1,6 +1,19 @@
 # Server AllDay 프론트 API
 
-`AllDay 세션 쿠키`를 사용합니다. 로그인은 같은 오리진의 `GET /api/v1/sso/start`에서 시작합니다. 로그인 상태는 `GET /api/v1/me`에서 확인합니다. 상태를 변경하는 요청에는 브라우저가 대여 사이트의 `Origin` 헤더를 보냅니다. 카테고리 관리 API에는 SEBoard DB의 `ROLE_ADMIN`이 필요합니다.
+대여 웹과 API는 같은 오리진을 사용합니다. 브라우저 API 호출에는 `credentials: 'same-origin'`으로 AllDay 세션 쿠키를 보냅니다. 상태를 변경하는 요청에는 브라우저가 대여 사이트의 `Origin` 헤더를 보냅니다.
+
+| 로그인 동작 | API | 응답과 처리 |
+| --- | --- | --- |
+| 로그인 시작 | `GET /api/v1/sso/start` | 브라우저를 이동해 SEBoard 인증을 시작합니다. |
+| 세션 확인 | `GET /api/v1/me` | `memberId`, `role`, `authorities`, `rentalEligible`을 반환합니다. |
+| 닉네임 | `GET /api/v1/sso/profile` | `memberId`, `nickname`을 반환합니다. |
+| 로그아웃 | `POST /api/v1/sso/logout` | `204`를 받으면 대여 로그인 화면으로 이동합니다. |
+
+대여 세션은 최대 8시간이며, 권한은 최대 30초 지연돼 반영될 수 있습니다. 처음 진입했을 때 `401`이면 로그인 버튼을 표시하고, 이용 중 `401`이면 통합 로그인을 다시 시작합니다. `503`은 인증 서비스 오류로 표시합니다.
+
+## 카테고리
+
+카테고리 관리 API에는 SEBoard DB의 `ROLE_ADMIN`이 필요합니다.
 
 | 요청 | 본문 | 성공 |
 | --- | --- | --- |

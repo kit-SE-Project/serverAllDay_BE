@@ -1,6 +1,7 @@
 package kr.ac.capdi.allday;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.benmanes.caffeine.cache.Ticker;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -11,11 +12,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,7 +26,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -37,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
     "allday.seboard-sso.public-origin=http://127.0.0.1:35671", "allday.cors-origin=http://127.0.0.1:35671",
     "allday.seboard-sso.client-secret=private-test-sso-secret-not-for-deployment"
 })
+@Import(SeBoardAuthenticationIntegrationTest.CacheTime.class)
 @EnabledIfEnvironmentVariable(named = "DB_URL", matches = ".*[/]capdi_test")
 class SeBoardAuthenticationIntegrationTest {
     private static final String SECRET = "private-test-sso-secret-not-for-deployment";
@@ -49,7 +56,14 @@ class SeBoardAuthenticationIntegrationTest {
     private static final AtomicReference<String> ROLE = new AtomicReference<>();
     private static final AtomicInteger IDENTITY_STATUS = new AtomicInteger();
     private static final AtomicInteger EXCHANGES = new AtomicInteger();
+    private static final AtomicInteger IDENTITY_CALLS = new AtomicInteger();
+    private static final AtomicLong TICKS = new AtomicLong();
     private static final HttpServer BOARD = board();
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class CacheTime {
+        @Bean Ticker ticker() { return TICKS::get; }
+    }
 
     @Autowired JdbcTemplate db;
     @LocalServerPort int port;
@@ -70,12 +84,14 @@ class SeBoardAuthenticationIntegrationTest {
         IDENTITY_STATUS.set(200);
         ROLE.set("ROLE_ADMIN");
         EXCHANGES.set(0);
+        IDENTITY_CALLS.set(0);
+        expireCache();
         db.update("DELETE FROM allday_sso_login");
         db.update("DELETE FROM allday_sso_session");
     }
 
     @Test
-    void exchangeCreatesOnlyRentalCookieAndReadsRolesOnEveryRequest() throws Exception {
+    void exchangeCreatesEightHourSessionAndReusesIdentityForThirtySeconds() throws Exception {
         var flow = start();
         var unbound = request("GET", callback(flow.state()), null, null);
         assertThat(location(unbound)).isEqualTo(PUBLIC + "/?sso=expired");
@@ -87,6 +103,8 @@ class SeBoardAuthenticationIntegrationTest {
         assertThat(response.headers().firstValue("Referrer-Policy")).contains("no-referrer");
         var cookie = session(response);
         assertThat(cookie).doesNotContain(GRANT).doesNotContain(CODE);
+        long remaining = db.queryForObject("SELECT extract(epoch FROM expires_at-now())::bigint FROM allday_sso_session", Long.class);
+        assertThat(remaining).isBetween(28790L, 28800L);
         assertThat(EXCHANGES.get()).isOne();
         assertThat(location(request("GET", callback(flow.state()), flow.cookie(), null))).endsWith("sso=expired");
         assertThat(EXCHANGES.get()).isOne();
@@ -100,7 +118,15 @@ class SeBoardAuthenticationIntegrationTest {
         assertThat(db.queryForObject("SELECT issuer FROM external_subject_binding WHERE member_id=?", String.class, ACCOUNT))
             .isEqualTo("seboard");
 
+        assertThat(IDENTITY_CALLS.get()).isOne();
         ROLE.set("ROLE_USER");
+        IDENTITY_STATUS.set(503);
+        TICKS.addAndGet(Duration.ofSeconds(29).toNanos());
+        assertThat(request("GET", "/api/v1/admin/categories", cookie, null).statusCode()).isEqualTo(200);
+        assertThat(IDENTITY_CALLS.get()).isOne();
+        TICKS.addAndGet(Duration.ofSeconds(1).toNanos());
+        assertThat(request("GET", "/api/v1/me", cookie, null).statusCode()).isEqualTo(503);
+        IDENTITY_STATUS.set(200);
         assertThat(request("GET", "/api/v1/admin/categories", cookie, null).statusCode()).isEqualTo(403);
         assertThat(JSON.readTree(request("GET", "/api/v1/me", cookie, null).body()).path("rentalEligible").asBoolean()).isFalse();
         assertThat(request("GET", "/api/internal/inventory", cookie, null).statusCode()).isEqualTo(401);
@@ -109,9 +135,8 @@ class SeBoardAuthenticationIntegrationTest {
             .header("Authorization", "Bearer unused.board.token").GET().build();
         assertThat(browser.send(direct, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(401);
 
-        IDENTITY_STATUS.set(503);
-        assertThat(request("GET", "/api/v1/me", cookie, null).statusCode()).isEqualTo(503);
         IDENTITY_STATUS.set(401);
+        expireCache();
         assertThat(request("GET", "/api/v1/me", cookie, null).statusCode()).isEqualTo(401);
         IDENTITY_STATUS.set(200);
         assertThat(request("GET", "/api/v1/me", cookie, null).statusCode()).isEqualTo(401);
@@ -143,6 +168,10 @@ class SeBoardAuthenticationIntegrationTest {
         assertThat(List.of(location(first.get()), location(second.get())))
             .containsExactlyInAnyOrder(PUBLIC + "/", PUBLIC + "/?sso=expired");
         assertThat(EXCHANGES.get()).isOne();
+    }
+
+    private static void expireCache() {
+        TICKS.addAndGet(Duration.ofSeconds(30).toNanos());
     }
 
     private Flow start() throws Exception {
@@ -205,10 +234,11 @@ class SeBoardAuthenticationIntegrationTest {
                                     && flow.challenge().equals(challenge)) {
                                 EXCHANGES.incrementAndGet();
                                 status = 200;
-                                result = Map.of("grant", GRANT, "expiresAt", Instant.now().plusSeconds(600).toEpochMilli(),
+                                result = Map.of("grant", GRANT, "expiresAt", Instant.now().plus(Duration.ofHours(8)).toEpochMilli(),
                                     "accountId", ACCOUNT, "nickname", "시험 회원", "authorities", List.of(ROLE.get()));
                             }
                         } else if (GRANT.equals(body.path("grant").asText())) {
+                            IDENTITY_CALLS.incrementAndGet();
                             status = IDENTITY_STATUS.get();
                             result = Map.of("accountId", ACCOUNT, "nickname", "시험 회원", "authorities", List.of(ROLE.get()));
                         }

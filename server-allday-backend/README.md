@@ -115,4 +115,4 @@ Docker 환경의 API는 `http://127.0.0.1:18081`, DB 호스트 포트는 15433�
 
 ## 운영 SEBoard 통합 로그인
 
-[SEBoard와 AllDay의 SSO 환경 변수와 라우팅](https://github.com/kit-SE-Project/SEBoard_BE/blob/codex/server-allday-integration/server-allday/README.md#seboard-통합-로그인)
+[SEBoard와 AllDay의 SSO 환경 변수와 라우팅](docs/SEBOARD_SSO.md)
