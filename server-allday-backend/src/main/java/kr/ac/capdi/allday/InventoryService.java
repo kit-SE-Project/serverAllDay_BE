@@ -64,5 +64,5 @@ public class InventoryService {
     public Object inventory(Actor actor) {
         actor.requireAdmin();return db.queryForList("SELECT id,category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,status,observed_status,observed_at,inventory_source,version,host(vm_subnet::inet) AS subnet_address,masklen(vm_subnet) AS subnet_prefix,host(ip_pool_start) AS ip_pool_start,host(ip_pool_end) AS ip_pool_end,vmid_start,vmid_end,gpu_enabled,gpu_mapping_ref,active_template_version_id,public_ssh_host,public_ssh_port,status_reason,changed_by,changed_at FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();
     }
-    public Object workerInventory(){return db.queryForList("SELECT id,node_name,inventory_source,status,observed_status,gpu_enabled,gpu_mapping_ref,active_template_version_id FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();}
+    public Object workerInventory(){return db.queryForList("SELECT id,node_name,inventory_source,status,observed_status,gpu_enabled,gpu_mapping_ref,active_template_version_id,public_ssh_port FROM server_node WHERE deleted_at IS NULL"+(mode.enabled?" AND inventory_source<>'DEMO'":"")+" ORDER BY id").stream().map(Rows::api).toList();}
 }
