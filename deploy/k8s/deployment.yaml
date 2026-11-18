@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seboard-allday
+  namespace: seboard
+spec:
+  # 스케줄러가 Pod마다 돌기 때문에 1개로 고정한다.
+  replicas: 1
+  # 새 버전과 옛 버전이 동시에 스케줄러를 돌리지 않도록 옛 Pod를 먼저 내린다.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: seboard-allday
+  template:
+    metadata:
+      labels:
+        app: seboard-allday
+    spec:
+      imagePullSecrets:
+        - name: allday-ghcr
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        # 이름은 cd.yml의 kubectl set image와 같아야 한다.
+        - name: seboard-allday
+          # TODO: 첫 빌드(main push)로 만들어진 태그로 바꾼다. 이후에는 cd.yml이 바꾼다.
+          image: ghcr.io/kit-se-project/serverallday_be:FIRST_BUILD_TAG
+          ports:
+            - containerPort: 18080
+          envFrom:
+            - configMapRef:
+                name: seboard-allday-config
+            - secretRef:
+                name: seboard-allday-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+          # /health는 DB까지 확인하므로 트래픽 판단(readiness)에만 쓰고,
+          # liveness는 포트만 봐서 DB가 잠깐 끊겨도 재시작되지 않게 한다.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 18080
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 18080
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          # TODO: 박사님께 받은 값으로 확정한다. 아래는 제안값이다.
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: seboard-allday
+  namespace: seboard
+spec:
+  selector:
+    app: seboard-allday
+  ports:
+    - port: 18080
+      targetPort: 18080
