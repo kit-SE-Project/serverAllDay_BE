@@ -1,0 +1,115 @@
+# 로컬 SSO 통합 시험 환경 (운영 seboard.site 구조를 127.0.0.1:3100 한 주소로 재현)
+#   ingress(3100) ─ /v1/*      → seboard-backend (경로 /v1 떼고)
+#                 ├ /api/*     → allday-backend  (경로 그대로)
+#                 └ 나머지     → web (SE-FE 통합 웹: 게시판 + /allday/)
+#   postgres 하나에 seboard DB와 allday DB를 같이 둔다(운영과 같은 구조).
+#
+# 아래 비밀번호·키 기본값은 이 로컬 시험 전용이다. 운영이나 공유 서버에 절대 쓰지 않는다.
+# 바꾸려면 같은 이름의 환경변수를 지정한 뒤 실행한다.
+name: allday-local-e2e
+
+x-sso-secret: &sso-secret ${E2E_SSO_CLIENT_SECRET:-local-e2e-sso-client-secret-not-for-production}
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: ${E2E_POSTGRES_PASSWORD:-local-e2e-postgres}
+      SE_DB_PASSWORD: ${E2E_SE_DB_PASSWORD:-local-e2e-se-db}
+      ALLDAY_OWNER_PASSWORD: ${E2E_ALLDAY_OWNER_PASSWORD:-local-e2e-allday-owner}
+      ALLDAY_APP_PASSWORD: ${E2E_ALLDAY_APP_PASSWORD:-local-e2e-allday-app}
+    volumes:
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-init-db.sh:ro
+      - ../sql/create-allday-db.sql:/allday-sql/create-allday-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1 -d allday"]
+      interval: 2s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+
+  seboard-backend:
+    # 운영 배포본과 같은 이미지(amd64). ARM 맥에서는 README의 방법으로 만든 이미지 이름을 SEBOARD_IMAGE에 지정한다.
+    image: ${SEBOARD_IMAGE:-ghcr.io/kit-se-project/seboard_be:64a3a40}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/seboard
+      DB_USERNAME: se
+      DB_PASSWORD: ${E2E_SE_DB_PASSWORD:-local-e2e-se-db}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      JWT_SECRET: ${E2E_SE_JWT_SECRET:-local-e2e-seboard-jwt-secret-not-for-production}
+      SYSTEM_ACCOUNT_PASSWORD: ${E2E_SYSTEM_ACCOUNT_PASSWORD:-local-e2e-system-account}
+      FRONTEND_URL: http://127.0.0.1:3100
+      STORAGE_ROOT_PATH: /app/files
+      # 카카오 로그인·메일은 이번 시험 대상이 아니라 형식만 채운다(시작 시 kauth.kakao.com 설정 조회에 인터넷 필요).
+      KAKAO_CLIENT_ID: local-e2e-not-used
+      KAKAO_CLIENT_SECRET: local-e2e-not-used
+      KAKAO_REDIRECT_URI: http://127.0.0.1:3100/v1/login/oauth2/code/kakao
+      MAIL_USERNAME: local-e2e-not-used
+      MAIL_PASSWORD: local-e2e-not-used
+      ALLDAY_SSO_CALLBACK_URL: http://127.0.0.1:3100/api/v1/sso/callback
+      ALLDAY_SSO_CLIENT_SECRET: *sso-secret
+    networks:
+      default:
+        # 운영 K8s Service 주소와 같은 이름으로 AllDay가 SE를 부르게 한다.
+        aliases: [seboard-backend.seboard.svc.cluster.local]
+
+  allday-backend:
+    build: ../../server-allday-backend
+    image: serverallday_be:local-e2e
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      # deploy/k8s/configmap.yaml과 같은 값. 주소만 로컬로 바꿨다.
+      API_BIND_ADDRESS: 0.0.0.0
+      API_PORT: "18080"
+      DB_URL: jdbc:postgresql://postgres:5432/allday
+      DB_USER: allday_app
+      DB_PASSWORD: ${E2E_ALLDAY_APP_PASSWORD:-local-e2e-allday-app}
+      DB_MIGRATION_USER: allday_owner
+      DB_MIGRATION_PASSWORD: ${E2E_ALLDAY_OWNER_PASSWORD:-local-e2e-allday-owner}
+      SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: "5"
+      PRIMARY_ENABLED: "true"
+      PRIMARY_DATABASE: allday
+      REAL_TEST_ENABLED: "false"
+      DEV_AUTH_ENABLED: "false"
+      DEV_SEED_ENABLED: "false"
+      DEMO_AUTH_ENABLED: "false"
+      DEMO_SEED_ENABLED: "false"
+      DEMO_WORKER_ENABLED: "false"
+      DEMO_RUNNER_ENABLED: "false"
+      TEST_AUTH_NO_EXPIRY: "false"
+      SCHEDULER_ENABLED: "true"
+      SEBOARD_SSO_BACKEND_ORIGIN: http://seboard-backend.seboard.svc.cluster.local:8080
+      SEBOARD_SSO_PORTAL_URL: http://127.0.0.1:3100/allday/sso
+      ALLDAY_SSO_PUBLIC_ORIGIN: http://127.0.0.1:3100
+      CORS_ORIGIN: http://127.0.0.1:3100
+      SEBOARD_RENTAL_AUTHORITY: ROLE_KUMOH
+      REAL_RENTAL_MEMBER_IDS: ""
+      WORKER_TOKEN: ${E2E_WORKER_TOKEN:-local-e2e-worker-token-not-for-production}
+      CREDENTIAL_KEY: ${E2E_CREDENTIAL_KEY:-bG9jYWwtZTJlLWNyZWRlbnRpYWwta2V5LTMyYnl0ZXM=}
+      ALLDAY_SSO_CLIENT_SECRET: *sso-secret
+
+  web:
+    # SE-FE 저장소의 통합 웹(Dockerfile.web). 위치가 다르면 SE_FE_DIR로 지정한다.
+    build:
+      context: ${SE_FE_DIR:-../../../SE-FE}
+      dockerfile: Dockerfile.web
+      args:
+        REACT_APP_API_ENDPOINT: http://127.0.0.1:3100/v1
+        REACT_APP_API_FILE_ENDPOINT: http://127.0.0.1:3100/v1
+        REACT_APP_ENDPOINT: http://127.0.0.1:3100
+        REACT_APP_ALARM_ENDPOINT: http://127.0.0.1:3100/alarm
+    image: se-fe-integrated:local-e2e
+
+  ingress:
+    image: nginx:alpine
+    depends_on: [web, seboard-backend, allday-backend]
+    ports:
+      - "127.0.0.1:3100:80"
+    volumes:
+      - ./ingress.conf:/etc/nginx/conf.d/default.conf:ro
