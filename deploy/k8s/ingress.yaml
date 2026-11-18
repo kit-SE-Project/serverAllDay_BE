@@ -7,7 +7,8 @@ metadata:
   name: seboard-allday
   namespace: seboard
 spec:
-  # TODO: kubectl get ingress -n seboard -o yaml 에서 기존 SE Ingress와 같은 방식으로 맞춘다.
+  # 2026-11-18 확인: 기존 SE Ingress 3개(alarm·api·static) 모두 ingressClassName nginx.
+  # alarm·api가 use-regex라 이 호스트의 경로는 모두 정규식으로 처리된다(/api/v1 → ^/api/v1).
   ingressClassName: nginx
   rules:
     - host: seboard.site

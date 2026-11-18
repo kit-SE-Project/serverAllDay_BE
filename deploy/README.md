@@ -16,14 +16,16 @@ AllDay 백엔드를 SE K3s `seboard` 네임스페이스에 `seboard-allday`로 �
 
 1. DB 준비: `sql/create-allday-db.sql`을 대화형 psql에 붙여 넣는다.
 2. 백엔드 브랜치를 main에 합친다. push로 이미지가 `ghcr.io/kit-se-project/serverallday_be:<sha>`에 올라간다(배포는 안 됨).
-3. `configmap.yaml`, `deployment.yaml`의 `TODO`를 채운다(Postgres Service, 첫 이미지 태그, 자원 한도, SSH 주소).
+3. `configmap.yaml`, `deployment.yaml`의 `TODO`를 채운다(첫 이미지 태그, 자원 한도, SSH 주소). Postgres·SE 백엔드 주소와 Ingress class는 2026-11-18 서버에서 확인해 반영했다.
 4. Secret과 리소스를 만든다.
 
    ```sh
    kubectl create secret generic seboard-allday-secret -n seboard --from-env-file=<채운 secret.env>
-   # read:packages 토큰을 파일에 두고 읽어서 명령 기록에 값이 남지 않게 한다. 적용 후 파일은 지운다.
-   kubectl create secret docker-registry allday-ghcr -n seboard --docker-server=ghcr.io \
-     --docker-username=<토큰 발급 계정> --docker-password="$(cat <토큰 파일>)"
+   # 이미지 받기: 기존 ghcr-secret(SE 조직 관리자 토큰)을 같이 쓴다. ImagePullBackOff가 날 때만 아래로 따로 만든다.
+   # read:packages 토큰을 파일에 두고 읽어서 명령 기록에 값이 남지 않게 하고, 적용 후 파일은 지운다.
+   #   kubectl create secret docker-registry allday-ghcr -n seboard --docker-server=ghcr.io \
+   #     --docker-username=<토큰 발급 계정> --docker-password="$(cat <토큰 파일>)"
+   #   그 뒤 deployment.yaml의 imagePullSecrets 이름을 allday-ghcr로 바꾼다.
    kubectl apply -f k8s/configmap.yaml -f k8s/deployment.yaml
    kubectl rollout status deployment/seboard-allday -n seboard
    kubectl logs deploy/seboard-allday -n seboard          # Flyway 적용 확인

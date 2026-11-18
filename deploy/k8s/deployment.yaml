@@ -17,15 +17,17 @@ spec:
       labels:
         app: seboard-allday
     spec:
+      # 2026-11-18 확인: SE 백엔드·웹이 쓰는 ghcr-secret의 토큰 계정이 SE 조직 관리자라 이 비공개 이미지도 받을 수 있다.
+      # ImagePullBackOff가 나면 read:packages 토큰으로 allday-ghcr을 만들어 이름을 바꾼다(deploy/README.md).
       imagePullSecrets:
-        - name: allday-ghcr
+        - name: ghcr-secret
       securityContext:
         runAsNonRoot: true
       containers:
         # 이름은 cd.yml의 kubectl set image와 같아야 한다.
         - name: seboard-allday
-          # TODO: 첫 빌드(main push)로 만들어진 태그로 바꾼다. 이후에는 cd.yml이 바꾼다.
-          image: ghcr.io/kit-se-project/serverallday_be:FIRST_BUILD_TAG
+          # 첫 배포 태그(2026-11-18 main b85b26d 빌드). 이후에는 cd.yml이 바꾼다.
+          image: ghcr.io/kit-se-project/serverallday_be:b85b26d
           ports:
             - containerPort: 18080
           envFrom:
@@ -47,7 +49,7 @@ spec:
               port: 18080
             initialDelaySeconds: 60
             periodSeconds: 20
-          # TODO: 박사님께 받은 값으로 확정한다. 아래는 제안값이다.
+          # 2026-11-18 박사님 승인. 노드 3대 모두 메모리 사용 10% 미만이라 여유가 충분하다.
           resources:
             requests:
               cpu: 100m

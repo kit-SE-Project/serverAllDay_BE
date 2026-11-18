@@ -7,8 +7,8 @@ metadata:
 data:
   API_BIND_ADDRESS: "0.0.0.0"
   API_PORT: "18080"
-  # TODO: kubectl get svc -n seboard 로 Postgres Service 이름을 확인해 바꾼다.
-  DB_URL: "jdbc:postgresql://POSTGRES_SERVICE.seboard.svc.cluster.local:5432/allday"
+  # 2026-11-18 확인: StatefulSet postgres-0, headless Service postgres:5432
+  DB_URL: "jdbc:postgresql://postgres.seboard.svc.cluster.local:5432/allday"
   DB_USER: "allday_app"
   DB_MIGRATION_USER: "allday_owner"
   # SE 백엔드·알림 서버와 같은 Postgres를 쓰므로 연결 수를 작게 둔다(기본 24).
@@ -25,7 +25,7 @@ data:
   DEMO_RUNNER_ENABLED: "false"
   TEST_AUTH_NO_EXPIRY: "false"
   SCHEDULER_ENABLED: "true"
-  # SE 백엔드 Service 이름·포트는 kubectl get svc -n seboard 로 확인한다.
+  # 2026-11-18 확인: Service seboard-backend:8080
   SEBOARD_SSO_BACKEND_ORIGIN: "http://seboard-backend.seboard.svc.cluster.local:8080"
   SEBOARD_SSO_PORTAL_URL: "https://seboard.site/allday/sso"
   ALLDAY_SSO_PUBLIC_ORIGIN: "https://seboard.site"
