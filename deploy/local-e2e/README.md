@@ -26,8 +26,11 @@ cd deploy/local-e2e
 docker compose up -d --build     # 처음에는 이미지 빌드로 몇 분 걸린다
 docker compose ps                # 6개가 모두 running인지 확인
 node check-sso.mjs seed          # SE 시험 계정 3개 생성
+node check-sso.mjs seed-data     # 화면 확인용 데이터: 대여 카테고리 2·서버 3, 게시글 3
 node check-sso.mjs check         # 경로·로그인 왕복·권한·로그아웃 자동 확인
 ```
+
+처음 띄운 DB는 비어 있어서 `seed-data` 전에는 대여 서버 목록과 게시판 글이 빈 화면으로 보인다(오류가 아니다). `seed-data`는 이름에 "(로컬 시험)"이 붙은 예시 데이터를 관리자 API로 등록하고, 다시 실행해도 중복으로 만들지 않는다. 관리 PC가 연결되지 않아 서버의 관측 상태가 `UNKNOWN`이므로 목록·상세는 보이지만 예약은 "예약 불가"로 표시되는 것이 정상이다.
 
 Windows PowerShell에서 SE-FE 위치가 다르면 먼저 `$env:SE_FE_DIR = 'C:\경로\SE-FE'`를 실행한다.
 
