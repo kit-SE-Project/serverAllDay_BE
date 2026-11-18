@@ -11,6 +11,7 @@ AllDay 백엔드를 SE K3s `seboard` 네임스페이스에 `seboard-allday`로 �
 | `k8s/ingress.yaml` | `/api/v1`, `/api/internal` → AllDay | 6단계 (SE에 영향) |
 | `../.github/workflows/cd.yml` | push(main)=빌드, 수동 실행=빌드+배포 | 3단계 |
 | `local-e2e/` | 같은 구조를 PC 한 대(`127.0.0.1:3100`)에 띄워 SSO 왕복을 미리 시험 | 배포 전 |
+| `운영배포_명령어.md` | se1에서 그대로 붙여넣는 실제 배포 명령(①~⑨)과 되돌리기 | 배포 당일 |
 
 ## 순서
 
