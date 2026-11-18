@@ -22,11 +22,8 @@ AllDay 백엔드를 SE K3s `seboard` 네임스페이스에 `seboard-allday`로 �
 
    ```sh
    kubectl create secret generic seboard-allday-secret -n seboard --from-env-file=<채운 secret.env>
-   # 이미지 받기: 기존 ghcr-secret(SE 조직 관리자 토큰)을 같이 쓴다. ImagePullBackOff가 날 때만 아래로 따로 만든다.
-   # read:packages 토큰을 파일에 두고 읽어서 명령 기록에 값이 남지 않게 하고, 적용 후 파일은 지운다.
-   #   kubectl create secret docker-registry allday-ghcr -n seboard --docker-server=ghcr.io \
-   #     --docker-username=<토큰 발급 계정> --docker-password="$(cat <토큰 파일>)"
-   #   그 뒤 deployment.yaml의 imagePullSecrets 이름을 allday-ghcr로 바꾼다.
+   # 이미지 받기: AllDay 전용 allday-ghcr(read:packages classic 토큰). SE의 ghcr-secret으로는 403이었다.
+   # 만드는 명령은 운영배포_명령어.md ④에 있다(토큰은 read -s로 입력받아 화면·기록에 남기지 않음).
    kubectl apply -f k8s/configmap.yaml -f k8s/deployment.yaml
    kubectl rollout status deployment/seboard-allday -n seboard
    kubectl logs deploy/seboard-allday -n seboard          # Flyway 적용 확인

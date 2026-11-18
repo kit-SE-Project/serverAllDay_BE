@@ -17,10 +17,10 @@ spec:
       labels:
         app: seboard-allday
     spec:
-      # 2026-11-18 확인: SE 백엔드·웹이 쓰는 ghcr-secret의 토큰 계정이 SE 조직 관리자라 이 비공개 이미지도 받을 수 있다.
-      # ImagePullBackOff가 나면 read:packages 토큰으로 allday-ghcr을 만들어 이름을 바꾼다(deploy/README.md).
+      # 2026-11-18: SE의 ghcr-secret으로는 이 비공개 이미지가 403이었다(SE 이미지는 공개라 그 토큰이 실제로 쓰이지 않음).
+      # AllDay 전용 allday-ghcr(read:packages classic 토큰)을 쓴다. 토큰 발급자는 운영배포_명령어.md ④ 참고.
       imagePullSecrets:
-        - name: ghcr-secret
+        - name: allday-ghcr
       securityContext:
         runAsNonRoot: true
       containers:
