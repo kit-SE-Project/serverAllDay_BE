@@ -18,6 +18,8 @@ private/
 .env.*
 !.env.example
 *.private.json
+# K8s Secret에 넣을 값을 채운 파일
+deploy/**/*.env
 manager-connection.json
 *.sqlite3*
 *.sqlite

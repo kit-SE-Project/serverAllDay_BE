@@ -103,6 +103,18 @@ class ApiIntegrationTest {
             assertThat(response.getBody().toString()).doesNotContain("password","encryptedSecret","workerToken");
         }
     }
+    @Test void workerInventoryIncludesConfiguredStudentSshPort() {
+        configure(server,1000);
+        var headers=new HttpHeaders();headers.setBearerAuth(worker);
+        var response=http.exchange("/api/internal/inventory",HttpMethod.GET,new HttpEntity<>(null,headers),List.class);
+        assertThat(response.getStatusCode().value()).isEqualTo(200);
+        List<?> nodes=response.getBody();
+        assertThat(nodes).anySatisfy(value->{
+            var node=(Map<?,?>)value;
+            assertThat(((Number)node.get("id")).longValue()).isEqualTo(server);
+            assertThat(node.get("publicSshPort")).isEqualTo(2201);
+        });
+    }
     @Test void managementContextIncludesAuthoritativeSlotAndInventorySource() {
         long rental=reserve();Map c=claim(job(rental,"PREPARE"));
         var response=get("/api/internal/jobs/"+c.get("id")+"/context?workerId=test-worker&commandId="+c.get("commandId"),worker);

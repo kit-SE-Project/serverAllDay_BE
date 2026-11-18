@@ -1,0 +1,29 @@
+# 게시판에 영향이 가는 단계(배포 순서 6단계)에서 적용한다.
+# SE Ingress는 고치지 않고 별도 객체로 추가하며, 되돌릴 때는 이 객체만 지운다.
+# AllDay는 /api/... 경로를 그대로 받으므로 rewrite 어노테이션을 쓰지 않는다.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: seboard-allday
+  namespace: seboard
+spec:
+  # TODO: kubectl get ingress -n seboard -o yaml 에서 기존 SE Ingress와 같은 방식으로 맞춘다.
+  ingressClassName: nginx
+  rules:
+    - host: seboard.site
+      http:
+        paths:
+          - path: /api/v1
+            pathType: Prefix
+            backend:
+              service:
+                name: seboard-allday
+                port:
+                  number: 18080
+          - path: /api/internal
+            pathType: Prefix
+            backend:
+              service:
+                name: seboard-allday
+                port:
+                  number: 18080
