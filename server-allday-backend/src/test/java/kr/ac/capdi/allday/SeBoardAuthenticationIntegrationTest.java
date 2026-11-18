@@ -94,12 +94,12 @@ class SeBoardAuthenticationIntegrationTest {
     void exchangeCreatesEightHourSessionAndReusesIdentityForThirtySeconds() throws Exception {
         var flow = start();
         var unbound = request("GET", callback(flow.state()), null, null);
-        assertThat(location(unbound)).isEqualTo(PUBLIC + "/?sso=expired");
+        assertThat(location(unbound)).isEqualTo(PUBLIC + "/allday/?sso=expired");
         assertThat(EXCHANGES.get()).isZero();
 
         var response = request("GET", callback(flow.state()), flow.cookie(), null);
         assertThat(response.statusCode()).isEqualTo(303);
-        assertThat(location(response)).isEqualTo(PUBLIC + "/");
+        assertThat(location(response)).isEqualTo(PUBLIC + "/allday/");
         assertThat(response.headers().firstValue("Referrer-Policy")).contains("no-referrer");
         var cookie = session(response);
         assertThat(cookie).doesNotContain(GRANT).doesNotContain(CODE);
@@ -166,7 +166,7 @@ class SeBoardAuthenticationIntegrationTest {
         var first = browser.sendAsync(callback, HttpResponse.BodyHandlers.ofString());
         var second = browser.sendAsync(callback, HttpResponse.BodyHandlers.ofString());
         assertThat(List.of(location(first.get()), location(second.get())))
-            .containsExactlyInAnyOrder(PUBLIC + "/", PUBLIC + "/?sso=expired");
+            .containsExactlyInAnyOrder(PUBLIC + "/allday/", PUBLIC + "/allday/?sso=expired");
         assertThat(EXCHANGES.get()).isOne();
     }
 

@@ -12,14 +12,14 @@
 
 ### 웹 라우팅과 설정
 
-운영에서는 두 웹사이트 모두 HTTPS를 사용합니다. AllDay 웹과 `/api/v1/`은 같은 공개 오리진에서 제공하고, `/api/internal/`은 매니저 전용으로 제공합니다. SE 웹의 `/allday/sso`는 프론트 SPA 경로이고, `POST /allday/sso/authorize`는 기존 SE API 주소를 통해 SE 백엔드로 전달합니다. `POST /internal/allday/sso/exchange`와 `POST /internal/allday/sso/identity`는 백엔드 간 경로이며 공개 프론트에서 라우팅하지 않습니다.
+운영에서는 두 웹사이트 모두 HTTPS를 사용합니다. AllDay 웹과 `/api/v1/`은 같은 공개 오리진에서 제공하고, `/api/internal/`은 매니저 전용으로 제공합니다. SE 웹의 `/allday/sso`는 프론트 SPA 경로이고, `POST /allday/sso/authorize`는 기존 SE API 주소를 통해 SE 백엔드로 전달합니다. `POST /internal/allday/sso/exchange`와 `POST /internal/allday/sso/identity`는 백엔드 간 경로이며 공개 프론트에서 라우팅하지 않습니다. 콜백을 마치면 AllDay는 공개 오리진의 `/allday/`로, 실패하면 `/allday/?sso=expired` 또는 `/allday/?sso=unavailable`로 이동시킵니다.
 
 | 설정 위치 | 환경 변수 | 예시 값 |
 | --- | --- | --- |
 | SE 백엔드 | `ALLDAY_SSO_CALLBACK_URL` | `https://rental.example/api/v1/sso/callback` |
 | SE 백엔드, AllDay 백엔드 | `ALLDAY_SSO_CLIENT_SECRET` | 두 서버에 같은 32바이트 이상의 전용 무작위 비밀값 |
 | SE 프론트 빌드 | `REACT_APP_ALLDAY_ORIGIN` | `https://rental.example` |
-| AllDay 백엔드 | `SEBOARD_SSO_BACKEND_ORIGIN` | `https://seboard-api.internal.example` |
+| AllDay 백엔드 | `SEBOARD_SSO_BACKEND_ORIGIN` | `https://seboard-api.internal.example` 또는 K8s 클러스터 내부 Service `http://seboard-backend.seboard.svc.cluster.local:8080` (HTTP는 `.svc.cluster.local` 주소만 허용) |
 | AllDay 백엔드 | `SEBOARD_SSO_PORTAL_URL` | `https://board.example/allday/sso` |
 | AllDay 백엔드 | `ALLDAY_SSO_PUBLIC_ORIGIN`, `CORS_ORIGIN` | `https://rental.example` |
 | AllDay 웹 빌드 | `EXPO_PUBLIC_SEBOARD_SSO_ENABLED` | `true` |

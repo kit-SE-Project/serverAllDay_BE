@@ -33,6 +33,8 @@ public class SeBoardAuthentication {
     static final Duration FLOW_TTL = Duration.ofMinutes(5);
     private static final Duration MAX_SESSION_LIFETIME = Duration.ofHours(8);
     private static final Duration IDENTITY_CACHE_TTL = Duration.ofSeconds(30);
+    static final String WEB_PATH = "/allday/";
+    private static final String CLUSTER_DOMAIN = ".svc.cluster.local";
     private static final String ISSUER = "seboard";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final URI backend;
@@ -56,9 +58,9 @@ public class SeBoardAuthentication {
         if (backendUrl.isBlank() && portalUrl.isBlank() && publicUrl.isBlank() && secret.isEmpty()) {
             backend = portal = publicOrigin = null;
         } else {
-            backend = configuredUri(backendUrl, "");
-            portal = configuredUri(portalUrl, "/allday/sso");
-            publicOrigin = configuredUri(publicUrl, "");
+            backend = configuredUri(backendUrl, "", true);
+            portal = configuredUri(portalUrl, "/allday/sso", false);
+            publicOrigin = configuredUri(publicUrl, "", false);
             if (secret.getBytes(StandardCharsets.UTF_8).length < 32 || rentalAuthority.isBlank()
                     || !rentalAuthority.equals(rentalAuthority.strip())) {
                 throw new IllegalArgumentException("Configure the AllDay SSO client secret and rental authority.");
@@ -82,7 +84,7 @@ public class SeBoardAuthentication {
     }
 
     URI publicLocation(String error) {
-        var uri = UriComponentsBuilder.fromUri(publicOrigin).replacePath("/");
+        var uri = UriComponentsBuilder.fromUri(publicOrigin).replacePath(WEB_PATH);
         if (error != null) uri.queryParam("sso", error);
         return uri.build().toUri();
     }
@@ -220,11 +222,15 @@ public class SeBoardAuthentication {
         }
     }
 
-    private static URI configuredUri(String value, String path) {
+    static URI configuredUri(String value, String path, boolean clusterHttp) {
         URI uri = URI.create(value);
+        String host = uri.getHost() == null ? null : uri.getHost().toLowerCase(Locale.ROOT);
         boolean secure = "https".equals(uri.getScheme());
-        boolean local = "http".equals(uri.getScheme()) && "127.0.0.1".equals(uri.getHost());
-        if ((!secure && !local) || uri.getHost() == null || uri.getUserInfo() != null
+        boolean local = "http".equals(uri.getScheme()) && "127.0.0.1".equals(host);
+        // K8s 클러스터 안의 Service 주소는 SE 백엔드 호출에만 HTTP를 허용한다.
+        boolean cluster = clusterHttp && "http".equals(uri.getScheme()) && host != null
+            && host.endsWith(CLUSTER_DOMAIN) && host.length() > CLUSTER_DOMAIN.length();
+        if ((!secure && !local && !cluster) || host == null || uri.getUserInfo() != null
                 || uri.getQuery() != null || uri.getFragment() != null
                 || !(path.equals(uri.getRawPath()) || (path.isEmpty() && "/".equals(uri.getRawPath())))) {
             throw new IllegalArgumentException("Configure fixed HTTPS URLs for AllDay SSO.");
