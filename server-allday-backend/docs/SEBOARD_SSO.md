@@ -7,7 +7,7 @@
 - SEBoard는 등록된 AllDay 콜백으로만 일회용 코드와 `state`를 보냅니다. 코드는 최대 60초 동안 유효하며, AllDay가 백엔드에서 공유 비밀과 PKCE S256 검증값으로 교환합니다.
 - 브라우저는 AllDay의 호스트 전용 `HttpOnly` 세션 쿠키를 받습니다. AllDay의 `memberId`는 SEBoard `accounts.account_id`입니다. AllDay는 유효한 세션의 계정과 역할 조회 결과를 인스턴스별로 최대 30초 캐시합니다.
 - 코드를 교환하면 SEBoard grant와 AllDay 세션을 최대 8시간 동안 사용할 수 있습니다. SEBoard는 로그아웃 시 해당 계정의 grant를 즉시 무효화하며, AllDay는 게시판 로그아웃·권한 변경·계정 삭제를 캐시 만료 후 반영합니다. AllDay에서 로그아웃하면 현재 브라우저의 대여 세션을 바로 종료합니다.
-- `ROLE_ADMIN`은 장비 및 카테고리를 관리할 수 있습니다. 대여 자격은 `SEBOARD_RENTAL_AUTHORITY`에 지정한 DB 역할로 확인하며 기본값은 `ROLE_KUMOH`입니다. 실장비를 지정 계정에만 개방할 때는 `REAL_RENTAL_MEMBER_IDS`를 설정합니다.
+- `ROLE_ADMIN`은 장비 및 카테고리를 관리할 수 있습니다. 대여 자격은 `SEBOARD_RENTAL_AUTHORITY`에 지정한 DB 역할로 확인하며 기본값은 `ROLE_KUMOH`입니다. SEBoard SSO 운영에서는 금오인 인증을 마친 회원과 관리자가 실장비를 예약할 수 있으며, 과거 시험용 `REAL_RENTAL_MEMBER_IDS`가 남아 있어도 회원 ID로 추가 제한하지 않습니다. 이 ID 목록은 SSO를 사용하지 않는 독립 실장비 시험에만 적용합니다. 클라이언트가 보낸 이메일 문자열로 자격을 부여하지 않습니다.
 - 기존 대여 DB의 개발·데모 회원 ID가 SEBoard 계정 ID와 충돌하면 새 세션을 거부합니다. 기존 대여를 이전할 때는 대여 소유자와 실제 SEBoard 계정 매핑을 먼저 확인하세요.
 
 ### 웹 라우팅과 설정

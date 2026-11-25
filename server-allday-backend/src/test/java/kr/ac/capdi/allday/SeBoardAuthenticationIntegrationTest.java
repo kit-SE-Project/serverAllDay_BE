@@ -41,7 +41,8 @@ import static org.assertj.core.api.Assertions.assertThat;
     "allday.dev-auth-enabled=false", "allday.dev-seed-enabled=false", "allday.scheduler-enabled=false",
     "allday.seboard-sso.portal-url=http://127.0.0.1:35672/allday/sso",
     "allday.seboard-sso.public-origin=http://127.0.0.1:35671", "allday.cors-origin=http://127.0.0.1:35671",
-    "allday.seboard-sso.client-secret=private-test-sso-secret-not-for-deployment"
+    "allday.seboard-sso.client-secret=private-test-sso-secret-not-for-deployment",
+    "allday.real-rental-member-ids=1001,1002"
 })
 @Import(SeBoardAuthenticationIntegrationTest.CacheTime.class)
 @EnabledIfEnvironmentVariable(named = "DB_URL", matches = ".*[/]capdi_test")
@@ -88,6 +89,41 @@ class SeBoardAuthenticationIntegrationTest {
         expireCache();
         db.update("DELETE FROM allday_sso_login");
         db.update("DELETE FROM allday_sso_session");
+    }
+
+    @Test
+    void verifiedKumohMemberCanPreviewPhysicalRentalOutsideTheLegacyIdList() throws Exception {
+        ROLE.set("ROLE_KUMOH");
+        var flow = start();
+        var cookie = session(request("GET", callback(flow.state()), flow.cookie(), null));
+        assertThat(JSON.readTree(request("GET", "/api/v1/me", cookie, null).body()).path("rentalEligible").asBoolean()).isTrue();
+        long category = db.queryForObject("INSERT INTO category(name) VALUES ('SSO Kumoh access test') RETURNING id", Long.class);
+        try {
+            long server = db.queryForObject("""
+                INSERT INTO server_node(category_id,display_name,node_name,cpu_model,memory_gb,gpu_model,gpu_enabled,
+                    inventory_source,status,observed_status,observed_at)
+                VALUES (?,'SSO test server','sso-kumoh-access','CPU',8,'없음',false,'MANUAL','AVAILABLE','AVAILABLE',now()) RETURNING id
+                """, Long.class, category);
+            Instant start = Instant.now().plus(Duration.ofDays(1));
+            String body = JSON.writeValueAsString(Map.of("serverId",server,"purpose","SSO eligibility verification",
+                "slots",List.of(Map.of("startAt",start.toString(),"endAt",start.plus(Duration.ofHours(1)).toString()))));
+            var preview = HttpRequest.newBuilder(url("/api/v1/rental-previews"))
+                .header("Cookie",cookie).header("Origin",PUBLIC).header("Content-Type","application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(body)).build();
+            var allowed = browser.send(preview,HttpResponse.BodyHandlers.ofString());
+            assertThat(allowed.statusCode()).isEqualTo(200);
+            assertThat(JSON.readTree(allowed.body()).path("canReserve").asBoolean()).isTrue();
+
+            ROLE.set("ROLE_USER");
+            expireCache();
+            var denied = browser.send(preview,HttpResponse.BodyHandlers.ofString());
+            assertThat(denied.statusCode()).isEqualTo(403);
+            assertThat(JSON.readTree(denied.body()).path("code").asText()).isEqualTo("RENTAL_NOT_ELIGIBLE");
+            assertThat(db.queryForObject("SELECT count(*) FROM rental WHERE server_id=?",Long.class,server)).isZero();
+        } finally {
+            db.update("DELETE FROM server_node WHERE category_id=?",category);
+            db.update("DELETE FROM category WHERE id=?",category);
+        }
     }
 
     @Test

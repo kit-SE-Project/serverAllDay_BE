@@ -31,7 +31,7 @@ data:
   ALLDAY_SSO_PUBLIC_ORIGIN: "https://seboard.site"
   CORS_ORIGIN: "https://seboard.site"
   SEBOARD_RENTAL_AUTHORITY: "ROLE_KUMOH"
-  # 비우면 ROLE_KUMOH 회원 모두 실장비를 대여할 수 있다. 일부만 열 때는 SE accountId를 쉼표로 적는다.
+  # SSO에서는 ROLE_KUMOH/ROLE_ADMIN으로 대여 자격을 확인한다. 아래 ID 목록은 독립 실장비 시험 전용이다.
   REAL_RENTAL_MEMBER_IDS: ""
   # TODO: 지금 main 실행기에서 쓰는 값으로 채운다(사용자에게 보여 줄 SSH 접속 주소).
   PUBLIC_SSH_HOST: ""
