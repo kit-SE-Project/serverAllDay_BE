@@ -146,7 +146,7 @@
           "serverId",
           "purpose"
         ],
-        "description": "slots와 rule 중 정확히 하나. rule의 날짜는 양끝 포함. 시간대 Asia/Seoul, MORNING 08–15, AFTERNOON 16–23. 현재부터 달력 2개월 정책은 팀 확인이 필요한 구현 기준.",
+        "description": "slots와 rule 중 정확히 하나. rule의 날짜는 양끝 포함. 시간대 Asia/Seoul, MORNING 08–15, AFTERNOON 16–23. 예약 창은 오늘을 포함한 달력 2개월이며 오늘.plusMonths(2)의 자정이 종료 경계다. 종료는 경계와 같을 수 있고, 마지막 선택일은 그 전날이다.",
         "oneOf": [
           {
             "required": [
@@ -1322,7 +1322,8 @@
           },
           "reservationHorizonAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "한국 날짜의 오늘.plusMonths(2) 00:00 종료 경계. 종료 시각은 이 값과 같을 수 있다. 마지막 선택 날짜는 이 경계 직전의 한국 날짜다."
           }
         },
         "required": [

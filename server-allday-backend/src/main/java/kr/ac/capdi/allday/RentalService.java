@@ -72,7 +72,7 @@ public class RentalService {
         var s=activeServer(serverId,false);var serverNow=clock.instant();
         var slots=db.queryForList("SELECT start_at,end_at,blocked_start,blocked_end,state FROM rental_slot WHERE server_id=? AND state<>'CANCELLED' AND blocked_start<=? AND blocked_end>=? ORDER BY start_at",serverId,Rows.ts(to.plusSeconds(minimumSwitch)),Rows.ts(from.minusSeconds(minimumSwitch)));
         return Map.of("serverId",serverId,"from",from,"to",to,"reservationAllowed",bookable(s),"inventorySource",s.get("inventory_source"),
-            "blockedSlots",slots.stream().map(Rows::api).toList(),"minimumSwitchSeconds",minimumSwitch,"prepareLeadSeconds",prepareLead,"serverNow",serverNow,"reservationHorizonAt",serverNow.atZone(ReservationCompiler.ZONE).plusMonths(2).toInstant());
+            "blockedSlots",slots.stream().map(Rows::api).toList(),"minimumSwitchSeconds",minimumSwitch,"prepareLeadSeconds",prepareLead,"serverNow",serverNow,"reservationHorizonAt",ReservationCompiler.horizonAt(serverNow));
     }
     List<Map<String,Object>> conflicts(long serverId,List<Requests.Slot> slots) {
         return conflicts(serverId,slots,0);

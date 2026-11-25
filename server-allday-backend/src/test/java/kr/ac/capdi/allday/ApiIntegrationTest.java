@@ -971,11 +971,27 @@ class ApiIntegrationTest {
     @Test void availabilityReturnsAuthoritativeClockAndExactSwitchGapIsAccepted() {
         reserve();var result=get("/api/v1/servers/"+server+"/availability?from=2026-10-08T00:00:00Z&to=2026-10-09T00:00:00Z",student);
         assertThat(Instant.parse(result.getBody().get("serverNow").toString())).isEqualTo(NOW);
-        assertThat(Instant.parse(result.getBody().get("reservationHorizonAt").toString())).isEqualTo(NOW.atZone(ReservationCompiler.ZONE).plusMonths(2).toInstant());
+        assertThat(Instant.parse(result.getBody().get("reservationHorizonAt").toString())).isEqualTo(Instant.parse("2026-12-05T15:00:00Z"));
         var body=new HashMap<>(reservation(server));body.put("slots",List.of(Map.of("startAt","2026-10-08T07:00:00Z","endAt","2026-10-08T08:00:00Z")));
         assertThat(post("/api/v1/rental-previews",other,body,null).getBody().get("canReserve")).isEqualTo(true);
         body.put("slots",List.of(Map.of("startAt","2026-10-08T06:59:59.999999999Z","endAt","2026-10-08T08:00:00Z")));
         assertThat(post("/api/v1/rental-previews",other,body,null).getBody().get("canReserve")).isEqualTo(false);
+    }
+    @Test void novemberWindowAdvertisesJanuaryTwentyFourthAndEnforcesTheSamePreviewLimit() {
+        time(Instant.parse("2026-11-25T08:30:00Z"));
+        var availability=get("/api/v1/servers/"+server+"/availability?from=2026-11-24T15:00:00Z&to=2027-01-24T15:00:00Z",student);
+        assertThat(availability.getStatusCode().value()).isEqualTo(200);
+        assertThat(Instant.parse(availability.getBody().get("reservationHorizonAt").toString())).isEqualTo(Instant.parse("2027-01-24T15:00:00Z"));
+        for(var slot:List.of(Map.of("startAt","2027-01-24T07:00:00Z","endAt","2027-01-24T14:00:00Z"),
+                            Map.of("startAt","2027-01-23T15:00:00Z","endAt","2027-01-24T15:00:00Z"))) {
+            var response=post("/api/v1/rental-previews",student,Map.of("serverId",server,"purpose","날짜 한도 확인","slots",List.of(slot)),null);
+            assertThat(response.getStatusCode().value()).isEqualTo(200);
+            assertThat(response.getBody().get("canReserve")).isEqualTo(true);
+        }
+        var rejected=post("/api/v1/rental-previews",student,Map.of("serverId",server,"purpose","한도 초과 확인","slots",
+            List.of(Map.of("startAt","2027-01-24T23:00:00Z","endAt","2027-01-25T06:00:00Z"))),null);
+        assertThat(rejected.getStatusCode().value()).isEqualTo(422);
+        assertThat(owner.queryForObject("SELECT count(*) FROM rental",Long.class)).isZero();
     }
     @Test void continuousLongRentalStaysActiveAndConnectableAtKoreanMidnight() {
         configure(server,1000);

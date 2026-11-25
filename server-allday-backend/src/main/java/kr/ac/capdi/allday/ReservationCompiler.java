@@ -9,16 +9,23 @@ public class ReservationCompiler {
     public static final ZoneId ZONE=ZoneId.of("Asia/Seoul");
     private final Clock clock;
     public ReservationCompiler(Clock clock) {this.clock=clock;}
+    // The booking window includes today and ends at midnight two calendar months later.
+    // A rental may end exactly at this boundary; its last usable date is the previous day.
+    public static Instant horizonAt(Instant now) {
+        return now.atZone(ZONE).toLocalDate().plusMonths(2).atStartOfDay(ZONE).toInstant();
+    }
     public List<Requests.Slot> compile(Requests.Reservation request) {
         if((request.slots()==null)==(request.rule()==null)) throw ApiProblem.invalid("slots와 rule 중 하나만 입력하세요.");
         List<Requests.Slot> raw=new ArrayList<>();
-        Instant horizon=clock.instant().atZone(ZONE).plusMonths(2).toInstant();
+        Instant now=clock.instant();
+        Instant horizon=horizonAt(now);
+        LocalDate lastDay=horizon.atZone(ZONE).toLocalDate().minusDays(1);
         if(request.rule()!=null) {
             var rule=request.rule();
             if(rule.from()==null||rule.to()==null||rule.weekdays()==null||rule.bands()==null||rule.weekdays().isEmpty()||rule.bands().isEmpty())
                 throw ApiProblem.invalid("반복 예약 날짜·요일·시간대를 입력하세요.");
-            if(rule.to().isBefore(rule.from()) || rule.to().isAfter(horizon.atZone(ZONE).toLocalDate()) ||
-                rule.from().isBefore(clock.instant().atZone(ZONE).toLocalDate())) throw ApiProblem.invalid("반복 예약 기간이 올바르지 않습니다.");
+            if(rule.to().isBefore(rule.from()) || rule.to().isAfter(lastDay) ||
+                rule.from().isBefore(now.atZone(ZONE).toLocalDate())) throw ApiProblem.invalid("반복 예약 기간이 올바르지 않습니다.");
             for(LocalDate day=rule.from();!day.isAfter(rule.to());day=day.plusDays(1)) {
                 if(!rule.weekdays().contains(day.getDayOfWeek())) continue;
                 for(var band:rule.bands()) {
@@ -31,7 +38,7 @@ public class ReservationCompiler {
         if(raw.isEmpty()||raw.size()>256) throw ApiProblem.invalid("예약 슬롯은 1–256개여야 합니다.");
         for(var slot:raw) {
             if(slot==null||slot.startAt()==null||slot.endAt()==null||!slot.startAt().isBefore(slot.endAt())) throw ApiProblem.invalid("시작 시각은 종료보다 앞서야 합니다.");
-            if(slot.startAt().isBefore(clock.instant())||slot.endAt().isAfter(horizon)) throw ApiProblem.invalid("과거 또는 현재부터 달력 2개월을 넘는 예약은 허용하지 않습니다.");
+            if(slot.startAt().isBefore(now)||slot.endAt().isAfter(horizon)) throw ApiProblem.invalid("과거 또는 오늘을 포함한 달력 2개월을 넘는 예약은 허용하지 않습니다.");
         }
         raw.sort(Comparator.comparing(Requests.Slot::startAt));
         List<Requests.Slot> merged=new ArrayList<>();
