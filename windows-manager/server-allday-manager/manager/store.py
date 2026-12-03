@@ -73,6 +73,15 @@ CREATE TABLE IF NOT EXISTS demo_resources(id TEXT PRIMARY KEY,vmid INTEGER NOT N
         elif kind=='START_GENERATION_REJECTED_RETURN_PENDING':
             required={'vmOwned','vmStopped','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','returnLeaseInvalid','helperOwnerMatches','registrationMatches','returnIntentMatches','generationUnchanged','startNotSubmitted'}
             expected_reason='HELPER_TASK_IN_PROGRESS';expected_type='START';resolved_reason='RECOVERED_START_INCOMPLETE'
+        elif kind=='SUPERSEDED_STARTED_RETURN_PENDING':
+            required={'vmIdentityConfirmed','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','returnLeaseInvalid','helperOwnerMatches','registrationMatches','returnIntentMatches','backendSuperseded'}
+            expected_reason='STALE_REVISION';expected_type='START';resolved_reason='RECOVERED_SUPERSEDED_START'
+        elif kind=='PREPARE_FOREIGN_VMID_COLLISION':
+            required={'noPhysicalEffects','noResourceRegistration','oldLeaseInvalid','accessBlocked','foreignVmPreserved'}
+            expected_reason='PVE_VM_OWNER_MISMATCH';expected_type='PREPARE';resolved_reason='RECOVERED_PREPARE_COLLISION'
+        elif kind=='SUPERSEDED_BEFORE_VM_EXECUTION':
+            required={'noPhysicalEffects','onlyClosedIngress','oldLeaseInvalid','accessBlocked','newerReturnPending'}
+            expected_reason='STALE_REVISION';expected_type='START';resolved_reason='RECOVERED_UNSTARTED_SUPERSEDED'
         elif kind=='PREPARE_STARTED_TRANSPORT_INCOMPLETE':
             required={'vmOwned','disksMatch','tasksFinished','noBlockingTasks','accessBlocked','oldLeaseInvalid','helperOwnerMatches','registrationMatches','snippetsPreserved'}
             expected_reason='TRANSPORT_UNCERTAIN';expected_type='PREPARE';resolved_reason='RECOVERED_PREPARE_INCOMPLETE'
@@ -97,11 +106,27 @@ CREATE TABLE IF NOT EXISTS demo_resources(id TEXT PRIMARY KEY,vmid INTEGER NOT N
             if kind=='PRE_DELETE_INCOMPLETE' and deleted:raise Problem('RECOVERY_DELETE_ALREADY_SUBMITTED')
             if kind=='DELETE_CONFIRMED_CLEANUP_INCOMPLETE' and (not deleted or deleted['status']!='SUCCEEDED' or deleted['upid']!=evidence.get('deleteUpid')):raise Problem('RECOVERY_DELETE_UNCONFIRMED')
             if kind=='PREPARE_BEFORE_CLONE_INCOMPLETE' and db.execute('SELECT 1 FROM effects WHERE operation_id=?',(identifier,)).fetchone():raise Problem('RECOVERY_PHYSICAL_EFFECT_EXISTS')
+            if kind=='PREPARE_FOREIGN_VMID_COLLISION':
+                if db.execute('SELECT 1 FROM effects WHERE operation_id=?',(identifier,)).fetchone():raise Problem('RECOVERY_PHYSICAL_EFFECT_EXISTS')
+                steps=db.execute('SELECT step,response FROM helper_steps WHERE operation_id=?',(identifier,)).fetchall()
+                if len(steps)!=1 or steps[0]['step']!='initial-close':raise Problem('RECOVERY_PREPARE_PHASE_CHANGED')
+                closed=json.loads(steps[0]['response'] or '{}')
+                if closed.get('enabled') is not False or closed.get('oldConnectionsCleared') is not True:raise Problem('RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+                if type(evidence.get('foreignRentalId')) is not int or evidence['foreignRentalId']==p['rentalId']:raise Problem('RECOVERY_EVIDENCE_MISMATCH')
+            if kind=='SUPERSEDED_BEFORE_VM_EXECUTION':
+                if db.execute('SELECT 1 FROM effects WHERE operation_id=?',(identifier,)).fetchone():raise Problem('RECOVERY_PHYSICAL_EFFECT_EXISTS')
+                wf=db.execute('SELECT * FROM helper_workflows WHERE operation_id=?',(identifier,)).fetchone()
+                steps=db.execute('SELECT step,response FROM helper_steps WHERE operation_id=?',(identifier,)).fetchall()
+                if wf:
+                    if wf['base_generation']!=wf['current_generation'] or len(steps)!=1 or steps[0]['step']!='initial-close':raise Problem('RECOVERY_PREPARE_PHASE_CHANGED')
+                    closed=json.loads(steps[0]['response'] or '{}')
+                    if closed.get('enabled') is not False or closed.get('oldConnectionsCleared') is not True:raise Problem('RECOVERY_ACCESS_BLOCK_UNCONFIRMED')
+                elif steps:raise Problem('RECOVERY_PREPARE_PHASE_CHANGED')
             if kind=='PREPARE_STARTED_TRANSPORT_INCOMPLETE':
                 effects=db.execute('SELECT * FROM effects WHERE operation_id=?',(identifier,)).fetchall()
                 if {e['step'] for e in effects}!={'clone','start'} or any(e['status']!='SUCCEEDED' for e in effects):raise Problem('RECOVERY_TASKS_UNCONFIRMED')
                 if {e['step']:e['upid'] for e in effects}!=evidence.get('taskUpids'):raise Problem('RECOVERY_EVIDENCE_MISMATCH')
-            if kind in {'START_IP_FAILED_RETURN_PENDING','START_GENERATION_REJECTED_RETURN_PENDING'}:
+            if kind in {'START_IP_FAILED_RETURN_PENDING','START_GENERATION_REJECTED_RETURN_PENDING','SUPERSEDED_STARTED_RETURN_PENDING'}:
                 before_generation=kind=='START_GENERATION_REJECTED_RETURN_PENDING'
                 effects=db.execute('SELECT * FROM effects WHERE operation_id=?',(identifier,)).fetchall()
                 if {e['step'] for e in effects}!=({'quiesce'} if before_generation else {'quiesce','start'}) or any(e['status']!='SUCCEEDED' for e in effects):raise Problem('RECOVERY_TASKS_UNCONFIRMED')
@@ -112,9 +137,12 @@ CREATE TABLE IF NOT EXISTS demo_resources(id TEXT PRIMARY KEY,vmid INTEGER NOT N
                     if not wf or wf['current_generation']!=wf['base_generation'] or not claim_step or claim_step['response'] is not None:raise Problem('RECOVERY_HELPER_OWNER_CHANGED')
                     request=json.loads(claim_step['request'])
                     if wf['server_id']!=p['serverId'] or wf['rental_id']!=p['rentalId'] or evidence.get('helperGeneration')!=wf['base_generation'] or evidence.get('helperControlRevision')!=wf['control_revision'] or request.get('operation')!='ADVANCE_GENERATION' or request.get('generation')!=wf['base_generation']+1 or request.get('controlRevision')!=wf['control_revision'] or request.get('payload')!={'rentalId':p['rentalId'],'expectedGeneration':wf['base_generation']}:raise Problem('RECOVERY_HELPER_OWNER_CHANGED')
+                if kind=='SUPERSEDED_STARTED_RETURN_PENDING':
+                    wf=db.execute('SELECT * FROM helper_workflows WHERE operation_id=?',(identifier,)).fetchone()
+                    if not wf or wf['current_generation']!=wf['base_generation']+1 or wf['rental_id']!=p['rentalId'] or evidence.get('helperGeneration')!=wf['current_generation'] or evidence.get('helperControlRevision')!=wf['control_revision']:raise Problem('RECOVERY_HELPER_OWNER_CHANGED')
                 pending=db.execute('SELECT * FROM jobs WHERE job_id=?',(evidence.get('returnJobId'),)).fetchone()
                 claim=json.loads(pending['payload']) if pending else {}
-                if not pending or pending['stage'] not in ({'BLOCKED','DEFERRED'} if before_generation else {'BLOCKED'}) or pending['operation_id'] is not None or pending['command_id']!=evidence.get('returnCommandId') or any(claim.get(k)!=v for k,v in {'id':evidence.get('returnJobId'),'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) or claim.get('desiredRevision',-1)<=p['desiredRevision']:raise Problem('RECOVERY_RETURN_INTENT_CHANGED')
+                if not pending or pending['stage'] not in ({'BLOCKED','DEFERRED'} if before_generation or kind=='SUPERSEDED_STARTED_RETURN_PENDING' else {'BLOCKED'}) or pending['operation_id'] is not None or pending['command_id']!=evidence.get('returnCommandId') or any(claim.get(k)!=v for k,v in {'id':evidence.get('returnJobId'),'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) or claim.get('desiredRevision',-1)<=p['desiredRevision']:raise Problem('RECOVERY_RETURN_INTENT_CHANGED')
             job=db.execute('SELECT * FROM jobs WHERE job_id=?',(p['jobId'],)).fetchone()
             if not job or job['stage']!='BLOCKED' or job['operation_id']!=identifier or job['command_id']!=p['commandId']:raise Problem('RECOVERY_JOB_CHANGED')
             audit='recovery-'+str(uuid.uuid4());timestamp=now()

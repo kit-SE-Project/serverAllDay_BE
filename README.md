@@ -1,5 +1,31 @@
 # Server AllDay 백엔드 · Windows 관리 서버
 
+**SEBoard 운영 pve01·pve06·pve07:** [`운영워커_시작.cmd`](운영워커_시작.cmd)는 실행 중인 워커를 재사용하고 CMD에 상태·로그를 표시합니다. [`운영워커_복구.cmd`](운영워커_복구.cmd)는 Helper SSH 연결을 복구하고 실제 Proxmox·예약·워커 상태를 대조합니다. 최초 실행 시에만 각 장비의 root 암호를 로컬 CMD 창에 입력해 복구 전용 키를 등록합니다. root 암호는 저장하지 않습니다. 이 실행기는 아래의 과거 로컬 메인 DB·백엔드 실행기와 별개입니다.
+
+**반납 시각이 지났는데 VM 또는 대여 표시가 남았을 때:** 복구 명령은 이미 `RETURNING`인 대여의 `STALE_REVISION` 시작 작업이 기존 반납 작업을 막는 유형을 처리합니다. 실제 시작 작업 완료, VM·디스크·대여 소유권, Helper 세대, 접속 차단, 현재 반납 의도를 확인한 뒤 해당 노드 워커만 잠시 중지합니다. SQLite를 백업하고 기존 관리자 reconcile API로 오래된 시작 작업을 SUPERSEDED로 정리하며, 로컬에는 성공이 아닌 감사된 실패로 남깁니다. 이후 워커를 다시 실행해 기존 RETURN의 실제 정리 검증과 VMID·IP·자원 점유 해제를 확인합니다. VM이 남아 있으면 정상 RETURN이 삭제하고, 수동 Remove 후 VM·디스크가 이미 없어도 남은 snippet·접속 설정을 정상 RETURN이 정리합니다. VM이 없다는 이유만으로 반납 성공을 기록하지 않습니다.
+
+이 대여 기록 복구는 관리자의 정상 SEBoard 로그인·SSO를 사용하며, 상시 워커에 관리자 암호·토큰을 넣지 않습니다. 현재 관리 PC의 기존 Windows 암호화 인증 파일을 사용합니다. 다른 관리 PC에서는 `ALLDAY_ADMIN_CREDENTIAL_FILE`에 해당 PC/Windows 사용자로 저장한 관리자 PSCredential XML 경로를 지정해야 합니다. 인증 또는 소유권 검증이 실패하면 복구를 보류합니다. `--check`는 관측과 검증만 하며 대여·VM·점유·워커 실행 상태를 바꾸지 않습니다. `--node pve06`처럼 한 노드만 선택할 수 있습니다. 일반적인 모든 UNKNOWN 오류를 강제로 해제하는 기능은 아닙니다.
+
+**대여 기간이 남았지만 Proxmox에서 VM을 이미 Remove한 경우:** 복구 명령은 READY/ACTIVE 대여의 VM이 실제로 존재하는지 먼저 확인합니다. 단순히 stopped/paused이거나 전원·네트워크가 끊긴 경우에는 대여를 종료하지 않습니다. 성공한 qmdestroy가 현재 대여 VM 생성 이후에 있었고, Proxmox와 Helper가 모두 VM 부재를 확인하며, 모든 디스크가 없고 백엔드·Helper의 소유권까지 일치할 때만 관리자 API로 해당 대여를 RETURNING으로 전환합니다. 남아 있는 접속 규칙은 동일 소유자·세대로 차단하고 다시 검증한 후 처리합니다. 이때는 원래 대여 종료 시각이 미래여도 예약 화면을 사용 중으로 방치하지 않습니다. 이후 기존 워커가 snippet·접속 규칙 정리와 반납 검증을 수행해야 RETURNED가 됩니다. `--check`에서는 이 불일치와 복구 가능 여부만 표시합니다. 삭제가 진행 중이거나 삭제 증거가 불확실하면 완료로 처리하지 않고 보류합니다.
+
+pve01은 기존 `windows-manager/server-allday-manager/.local/config.prod.json`, pve06·pve07은 `.local/windows-production/pve06.json`, `pve07.json`을 사용합니다. 상태 DB와 이미 실행 중인 worker는 재사용합니다. `.local/windows-production/run-workers.ps1`은 저장소의 `tools/windows/run-production-workers.ps1`을 실행하며 세 노드의 중복 실행을 방지합니다.
+
+2026-11-25 장애는 SSH 키가 잘못된 것이 아니라 Proxmox에서 관측한 관리 PC의 출발지 IP가 `192.168.63.31`에서 `202.31.139.108`로 달라졌기 때문입니다. `authorized_keys`의 `from=` 제한이 예전 주소만 허용해 `correct key but not from a permitted host`로 거부됐습니다. worker는 실행 중이고 운영 백엔드에도 연결돼 있었지만 Helper 확인 실패로 장비를 `UNKNOWN`으로 보고했습니다. Wi-Fi·라우팅·NAT 중 무엇이 주소 변경을 일으켰는지는 이 로그만으로 확정할 수 없습니다.
+
+복구 키는 `.local/windows-production/source-recovery/<노드>/`에 현재 Windows 사용자와 SYSTEM만 접근하도록 보관합니다. 각 장비의 `allday-recovery` 계정은 `restrict`와 고정 명령으로 묶이며, root 소유 프로그램이 SSH 서버의 `SSH_CONNECTION`에서 얻은 출발지 주소만 해당 worker 키의 `from=`에 추가합니다. 기존 주소·공개키·`restrict`·Helper 고정 명령은 보존하고 변경 전 백업을 남깁니다. VM·방화벽·대여 상태는 변경하지 않습니다. 허용 주소가 8개에 도달하거나 키/고정 명령이 달라졌으면 자동 변경을 거부합니다. 전용 계정은 IP 차단 상황에도 인증할 수 있도록 `from=` 제한을 사용하지 않으므로 복구 개인키는 다른 PC에 공유하지 않습니다. [OpenSSH 키별 실행 제한 설명](https://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT).
+
+등록/점검 명령은 저장소 루트의 CMD에서 실행합니다.
+
+```cmd
+운영워커_복구.cmd --setup
+운영워커_복구.cmd --check
+운영워커_복구.cmd --setup --node pve01
+```
+
+`--setup`은 최초 등록 또는 재등록이며 Proxmox 관리자 암호가 필요합니다. `--check`는 키 등록이나 IP 변경 없이 현재 상태만 확인합니다. `--node pve01`처럼 특정 노드만 선택할 수 있습니다. 정상 등록 후 인자 없이 더블클릭하면 세 장비의 연결 복구와 위의 대여 상태 복구를 실행합니다. 장비 전원·네트워크·호스트키 변경 자체는 IP 복구의 대상이 아닙니다. 복구 계정도 SSH에 접속하지 못하면 Proxmox 관리자 접속으로 재등록해야 합니다. 서버 측 설치 파일은 `/usr/local/sbin/allday-recover-source`, `/etc/server-allday/source-recovery.json`, `/etc/sudoers.d/server-allday-source-recovery`, `/var/lib/server-allday/recovery-login/`입니다. 복구 키 폐기 시 관리자 Shell에서 이 전용 계정의 `authorized_keys`를 비워 인증을 차단하고 계정과 해당 sudoers 항목을 제거합니다. 일반 Helper 계정과 기존 worker 키는 유지합니다.
+
+현재 PC에는 필요한 Python 패키지가 설치돼 있습니다. 새 관리 PC에서는 프로젝트 Python에 `tools/windows/source-recovery.requirements.txt`의 의존성을 설치하고, 정상 장비 연결을 확인한 기존 `known_hosts`와 비공개 운영 설정을 준비합니다. 복구 로직 검사는 `.local\windows-dev\python\Scripts\python.exe -B -m unittest discover -s tools/windows -p test_source_recovery.py`로 실행합니다.
+
 **현재 실행 기준(2026-11-03): 이 Windows PC가 메인 DB·백엔드·관리 서버다.** 프론트는 이웃 `serverAllDay_FE`에서 함께 실행하며, C Proxmox는 실제 대여 서버로 유지한다. [Windows 메인 서버 실행 안내](docs/Windows_메인서버_실행_2026-11-03.md)의 `main.ps1 start`를 사용한다. 아래 Mac·ngrok 적용 절차는 이전 분리 운영 환경의 기록이다.
 
 Windows에서는 루트의 [`전체서버_시작.cmd`](전체서버_시작.cmd)를 더블클릭하면 메인 DB → 백엔드 → 관리 서버 → 프론트를 실행한다. [`백엔드_시작.cmd`](백엔드_시작.cmd)는 DB와 백엔드만 실행한다. 실행 중인 서비스는 재사용하며 결과 확인 창을 닫아도 서버는 계속 실행된다. 화면은 <http://127.0.0.1:3000/>, 백엔드 상태는 <http://127.0.0.1:18082/health>다. 로그는 `.local/windows-main/`에 남고 전체 종료는 `tools/windows/main.ps1 stop`을 사용한다.

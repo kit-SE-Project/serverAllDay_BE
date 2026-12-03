@@ -87,6 +87,10 @@ class HelperProxmoxDriver(ProxmoxDriver):
         self.check_source(context);node=self.node(p['serverId']);name=node['node_name'];vmid=p['vmid'];kind=p['type'];prefix=f'/nodes/{name}/qemu/{vmid}';upid=None
         if kind=='RETURN' and vmid is None:
             return self.return_unallocated(p,context,guard)
+        if kind=='RETURN':
+            from .collision_recovery import return_collision
+            recovered=return_collision(self,p,context,guard)
+            if recovered is not None:return recovered
         if kind=='PREPARE' and self.config_vm(name,vmid) is None:self.check_clone_pool(node)
         guard();self.helper.begin(operation,p);self.close_verified(operation,'initial-close')
         cfg=self.owned(p,node,True) if vmid else None
@@ -214,6 +218,7 @@ class HelperProxmoxDriver(ProxmoxDriver):
     def server_status(self,server):
         try:
             with self.helper.locks[str(server['id'])]:
+                if self.store.row("SELECT id FROM operations WHERE server_id=? AND status='UNKNOWN'",server['id']):return 'UNKNOWN'
                 status=self.helper.status(server['id'])
                 if status.get('needsRecovery') is not False or status.get('pendingCleanup'):return 'UNKNOWN'
                 return super().server_status(server)

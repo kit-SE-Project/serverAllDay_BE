@@ -179,6 +179,28 @@ class ApiIntegrationTest {
             assertThat(owner.queryForObject("SELECT count(*) FROM job",Integer.class)).isEqualTo(1);
         }
     }
+    @Test void twoMembersRacingForSameSlotAllowExactlyOneContract() throws Exception {
+        try(var executor=Executors.newFixedThreadPool(2)) {
+            var ready=new CountDownLatch(2);var start=new CountDownLatch(1);
+            var first=executor.submit(()->{
+                ready.countDown();assertThat(start.await(10,TimeUnit.SECONDS)).isTrue();
+                return post("/api/v1/rentals",student,reservation(server),"two-members-first");
+            });
+            var second=executor.submit(()->{
+                ready.countDown();assertThat(start.await(10,TimeUnit.SECONDS)).isTrue();
+                return post("/api/v1/rentals",other,reservation(server),"two-members-second");
+            });
+            assertThat(ready.await(10,TimeUnit.SECONDS)).isTrue();start.countDown();
+            var responses=List.of(first.get(20,TimeUnit.SECONDS),second.get(20,TimeUnit.SECONDS));
+            assertThat(responses.stream().map(r->r.getStatusCode().value()).toList())
+                .containsExactlyInAnyOrder(201,409);
+            var rejected=responses.stream().filter(r->r.getStatusCode().value()==409).findFirst().orElseThrow();
+            assertThat(rejected.getBody().get("code")).isEqualTo("SLOT_CONFLICT");
+            assertThat(owner.queryForObject("SELECT count(*) FROM rental",Integer.class)).isEqualTo(1);
+            assertThat(owner.queryForObject("SELECT count(*) FROM rental_slot WHERE state<>'CANCELLED'",Integer.class)).isEqualTo(1);
+            assertThat(owner.queryForObject("SELECT count(DISTINCT member_id) FROM rental",Integer.class)).isEqualTo(1);
+        }
+    }
     @Test void rejectsSameKeyWithDifferentPayload() {
         assertThat(post("/api/v1/rentals",student,reservation(server),"key").getStatusCode().value()).isEqualTo(201);
         assertThat(post("/api/v1/rentals",student,reservation(otherServer),"key").getStatusCode().value()).isEqualTo(422);

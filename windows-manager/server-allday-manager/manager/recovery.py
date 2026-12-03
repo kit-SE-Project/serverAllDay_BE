@@ -224,22 +224,23 @@ def inspect_started_prepare(store,config,identifier,expected_command,backend,api
             'backendStateSource':'Old lease rejected; backend must recheck FAILED and authorize retry without releasing ownership'}
 
 
-def inspect_start_for_return(store,config,identifier,expected_command,return_job_id,backend,api=None,transport=None,before_generation=False):
+def inspect_start_for_return(store,config,identifier,expected_command,return_job_id,backend,api=None,transport=None,before_generation=False,superseded=False):
     """Resolve a failed START only, retaining its owned VM for an already requested RETURN."""
     operation=store.row('SELECT * FROM operations WHERE id=?',identifier)
     require(operation is not None,'NOT_FOUND');p=json.loads(operation['payload'])
     require(p.get('commandId')==expected_command,'RECOVERY_COMMAND_MISMATCH')
     require(config.get('mode')=='PROXMOX' and config.get('gateway_protocol')=='NODE_HELPER_V02','RECOVERY_REAL_HELPER_REQUIRED')
-    expected_reason='HELPER_TASK_IN_PROGRESS' if before_generation else 'GUEST_IP_UNCONFIRMED'
+    require(not(before_generation and superseded),'RECOVERY_NOT_SUPPORTED')
+    expected_reason='STALE_REVISION' if superseded else 'HELPER_TASK_IN_PROGRESS' if before_generation else 'GUEST_IP_UNCONFIRMED'
     require(p.get('type')=='START' and operation['status']=='UNKNOWN' and operation['reason']==expected_reason,'RECOVERY_NOT_SUPPORTED')
     require(p['serverId'] in config.get('server_ids',[]) and type(p.get('vmid')) is int,'RECOVERY_ASSIGNMENT_MISMATCH')
     job=store.row('SELECT * FROM jobs WHERE job_id=?',p['jobId'])
     require(job is not None and job['stage']=='BLOCKED' and job['operation_id']==identifier and job['command_id']==expected_command,'RECOVERY_JOB_CHANGED')
     pending=store.row('SELECT * FROM jobs WHERE job_id=?',return_job_id)
     claim=json.loads(pending['payload']) if pending else {}
-    stages={'BLOCKED','DEFERRED'} if before_generation else {'BLOCKED'}
+    stages={'BLOCKED','DEFERRED'} if before_generation or superseded else {'BLOCKED'}
     require(pending is not None and pending['stage'] in stages and pending['operation_id'] is None and pending['command_id']==claim.get('commandId') and all(claim.get(k)==v for k,v in {'id':return_job_id,'type':'RETURN','rentalId':p['rentalId'],'serverId':p['serverId']}.items()) and type(claim.get('desiredRevision')) is int and claim['desiredRevision']>p['desiredRevision'],'RECOVERY_RETURN_INTENT_CHANGED')
-    if before_generation:
+    if before_generation or superseded:
         authoritative=next((j for j in backend.call('GET','/api/internal/jobs') if j.get('id')==return_job_id),None)
         require(authoritative is not None and all(authoritative.get(k)==claim.get(k) for k in ['id','commandId','type','rentalId','serverId','desiredRevision']) and authoritative.get('status')=='PENDING','RECOVERY_RETURN_INTENT_CHANGED')
     wf=store.row('SELECT * FROM helper_workflows WHERE operation_id=?',identifier)
@@ -256,7 +257,7 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
         require(json.loads(row['request']).get('operation') in {'DISABLE_INGRESS','ADVANCE_GENERATION'},'RECOVERY_START_PHASE_CHANGED')
     for jid,command in [(p['jobId'],expected_command),(return_job_id,claim['commandId'])]:
         try:backend.query(f'/api/internal/jobs/{jid}/context',workerId=config['worker_id'],commandId=command)
-        except Problem as error:require(error.code=='WORKER_LEASE_INVALID' and error.status==409,'RECOVERY_OLD_LEASE_UNCONFIRMED')
+        except Problem as error:require(error.code in ({'WORKER_LEASE_INVALID','STALE_REVISION'} if superseded else {'WORKER_LEASE_INVALID'}) and error.status==409,'RECOVERY_OLD_LEASE_UNCONFIRMED')
         else:raise Problem('RECOVERY_OLD_LEASE_STILL_VALID')
     node=config['nodes'][str(p['serverId'])];name=node['node_name'];prefix=f'/nodes/{name}/qemu/{p["vmid"]}'
     api=api or PveClient(config['proxmox']);transport=transport or HelperTransport(node['helper'])
@@ -268,24 +269,29 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
         require(f':{kind}:{p["vmid"]}:' in effect['upid'],'RECOVERY_TASKS_UNCONFIRMED')
         task=api.call('GET',f'/nodes/{name}/tasks/{quote(effect["upid"],safe="")}/status')
         require(task.get('status')=='stopped' and task.get('exitstatus')=='OK' and task.get('type')==kind and str(task.get('id'))==str(p['vmid']),'RECOVERY_TASKS_UNCONFIRMED')
-    vm=api.call('GET',prefix+'/config');state=api.call('GET',prefix+'/status/current').get('status')
-    require(vm.get('description')==f'Server Allday rental={p["rentalId"]} server={p["serverId"]}' and not vm.get('lock') and not vm.get('template') and state in {'running','stopped'},'RECOVERY_VM_OWNER_MISMATCH')
+    manifests=[]
+    for row in store.rows("SELECT payload,result FROM operations WHERE server_id=? AND status='SUCCEEDED' ORDER BY created_at",p['serverId']):
+        prior=json.loads(row['payload']);result=json.loads(row['result']) if row['result'] else {}
+        if prior.get('type')=='PREPARE' and all(prior.get(k)==p[k] for k in ['rentalId','vmid','ip','desiredRevision']):manifests.append(result.get('manifest',{}))
+    require(bool(manifests),'RECOVERY_MANIFEST_MISMATCH')
+    # Absence is accepted only in the operator's stale-START reconciliation
+    # profile. It never proves that snippets, routes or ownership are released.
+    absent=superseded and not any(int(v['vmid'])==p['vmid'] for v in api.call('GET',f'/nodes/{name}/qemu'))
+    vm={} if absent else api.call('GET',prefix+'/config')
+    state='absent' if absent else api.call('GET',prefix+'/status/current').get('status')
+    require(absent or (vm.get('description')==f'Server Allday rental={p["rentalId"]} server={p["serverId"]}' and not vm.get('lock') and not vm.get('template') and state in {'running','stopped'}),'RECOVERY_VM_OWNER_MISMATCH')
     if before_generation:
         require(state=='stopped','RECOVERY_STOP_UNCONFIRMED')
         history=api.call('GET',f'/nodes/{name}/tasks?source=all&vmid={p["vmid"]}&limit=1000')
         require(isinstance(history,list) and len(history)<1000,'RECOVERY_TASK_HISTORY_INCOMPLETE')
         since=datetime.fromisoformat(operation['created_at']).timestamp()
         require(not any(t.get('type') in {'qmstart','qmresume','qmreset','qmdestroy'} and t.get('starttime',0)>=since for t in history),'RECOVERY_START_PHASE_CHANGED')
-    volumes=sorted(v.split(',')[0] for k,v in vm.items() if re.fullmatch(r'(?:scsi|sata|virtio|ide|unused)\d+',k) and isinstance(v,str) and ':' in v.split(',')[0])
+    volumes=sorted(manifests[-1].get('volumeIds',[])) if absent else sorted(v.split(',')[0] for k,v in vm.items() if re.fullmatch(r'(?:scsi|sata|virtio|ide|unused)\d+',k) and isinstance(v,str) and ':' in v.split(',')[0])
     require(bool(volumes) and all(f'vm-{p["vmid"]}-' in v for v in volumes),'RECOVERY_VOLUME_OWNER_MISMATCH')
-    manifests=[]
-    for row in store.rows("SELECT payload,result FROM operations WHERE server_id=? AND status='SUCCEEDED' ORDER BY created_at",p['serverId']):
-        prior=json.loads(row['payload']);result=json.loads(row['result']) if row['result'] else {}
-        if prior.get('type')=='PREPARE' and all(prior.get(k)==p[k] for k in ['rentalId','vmid','ip','desiredRevision']):manifests.append(result.get('manifest',{}))
     require(bool(manifests) and all(sorted(m.get('volumeIds',[]))==volumes for m in manifests),'RECOVERY_MANIFEST_MISMATCH')
     snippet_ids=sorted(manifests[-1].get('snippetIds',[]))
     require(len(snippet_ids)==3 and {v.rsplit('/',1)[-1] for v in snippet_ids}=={f'allday-r{p["rentalId"]}-{k}.yaml' for k in ['user','network','meta']},'RECOVERY_SNIPPETS_UNCONFIRMED')
-    require(sorted(v.split('=',1)[1] for v in vm.get('cicustom','').split(',') if '=' in v)==snippet_ids,'RECOVERY_SNIPPETS_UNCONFIRMED')
+    require(absent or sorted(v.split('=',1)[1] for v in vm.get('cicustom','').split(',') if '=' in v)==snippet_ids,'RECOVERY_SNIPPETS_UNCONFIRMED')
     def read_helper(kind,payload):
         req={'schemaVersion':1,'commandId':'start-recovery-'+str(uuid.uuid4()),'serverId':p['serverId'],'operation':kind,'payload':payload};reply=transport(req)
         require(reply.get('schemaVersion')==1 and reply.get('ok') is True and reply.get('mode')=='system' and all(reply.get(k)==req[k] for k in ['commandId','serverId','operation']),'RECOVERY_HELPER_UNCONFIRMED')
@@ -296,18 +302,26 @@ def inspect_start_for_return(store,config,identifier,expected_command,return_job
     verification=read_helper('VERIFY_CLEANUP',{'rentalId':p['rentalId']});checks={x.get('kind'):x for x in verification.get('checks',[])}
     require(verification.get('rentalId')==p['rentalId'] and verification.get('result')=='FAIL','RECOVERY_REGISTRATION_MISMATCH')
     require(all(checks.get(k,{}).get('status')=='PASS' for k in ['TASKS','INGRESS','CONNECTIONS','LOCAL_STATE']),'RECOVERY_PHYSICAL_STATE_UNCONFIRMED')
-    require(checks.get('VM',{}).get('status')=='FAIL' and checks['VM'].get('remaining')==[p['vmid']],'RECOVERY_REGISTRATION_MISMATCH')
+    require(checks.get('VM',{}).get('status')==('PASS' if absent else 'FAIL') and checks['VM'].get('remaining')==([] if absent else [p['vmid']]),'RECOVERY_REGISTRATION_MISMATCH')
     require(checks.get('SNIPPETS',{}).get('status')=='FAIL' and sorted(checks['SNIPPETS'].get('remaining',[]))==sorted(v.rsplit('/',1)[-1] for v in snippet_ids),'RECOVERY_SNIPPETS_UNCONFIRMED')
     registered=sorted(v for k,x in checks.items() if isinstance(k,str) and k.startswith('VOLUMES:') for v in x.get('remaining',[]))
-    require(registered==volumes and all(x.get('status') in {'PASS','FAIL'} for k,x in checks.items() if isinstance(k,str) and k.startswith('VOLUMES:')),'RECOVERY_MANIFEST_MISMATCH')
-    for sid in sorted({v.split(':')[0] for v in volumes}):
+    require(any(isinstance(k,str) and k.startswith('VOLUMES:') for k in checks),'RECOVERY_MANIFEST_MISMATCH')
+    require(registered==([] if absent else volumes) and all(x.get('status') in ({'PASS'} if absent else {'PASS','FAIL'}) for k,x in checks.items() if isinstance(k,str) and k.startswith('VOLUMES:')),'RECOVERY_MANIFEST_MISMATCH')
+    storage_ids=sorted({v.split(':')[0] for v in volumes})
+    if absent:
+        storages=api.call('GET',f'/nodes/{name}/storage')
+        require(isinstance(storages,list) and bool(storages) and all(s.get('active')==1 for s in storages),'RECOVERY_STORAGE_UNCONFIRMED')
+        require(set(storage_ids).issubset({s['storage'] for s in storages}),'RECOVERY_STORAGE_UNCONFIRMED')
+        storage_ids=[s['storage'] for s in storages]
+    for sid in storage_ids:
         content=api.call('GET',f'/nodes/{name}/storage/{quote(sid,safe="")}/content')
-        require(sorted(v.get('volid') for v in content if f'vm-{p["vmid"]}-' in v.get('volid',''))==sorted(v for v in volumes if v.startswith(sid+':')),'RECOVERY_MANIFEST_MISMATCH')
+        actual=sorted(v.get('volid') for v in content if f'vm-{p["vmid"]}-' in v.get('volid','') or str(v.get('vmid'))==str(p['vmid']))
+        require(actual==([] if absent else sorted(v for v in volumes if v.startswith(sid+':'))),'RECOVERY_MANIFEST_MISMATCH')
     require(not blocking_tasks(api.call('GET',f'/nodes/{name}/tasks?source=active&limit=1000')),'RECOVERY_ACTIVE_TASKS')
     return {'operationId':identifier,'jobId':p['jobId'],'serverId':p['serverId'],'rentalId':p['rentalId'],'vmid':p['vmid'],
-            'recoveryKind':'START_GENERATION_REJECTED_RETURN_PENDING' if before_generation else 'START_IP_FAILED_RETURN_PENDING',
+            'recoveryKind':'SUPERSEDED_STARTED_RETURN_PENDING' if superseded else 'START_GENERATION_REJECTED_RETURN_PENDING' if before_generation else 'START_IP_FAILED_RETURN_PENDING',
             'generationUnchanged':before_generation,'startNotSubmitted':before_generation,'vmStopped':state=='stopped',
-            'checkedAt':now(),'vmOwned':True,'disksMatch':True,'tasksFinished':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,
+            'checkedAt':now(),'vmOwned':not absent,'vmIdentityConfirmed':True,'vmAbsent':absent,'disksMatch':True,'tasksFinished':True,'noBlockingTasks':True,'taskPolicy':TASK_POLICY,
             'accessBlocked':True,'oldLeaseInvalid':True,'returnLeaseInvalid':True,'helperOwnerMatches':True,'registrationMatches':True,'returnIntentMatches':True,
             'returnJobId':return_job_id,'returnCommandId':claim['commandId'],'vmState':state,'volumeIds':volumes,'snippetIds':snippet_ids,
             'taskUpids':{e['step']:e['upid'] for e in effects},'helperGeneration':helper['generation'],'helperControlRevision':helper['controlRevision'],

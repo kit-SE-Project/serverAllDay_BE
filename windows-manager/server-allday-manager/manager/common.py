@@ -16,7 +16,8 @@ class HttpClient:
         if ca is None and ssl.get_default_verify_paths().cafile is None:ca=next((p for p in ['/etc/ssl/cert.pem','/opt/homebrew/etc/openssl@3/cert.pem'] if Path(p).exists()),None)
         self.base=base.rstrip('/');self.token=token;self.timeout=timeout;self.context=ssl.create_default_context(cafile=ca)
     def call(self,method,path,body=None):
-        headers={'Authorization':'Bearer '+self.token,'ngrok-skip-browser-warning':'true','Content-Type':'application/json'}
+        headers={'Authorization':'Bearer '+self.token,'ngrok-skip-browser-warning':'true','Content-Type':'application/json',
+                 'User-Agent':'ServerAllday-Manager/0.1'}
         request=urllib.request.Request(self.base+path,data=None if body is None else canonical(body).encode(),headers=headers,method=method)
         try:
             with urllib.request.urlopen(request,timeout=self.timeout,context=self.context) as r:return json.load(r)
